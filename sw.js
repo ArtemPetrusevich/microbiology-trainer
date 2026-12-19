@@ -1,5 +1,5 @@
 // AuStudy: офлайн-кэш платформы
-const CACHE = 'austudy-v2';
+const CACHE = 'austudy-v3';
 const ASSETS = [
   './index.html',
   './microbiology.html',
