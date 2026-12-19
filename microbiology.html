@@ -4716,6 +4716,15 @@ render = function(){
   }
 };
 
+// AuStudy: публикуем метаданные для хаба (index.html читает тот же localStorage)
+try {
+  localStorage.setItem('micro_hub_meta_v1', JSON.stringify({
+    modules: MODULES.map(m => m.id),
+    tasks: SIT_TASKS.length,
+    t: Date.now()
+  }));
+} catch(e) {}
+
 render();
 
 </script>
