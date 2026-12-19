@@ -1,7 +1,8 @@
-// Service Worker: офлайн-кэш тренажёра
-const CACHE = 'micro-trainer-v2.8.4-module-headings';
+// AuStudy: офлайн-кэш платформы
+const CACHE = 'austudy-v1';
 const ASSETS = [
   './index.html',
+  './microbiology.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
