@@ -218,7 +218,15 @@ a.logo,button.menu-btn{color:var(--ink)}
       + '<div class="prog-line">пройдено ' + pct + '%</div>';
   }
   renderSubject('micro-prog','micro_hub_meta_v1','micro_results_v3','micro_tasks_v1');
-  renderSubject('obgyn-prog','obgyn_hub_meta_v1','obgyn_results_v1','obgyn_tasks_v1');
+  (function(){
+    var box = document.getElementById('obgyn-prog');
+    if (!box) return;
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem('obgyn_hub_prog_v1') || 'null'); } catch (e) {}
+    if (!d || typeof d.pct !== 'number') return;
+    box.innerHTML = '<div class="bar"><i style="width:' + d.pct + '%"></i></div>'
+      + '<div class="prog-line">пройдено ' + d.pct + '%</div>';
+  })();
 
   var menu = document.getElementById('siteMenu');
   var menuBtn = document.getElementById('menuBtn');

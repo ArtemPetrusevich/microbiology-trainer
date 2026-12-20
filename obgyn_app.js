@@ -123,6 +123,13 @@ const OB_CONTENT = {"m1": {"themes": [{"title": "Санэпидрежим род
   }
 
   function paintHub(){
+    var total = 0, cnt = 0;
+    Object.keys(OB_CONTENT).forEach(function(id){
+      var mm = /^m(\d+)$/.exec(id); if (!mm) return;
+      var p = modPercent(+mm[1]);
+      if (p !== null) { total += p; cnt++; }
+    });
+    try { localStorage.setItem('obgyn_hub_prog_v1', JSON.stringify({ pct: cnt ? Math.round(total/cnt) : 0, t: Date.now() })); } catch(e){}
     var cards = document.querySelectorAll('#gridView .mod');
     Array.prototype.forEach.call(cards, function(card){
       var oc = card.getAttribute('onclick') || '';
