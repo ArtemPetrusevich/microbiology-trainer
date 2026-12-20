@@ -162,17 +162,19 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
 .modttl{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(24px,2.8vw,30px);
   line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
 .modmeta{color:#4e594c;font-size:15px;line-height:1.45;margin-top:10px}
-.prog{margin-top:16px;width:100%}
+.prog{margin-top:auto;width:100%}
 .prog-line{margin-top:6px;font-size:13px;line-height:1.35;color:#4e594c}
 .bar{height:5px;border-radius:4px;overflow:hidden;background:rgba(30,51,34,.12)}
 .bar i{display:block;height:100%;background:var(--accent);transition:width .35s}
-.tag{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+.mod .tag{margin-top:14px}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
   border:1.5px solid var(--ink);color:var(--ink);background:transparent;border-radius:999px;
   padding:8px 16px;min-height:40px;font-size:14px;font-weight:600;line-height:1}
 button:focus-visible{outline:3px solid #c98a22;outline-offset:3px}
 
 /* Скелет витрины как в микробиологии: прогресс, разделы */
-.card{margin:18px 0 8px;background:var(--paper);border:0;border-radius:18px;padding:26px 28px 22px;box-shadow:0 18px 36px rgba(48,40,22,.14)}
+.card{margin:18px 0 8px;background:var(--paper);border:0;border-radius:18px;padding:18px 28px 22px;box-shadow:0 18px 36px rgba(48,40,22,.14)}
+.dash-title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(22px,2.6vw,28px);line-height:1.15;color:var(--ink)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row b{color:var(--ink)}
 .sp{justify-content:space-between}
@@ -204,7 +206,7 @@ button:focus-visible{outline:3px solid #c98a22;outline-offset:3px}
 
 <main class="hero" id="gridView">
   <h1>Акушерство и гинекология</h1>
-  <section class="card"><div class="row sp"><b>Мой прогресс</b><span class="tag">v0.1</span></div>
+  <section class="card"><div class="row sp"><span class="dash-title">Мой прогресс</span><span class="tag">v0.1</span></div>
   <div class="stats-grid">
   <div><div class="big">0</div><small class="sub">завершено</small></div>
   <div><div class="big">0</div><small class="sub">ответов</small></div>
