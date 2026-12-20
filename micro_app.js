@@ -4278,7 +4278,7 @@ v24Dashboard = function(){
   <div><div class="big">${pct}%</div><small class="sub">точность</small></div>
   <div><div class="big">${tst.done}/${tst.total}</div><small class="sub">задач</small></div></div>
   <p class="sub dash-note">Прогресс и незавершённые занятия сохраняются на этом устройстве.</p>
-  <p class="sub"><a class="fb-link" href="mailto:__FEEDBACK_EMAIL__?subject=%D0%9F%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0%20%D0%B2%20AuStudy%20%E2%80%94%20%D0%9C%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D0%B1%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F">Нашли ошибку? Написать автору</a></p>
+  <p class="sub"><a class="fb-link" href="mailto:petrusevichartem@yandex.ru?subject=%D0%9F%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0%20%D0%B2%20AuStudy%20%E2%80%94%20%D0%9C%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D0%B1%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F">Нашли ошибку? Написать автору</a></p>
   </section>`;
 };
 
