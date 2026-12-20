@@ -1533,7 +1533,13 @@ function v24Restore(){
 }
 function v24Dashboard(){
  const pct=V24_STATS.answers?Math.round(V24_STATS.correct/V24_STATS.answers*100):0;
- return `<section class="card" style="margin:14px 0"><div class="row sp"><b>Мой прогресс</b><span class="tag">v2.5.2</span></div><div class="stats-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px"><div><div class="big">${V24_STATS.completed}</div><small class="sub">завершено</small></div><div><div class="big">${V24_STATS.answers}</div><small class="sub">ответов</small></div><div><div class="big">${pct}%</div><small class="sub">точность</small></div></div><p class="sub" style="margin-bottom:0">Прогресс и незавершённые занятия сохраняются на этом устройстве.</p></section>`;
+ return `<section class="dash"><div class="dash-kicker">Мой прогресс</div>
+  <div class="dash-grid">
+   <div><b class="dash-num">${V24_STATS.completed}</b><span class="dash-lbl">завершено</span></div>
+   <div><b class="dash-num">${V24_STATS.answers}</b><span class="dash-lbl">ответов</span></div>
+   <div><b class="dash-num">${pct}%</b><span class="dash-lbl">точность</span></div>
+  </div>
+  <p class="dash-note">Прогресс и незавершённые занятия сохраняются на этом устройстве.</p></section>`;
 }
 function render(){
   v24Restore(); v24Save();
