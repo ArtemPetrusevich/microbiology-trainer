@@ -1564,13 +1564,13 @@ function home(){
   <button class="micro-entry" onclick="openMicroMode()"><span class="micro-icon">🔬</span><span><strong>Распознавание микропрепаратов</strong><small>Практика по микрофотографиям: морфология, окраска и метод микроскопии. С подсказками или в экзаменационном режиме.</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
   <p class="sub">Модули 1 и 2 разбиты на самостоятельные подмодули. Теория, схемы, тесты с объяснениями и повторение ошибок.</p>
   <div class="group"><h2>Модуль 1. Морфология, структура, микроскопия</h2>
-  <p class="sub">Экзаменационные вопросы: 4, 20, 29, 33, 37, 44, 52, 53</p></div>
+  </div>
   <div class="courses">${m1mods.map(m => {
     const r = S.results[m.id];
     return `<button class="mod" onclick="openModById('${m.id}')">
       <div class="modnum">модуль ${m.id}</div>
       <div class="modttl">${m.title}</div>
-      <div class="modmeta">${m.qs} · теория + ${m.quiz.length} вопросов</div>
+      <div class="modmeta">теория + ${m.quiz.length} вопросов</div>
       ${r !== undefined ? `<div class="prog"><div class="bar"><i style="width:${r}%"></i></div><div class="prog-line">Пройдено: ${r}%</div></div>` : ''}
       ${r !== undefined ? `<span class="score-pill">Продолжить · ${r}%</span>` : `<span class="tag">Начать</span>`}
     </button>`;
@@ -1581,7 +1581,7 @@ function home(){
     return `<button class="mod" onclick="openModById('${m.id}')">
       <div class="modnum">модуль ${m.id}</div>
       <div class="modttl">${m.title}</div>
-      <div class="modmeta">${m.qs} · ${m.theory.length} карточек теории + ${m.quiz.length} вопросов</div>
+      <div class="modmeta">${m.theory.length} карточек теории + ${m.quiz.length} вопросов</div>
       ${r !== undefined ? `<div class="prog"><div class="bar"><i style="width:${r}%"></i></div><div class="prog-line">Пройдено: ${r}%</div></div>` : ''}
       ${r !== undefined ? `<span class="score-pill">Продолжить · ${r}%</span>` : `<span class="tag">Начать</span>`}
     </button>`;
@@ -1590,7 +1590,7 @@ function home(){
   <div class="courses">${rest.map(m => `<button class="mod" data-locked="1">
     <div class="modnum">модуль ${m.id}</div>
     <div class="modttl">${m.title}</div>
-    <div class="modmeta">${m.qs} · <i>скоро</i></div>
+    <div class="modmeta"><i>скоро</i></div>
     <span class="tag grey">Скоро</span></button>`).join('')}</div>
   <p class="legend">Итоговые проценты, незавершённые занятия и положение внутри теории/теста сохраняются локально на этом устройстве при доступном хранилище браузера. Микрофотографии встроены в файл и доступны без интернета.</p>`;
 }
@@ -4380,7 +4380,7 @@ function modmap(){
     <span class="tag">${g.subs.length} подмодулей</span>
   </div>
   <h1 class="page-title">Модуль ${g.num}. ${g.title}</h1>
-  <p class="mv-meta">${g.eq}</p>
+  
   <div class="courses">${g.subs.map(modBtn).join('')}</div>`;
   scrollTo(0,0);
 }
