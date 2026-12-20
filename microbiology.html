@@ -168,30 +168,37 @@ button:focus-visible{outline:3px solid #c98a22;outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<div class="wrap" id="app"><div class="card" style="margin-top:24px"><b>Загружаю тренажёр…</b><p class="sub">Обычно это занимает пару секунд.</p></div></div>
 <script>
 (function(){
-  var last=null;
-  function onErr(e){
-    if(e&&(e.message||e.reason)){
-      last={m:String(e.message||e.reason||''),f:String(e.filename||''),l:e.lineno||0,c:e.colno||0};
-    }
+  var t0=Date.now(), iv=null, reported=false;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function loading(){var a=document.getElementById('app');return a&&String(a.innerHTML).indexOf('Загружаю тренажёр')!==-1;}
+  function report(err){
+    if(reported)return; reported=true; clearInterval(iv);
+    var a=document.getElementById('app'); if(!a)return;
+    var el=((Date.now()-t0)/1000).toFixed(1);
+    var h='<div class="card" style="margin-top:24px"><b>'+(err?'Ошибка запуска тренажёра':'Тренажёр так и не запустился')+'</b>';
+    if(err){h+='<p class="sub">Ошибка: <code>'+esc(err.m)+'</code>'+(err.f?'<br><small style="color:var(--muted)">'+esc(err.f)+':'+err.l+':'+err.c+'</small>':'')+'</p>';}
+    h+='<p class="sub" style="font-size:12px">Время: '+el+' с · скриптов на странице: '+document.scripts.length+' · скрипт стартовал: '+(window.__appBooted?'да':'НЕТ')+' · завершился: '+(window.__appDone?'да':'НЕТ')+'</p>';
+    h+='<p class="sub" style="font-size:11.5px;color:var(--muted)">'+esc(navigator.userAgent)+'</p></div>';
+    a.innerHTML=h;
   }
-  window.addEventListener('error',onErr);
-  window.addEventListener('unhandledrejection',function(e){last={m:'promise: '+String((e&&e.reason)||''),f:'',l:0,c:0};});
-  setTimeout(function(){
-    var a=document.getElementById('app');
-    if(a&&!String(a.innerHTML).replace(/\s+/g,'')){
-      var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
-      var info=last?('Ошибка: <code>'+esc(last.m)+'</code>'+(last.f?'<br><small style="color:var(--muted)">'+esc(last.f.split('/').pop())+':'+last.l+':'+last.c+'</small>':'')):'Скрипт не отработал (ошибки не зафиксированы). Возможно, страница загрузилась не целиком.';
-      a.innerHTML='<div class="card" style="margin-top:24px"><b>Тренажёр не запустился.</b><p class="sub">'+info+'</p><p class="sub" style="font-size:11.5px;color:var(--muted)">'+esc(navigator.userAgent)+'</p></div>';
-    }
-  },3500);
+  window.addEventListener('error',function(e){
+    if(!loading())return;
+    report({m:String((e&&e.message)||''),f:String((e&&e.filename)||'').split('/').pop(),l:(e&&e.lineno)||0,c:(e&&e.colno)||0});
+  });
+  window.addEventListener('unhandledrejection',function(e){ if(loading())report({m:'promise: '+String((e&&e.reason)||''),f:'',l:0,c:0}); });
+  iv=setInterval(function(){
+    if(!loading()){clearInterval(iv);return;}
+    if(Date.now()-t0>20000)report(null);
+  },800);
+  setTimeout(function(){clearInterval(iv);},90000);
 })();
 </script>
 <!-- Версия 2.0: исправлены расчёт прогресса и формулировки; разделы 2–8 явно отмечены как находящиеся в разработке. -->
 
-<script>
+<script>try{window.__appBooted=1}catch(e){}
 
 const C={gp:'#6b4fa0', gn:'#b4443a', ink:'#1d2321', mut:'#6b7570', line:'#cdc8ba', ok:'#2f6f5e'};
 
@@ -4764,7 +4771,13 @@ render = function(){
   catch(e){
     try { console.error('render failed, fallback to home:', e); } catch(_){}
     S.view = 'home'; S.mod = null;
-    try { return __safeRender(); } catch(e2){ try { console.error('home render failed:', e2); } catch(_){} }
+    try { return __safeRender(); } catch(e2){
+    try { console.error('home render failed:', e2); } catch(_){}
+    try {
+      var __a = document.getElementById('app');
+      __a.innerHTML = '<div class="card" style="margin-top:24px"><b>Ошибка отрисовки тренажёра.</b><p class="sub">Ошибка: <code>'+String((e2&&e2.message)||e2).replace(/[&<>]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]);})+'</code></p><p class="sub" style="font-size:11.5px;color:var(--muted)">'+String((e2&&e2.stack)||'').split('\n').slice(0,3).map(function(s){return s.replace(/[&<>]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]);});}).join('<br>')+'</p></div>';
+    } catch(_){}
+  }
   }
 };
 
@@ -4778,6 +4791,7 @@ try {
 } catch(e) {}
 
 render();
+try{window.__appDone=1}catch(e){}
 
 </script>
 <!-- AuStudy: промо установки PWA при первом запуске -->
