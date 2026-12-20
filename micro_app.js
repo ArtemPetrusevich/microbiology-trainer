@@ -33,45 +33,7 @@ ${[['микрококки',[[0,0]]],['диплококки',[[0,0],[1,0]]],['с�
 <path d="M500 274 q4 -12 8 0 q4 12 8 0 q4 -12 8 0 q4 12 8 0 q4 -12 8 0 q4 12 8 0 q4 -12 8 0" stroke="#435751" stroke-width="4" fill="none" stroke-linecap="round"/><text x="498" y="298" font-size="9.5" fill="${C.mut}">трепонемы / лептоспиры</text>
 </svg>`;
 
-const SVG_WALL = `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif" role="img" aria-label="Сравнение оболочек грамположительной и грамотрицательной бактерий">
-<rect width="760" height="310" rx="18" fill="#f0f3f3"/>
-<text x="28" y="34" font-size="18" font-weight="700" fill="#202827">ДВА ТИПА БАКТЕРИАЛЬНОЙ ОБОЛОЧКИ</text>
-<text x="28" y="58" font-size="12" fill="#6d7775">Слои показаны схематично; толщины не в масштабе</text>
-<rect x="24" y="72" width="344" height="206" rx="14" fill="#fff" stroke="#d7dedd"/>
-<rect x="392" y="72" width="344" height="206" rx="14" fill="#fff" stroke="#d7dedd"/>
-<rect x="24" y="72" width="344" height="40" rx="14" fill="#e6efef"/><path d="M24 98v14h344v-14" fill="#e6efef"/>
-<rect x="392" y="72" width="344" height="40" rx="14" fill="#e6efed"/><path d="M392 98v14h344v-14" fill="#e6efed"/>
-<text x="42" y="97" font-size="15" font-weight="700" fill="#62807e">ГРАМПОЛОЖИТЕЛЬНАЯ (Гр+)</text>
-<text x="410" y="97" font-size="15" font-weight="700" fill="#44655f">ГРАМОТРИЦАТЕЛЬНАЯ (Гр−)</text>
-<!-- Гр+ срез: x 48..172 -->
-<rect x="48" y="124" width="124" height="58" rx="5" fill="#c5d5d4" stroke="#8ea9a7"/>
-<path d="M62 128v50m18-50v50m18-50v50m18-50v50m18-50v50m18-50v50" stroke="#8ea9a7" stroke-width="2" opacity=".75"/>
-<rect x="48" y="182" width="124" height="14" rx="4" fill="#ad9a7c"/>
-<rect x="48" y="196" width="124" height="52" rx="4" fill="#efe7d6"/>
-<circle cx="66" cy="214" r="2.4" fill="#d8cba9"/><circle cx="92" cy="226" r="2.4" fill="#d8cba9"/><circle cx="118" cy="210" r="2.4" fill="#d8cba9"/><circle cx="146" cy="232" r="2.4" fill="#d8cba9"/><circle cx="80" cy="240" r="2.4" fill="#d8cba9"/><circle cx="132" cy="242" r="2.4" fill="#d8cba9"/>
-<path d="M64 124l-4-9m10 9v-11m10 11l3-9m8 9l-3-9m12 9v-10m11 10l4-9" stroke="#44625a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<path d="M74 112l-4-5m4 5l4-5m18 3l-4-5m4 5l4-5m16 2l-4-5m4 5l4-5" stroke="#44625a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".85"/>
-<!-- Гр− срез: x 416..540 -->
-<path d="M430 112l-4-10m11 10v-13m12 13l4-11m9 11l-4-11m13 11v-12m11 12l4-11" stroke="#998266" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-<rect x="416" y="112" width="124" height="18" rx="4" fill="#6f948d"/>
-<g fill="#f0f3f3"><rect x="434" y="115" width="7" height="12" rx="3"/><rect x="458" y="115" width="7" height="12" rx="3"/><rect x="482" y="115" width="7" height="12" rx="3"/><rect x="506" y="115" width="7" height="12" rx="3"/><rect x="528" y="115" width="7" height="12" rx="3"/></g>
-<rect x="416" y="130" width="124" height="30" rx="3" fill="#f3ecdd"/>
-<rect x="416" y="137" width="124" height="14" rx="3" fill="#c5d5d4" stroke="#8ea9a7"/>
-<rect x="416" y="160" width="124" height="14" rx="4" fill="#ad9a7c"/>
-<rect x="416" y="174" width="124" height="52" rx="4" fill="#efe7d6"/>
-<circle cx="434" cy="192" r="2.4" fill="#d8cba9"/><circle cx="460" cy="204" r="2.4" fill="#d8cba9"/><circle cx="486" cy="188" r="2.4" fill="#d8cba9"/><circle cx="514" cy="210" r="2.4" fill="#d8cba9"/><circle cx="448" cy="218" r="2.4" fill="#d8cba9"/><circle cx="500" cy="220" r="2.4" fill="#d8cba9"/>
-<!-- выноски Гр+ -->
-<g stroke="#8a9591" stroke-width="1.4" fill="none"><path d="M172 118h18"/><path d="M172 153h18"/><path d="M172 189h18"/></g>
-<circle cx="172" cy="118" r="2.6" fill="#44625a"/><circle cx="172" cy="153" r="2.6" fill="#44625a"/><circle cx="172" cy="189" r="2.6" fill="#ad8a5a"/>
-<g font-size="11.5" fill="#3d4745"><text x="196" y="114" font-weight="700">Тейхоевые кислоты</text><text x="196" y="129" fill="#6d7775">полимеры, связаны со стенкой</text><text x="196" y="149" font-weight="700">Толстый пептидогликан (муреин)</text><text x="196" y="164" fill="#6d7775">многослойная сетка — до 80% стенки</text><text x="196" y="185" font-weight="700">Цитоплазматическая мембрана</text><text x="196" y="200" fill="#6d7775">бислой фосфолипидов</text></g>
-<!-- выноски Гр− -->
-<g stroke="#8a9591" stroke-width="1.4" fill="none"><path d="M540 121h18"/><path d="M540 144h18"/><path d="M540 167h18"/></g>
-<circle cx="540" cy="121" r="2.6" fill="#44655f"/><circle cx="540" cy="144" r="2.6" fill="#44655f"/><circle cx="540" cy="167" r="2.6" fill="#ad8a5a"/>
-<g font-size="11.5" fill="#3d4745"><text x="564" y="114" font-weight="700">Наружная мембрана</text><text x="564" y="129" fill="#6d7775">с ЛПС и поринами (каналы)</text><text x="564" y="146" font-weight="700">Периплазма</text><text x="564" y="161" fill="#6d7775">тонкий пептидогликан — до 10% стенки</text><text x="564" y="180" font-weight="700">Цитоплазматическая мембрана</text></g>
-<text x="42" y="262" font-size="10.5" fill="#62807e">Нет наружной мембраны и ЛПС → по Граму сине-фиолетовые</text>
-<text x="410" y="262" font-size="10.5" fill="#44655f">Есть наружная мембрана и ЛПС → по Граму красные</text>
-<text x="28" y="292" font-size="10.5" fill="#6d7775">ЦПМ — цитоплазматическая мембрана · ЛПС — липополисахарид (эндотоксин)</text>
-</svg>`;
+const WALL_GRAM_IMG = `<img src="assets/micro/wall_gram.jpg" alt="Схема строения клеточной стенки грамположительной и грамотрицательной бактерий" loading="lazy">`;
 
 const SVG_CELL = `<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif">
 <rect width="640" height="340" rx="10" fill="#f2f1ee"/><text x="20" y="26" font-size="13" font-weight="700" fill="${C.ink}">СТРОЕНИЕ БАКТЕРИАЛЬНОЙ КЛЕТКИ</text>
@@ -330,19 +292,8 @@ const MODULES = [
 ];
 
 
-const SVG_WALL_DETAIL = `<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Молекулярная схема пептидогликана">
-<rect width="760" height="270" rx="18" fill="#f0f3f3"/><text x="28" y="34" font-size="18" font-weight="700" fill="#202827">ПЕПТИДОГЛИКАН — СЕТЧАТЫЙ КАРКАС</text>
-<text x="28" y="57" font-size="12" fill="#6d7775">Сахарные цепи соединены короткими пептидами в прочную сеть</text>
-<g stroke="#7d9895" stroke-width="4" stroke-linecap="round"><path d="M70 104H500M70 164H500M70 224H500"/></g>
-<g fill="#deebe9" stroke="#7d9895" stroke-width="1.5"><rect x="70" y="88" width="68" height="32" rx="8"/><rect x="148" y="88" width="68" height="32" rx="8"/><rect x="226" y="88" width="68" height="32" rx="8"/><rect x="304" y="88" width="68" height="32" rx="8"/><rect x="382" y="88" width="68" height="32" rx="8"/><rect x="460" y="88" width="40" height="32" rx="8"/>
-<rect x="70" y="148" width="68" height="32" rx="8"/><rect x="148" y="148" width="68" height="32" rx="8"/><rect x="226" y="148" width="68" height="32" rx="8"/><rect x="304" y="148" width="68" height="32" rx="8"/><rect x="382" y="148" width="68" height="32" rx="8"/><rect x="460" y="148" width="40" height="32" rx="8"/>
-<rect x="70" y="208" width="68" height="32" rx="8"/><rect x="148" y="208" width="68" height="32" rx="8"/><rect x="226" y="208" width="68" height="32" rx="8"/><rect x="304" y="208" width="68" height="32" rx="8"/><rect x="382" y="208" width="68" height="32" rx="8"/><rect x="460" y="208" width="40" height="32" rx="8"/></g>
-<g fill="#3d4745" font-size="10.5" font-weight="700" text-anchor="middle"><text x="104" y="108">NAG</text><text x="182" y="108">NAM</text><text x="260" y="108">NAG</text><text x="338" y="108">NAM</text><text x="416" y="108">NAG</text><text x="480" y="108">NAM</text><text x="104" y="168">NAG</text><text x="182" y="168">NAM</text><text x="260" y="168">NAG</text><text x="338" y="168">NAM</text><text x="416" y="168">NAG</text><text x="480" y="168">NAM</text><text x="104" y="228">NAG</text><text x="182" y="228">NAM</text><text x="260" y="228">NAG</text><text x="338" y="228">NAM</text><text x="416" y="228">NAG</text><text x="480" y="228">NAM</text></g>
-<g stroke="#44625a" stroke-width="3" fill="none"><path d="M182 120v28m78-28v28m78-28v28m78-28v28M104 180v28m78-28v28m78-28v28m78-28v28m78-28v28"/></g>
-<g fill="#44625a"><circle cx="182" cy="134" r="4"/><circle cx="260" cy="134" r="4"/><circle cx="338" cy="134" r="4"/><circle cx="416" cy="134" r="4"/></g>
-<rect x="535" y="88" width="195" height="152" rx="12" fill="#fff" stroke="#d7dedd"/>
-<text x="552" y="116" font-size="13" font-weight="700" fill="#202827">ДВА КОМПОНЕНТА</text><rect x="552" y="132" width="12" height="12" rx="3" fill="#deebe9" stroke="#7d9895"/><text x="574" y="142" font-size="12" fill="#3d4745">NAG + NAM</text><text x="552" y="159" font-size="10.5" fill="#6d7775">гликановый остов</text><path d="M552 176h160" stroke="#dfe3e2"/><path d="M558 194h18m-9-8v16" stroke="#44625a" stroke-width="3" stroke-linecap="round"/><text x="588" y="198" font-size="12" fill="#3d4745">пептидные мостики</text><text x="552" y="220" font-size="10.5" fill="#6d7775">поперечное сшивание</text>
-</svg>`;
+const WALL_PG_IMG = `<img src="assets/micro/pg_layer.jpg" alt="Схема строения пептидогликана со стрелками — мишенями пенициллина и лизоцима" loading="lazy">`;
+
 const SVG_GP = `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Слои грамположительной клеточной стенки"><rect width="760" height="250" rx="18" fill="#f0f3f3"/><text x="28" y="34" font-size="18" font-weight="700" fill="#202827">ГРАМПОЛОЖИТЕЛЬНАЯ ОБОЛОЧКА</text><text x="28" y="56" font-size="12" fill="#6d7775">Главный признак — толстый многослойный пептидогликан</text><rect x="54" y="88" width="190" height="24" rx="6" fill="#ad9a7c"/><text x="149" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#332c20">ЦПМ</text><rect x="54" y="120" width="190" height="86" rx="8" fill="#c5d5d4" stroke="#8ea9a7"/><g stroke="#8ea9a7" stroke-width="2"><path d="M70 124v78m24-78v78m24-78v78m24-78v78m24-78v78m24-78v78m24-78v78"/></g><text x="149" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#465856">ПЕПТИДОГЛИКАН</text><text x="149" y="184" text-anchor="middle" font-size="11" fill="#465856">толстый слой</text><g stroke="#44625a" stroke-width="3" stroke-linecap="round"><path d="M80 120V82m38 38V76m38 44V82m38 38V76m38 44V82"/></g><g fill="#3d4745" font-size="12"><text x="286" y="94" font-weight="700">Тейхоевые кислоты</text><text x="286" y="112" fill="#6d7775">связаны с пептидогликаном</text><text x="286" y="151" font-weight="700">Липотейхоевые кислоты</text><text x="286" y="169" fill="#6d7775">закреплены в ЦПМ липидным участком</text><text x="286" y="208" font-weight="700" fill="#62807e">Наружной мембраны нет</text><text x="286" y="226" fill="#6d7775">следовательно, нет наружномембранного ЛПС</text></g><path d="M244 98H270M244 160H270" stroke="#9ca5a4" stroke-width="1.5" stroke-dasharray="4 4"/></svg>`;
 const SVG_GN = `<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Слои грамотрицательной оболочки"><rect width="760" height="270" rx="18" fill="#f0f3f3"/><text x="28" y="34" font-size="18" font-weight="700" fill="#202827">ГРАМОТРИЦАТЕЛЬНАЯ ОБОЛОЧКА</text><text x="28" y="56" font-size="12" fill="#6d7775">Пептидогликан расположен в периплазме между двумя мембранами</text><rect x="48" y="84" width="210" height="22" rx="5" fill="#6f948d"/><g stroke="#998266" stroke-width="2.5"><path d="M62 84v-15m34 15V64m34 20V69m34 15V64m34 20V69m34 15V64"/></g><text x="153" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">НАРУЖНАЯ МЕМБРАНА</text><rect x="48" y="112" width="210" height="76" rx="6" fill="#e6eceb" stroke="#becbc9"/><text x="153" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#44655f">ПЕРИПЛАЗМА</text><rect x="74" y="151" width="158" height="18" rx="4" fill="#c5d5d4" stroke="#8ea9a7"/><text x="153" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#465856">тонкий пептидогликан</text><rect x="48" y="194" width="210" height="22" rx="5" fill="#ad9a7c"/><text x="153" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#332c20">ЦИТОПЛАЗМАТИЧЕСКАЯ МЕМБРАНА</text><g fill="#3d4745" font-size="12"><text x="300" y="90" font-weight="700">Наружная мембрана</text><text x="300" y="108" fill="#6d7775">ЛПС, фосфолипиды, белки и порины</text><text x="300" y="145" font-weight="700">Периплазма</text><text x="300" y="161" fill="#6d7775">пептидогликан и ферменты</text><text x="300" y="176" fill="#6d7775">транспортные белки</text><text x="300" y="207" font-weight="700">Цитоплазматическая мембрана</text><text x="300" y="225" fill="#6d7775">внутренняя граница цитоплазмы</text></g><path d="M258 95H284M258 150H284M258 205H284" stroke="#9ca5a4" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="550" y="78" width="180" height="164" rx="12" fill="#fff" stroke="#d7dedd"/><text x="568" y="105" font-size="13" font-weight="700" fill="#202827">ВАЖНО</text><text x="568" y="132" font-size="11" fill="#3d4745">Порины — каналы</text><text x="568" y="149" font-size="11" fill="#3d4745">для небольших</text><text x="568" y="166" font-size="11" fill="#3d4745">гидрофильных молекул</text><path d="M568 182h144" stroke="#dfe3e2"/><text x="568" y="204" font-size="10.5" fill="#6d7775">Периплазма — не пустая</text><text x="568" y="219" font-size="10.5" fill="#6d7775">щель, а активная зона</text></svg>`;
 const SVG_LPS = `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Три части липополисахарида"><rect width="760" height="250" rx="18" fill="#f0f3f3"/><text x="28" y="34" font-size="18" font-weight="700" fill="#202827">ЛИПОПОЛИСАХАРИД (ЛПС)</text><text x="28" y="56" font-size="12" fill="#6d7775">Три части молекулы, закреплённой во внешнем слое наружной мембраны Гр−</text><rect x="48" y="98" width="190" height="70" rx="10" fill="#e5dad9" stroke="#a18380"/><rect x="252" y="98" width="190" height="70" rx="10" fill="#e2ddd0" stroke="#a39376"/><rect x="456" y="98" width="250" height="70" rx="10" fill="#dbe2e0" stroke="#6f827a"/><text x="143" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#7b5c5a">ЛИПИД А</text><text x="143" y="147" text-anchor="middle" font-size="11" fill="#614d4b">эндотоксическая часть</text><text x="347" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#5e5039">CORE</text><text x="347" y="147" text-anchor="middle" font-size="11" fill="#564c3a">коровая часть</text><text x="581" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#3d524b">О-АНТИГЕН</text><text x="581" y="147" text-anchor="middle" font-size="11" fill="#3d524b">вариабельная полисахаридная цепь</text><path d="M238 133h14m-5-5 5 5-5 5M442 133h14m-5-5 5 5-5 5" stroke="#6d7775" stroke-width="2" fill="none"/><g fill="#3d4745" font-size="12"><text x="48" y="198" font-weight="700">Липид А</text><text x="48" y="216" fill="#6d7775">связан с токсическим действием</text><text x="282" y="198" font-weight="700">Core</text><text x="282" y="216" fill="#6d7775">относительно консервативен</text><text x="510" y="198" font-weight="700">О-антиген</text><text x="510" y="216" fill="#6d7775">антигенная вариабельность</text></g></svg>`;
@@ -915,7 +866,7 @@ addQuiz('1.2',
 
 
 addTheory('1.3',[
-{h:'Клеточная стенка: устройство и функции',img:SVG_WALL,body:`
+{h:'Клеточная стенка: устройство и функции',img:WALL_GRAM_IMG,body:`
 <p>Клеточная стенка расположена снаружи цитоплазматической мембраны. Её главный механический каркас у большинства бактерий — <b>пептидогликан (муреин)</b>. Строение стенки определяет форму и устойчивость клетки, особенности окраски по Граму и доступность ряда лекарственных мишеней.</p>
 <div class="facts">
 <div class="fact"><strong>Механическая функция</strong>Поддерживает постоянную форму клетки и противодействует осмотическому давлению.</div>
@@ -924,8 +875,9 @@ addTheory('1.3',[
 <div class="fact"><strong>Фармакологическая роль</strong>Пептидогликан и его синтез — мишень ряда антибактериальных препаратов; у клеток человека такой структуры нет.</div>
 </div>
 <p class="note">Не смешивай клеточную стенку с капсулой: капсула располагается снаружи и не является основным ригидным каркасом клетки.</p>
+<p class="note" style="font-size:11.5px">Схема: рис. 3-5 «Схема строения клеточной стенки грам(+) и грам(−) бактерий» — кафедральная методичка «Общая микробиология», стр. 25.</p>
 `},
-{h:'Пептидогликан: молекулярный каркас',img:SVG_WALL_DETAIL,body:`
+{h:'Пептидогликан: молекулярный каркас',img:WALL_PG_IMG,body:`
 <p>Пептидогликан, или муреин, — сетчатый полимер, состоящий из чередующихся сахарных остатков и коротких пептидных цепей. Именно поперечные связи между цепями придают стенке прочность.</p>
 <div class="facts">
 <div class="fact"><strong>Гликановый остов</strong>Чередующиеся остатки N-ацетилглюкозамина (NAG) и N-ацетилмурамовой кислоты (NAM), соединённые β-1,4-связями.</div>
@@ -934,7 +886,8 @@ addTheory('1.3',[
 <div class="fact"><strong>Функциональный результат</strong>Формируется трёхмерная сетка, которая сохраняет форму клетки и препятствует её разрыву под действием внутреннего осмотического давления.</div>
 </div>
 <p><b>Ключевая мишень:</b> транспептидазы (пенициллин-связывающие белки, PBP) участвуют в сшивании пептидогликана. β-лактамы ингибируют эти ферменты и нарушают построение стенки.</p>
-<p class="note">Точная химическая схема нужна для понимания мишени антибиотиков, но не заменяет изучение различий Гр+ и Гр−.</p>`},
+<p class="note">Точная химическая схема нужна для понимания мишени антибиотиков, но не заменяет изучение различий Гр+ и Гр−.</p>
+<p class="note" style="font-size:11.5px">Схема: рис. 3-4 «Строение пептидогликана» — та же методичка, стр. 24 (стрелки — мишени пенициллина и лизоцима).</p>`},
 {h:'Грамположительная клеточная стенка',img:SVG_GP,body:`
 <p>У типичных грамположительных бактерий стенка содержит толстый, многослойный пептидогликан. Наружной мембраны, характерной для Гр− бактерий, нет.</p>
 <div class="facts">
