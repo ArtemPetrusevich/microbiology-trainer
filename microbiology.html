@@ -233,6 +233,21 @@ button{border-radius:12px}
 #app.vit .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 #app.vit .dash-note{margin:16px 0 0;font-size:13.5px;color:#4e594c}
 @media(max-width:760px){#app.vit h1{margin:0 0 28px}}
+
+/* Мобильная подгонка витрины: цвет карточек, сетки, без горизонтального перелива */
+html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
+.mod{color:var(--ink)}
+.modttl{color:var(--ink)}
+@media(max-width:760px){
+  #app.vit h1{font-size:clamp(28px,8.6vw,46px);letter-spacing:.03em}
+}
+@media(max-width:560px){
+  #app.vit .stats-grid{grid-template-columns:repeat(2,1fr);gap:14px 10px}
+  .stats-grid .big{font-size:34px}
+  #app.vit .card{padding:16px 18px 18px}
+  #app.vit .dash-title{font-size:clamp(22px,5.4vw,26px)}
+}
 </style>
 </head>
 <body>

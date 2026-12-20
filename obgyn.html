@@ -219,6 +219,19 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 .tcard.clickable{cursor:pointer}
 .tstat{margin-top:14px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;min-height:34px;font-size:13px;font-weight:600;line-height:1}
 .tcard:nth-child(even) .tstat{border-color:rgba(244,240,230,.75)}
+
+/* Мобильная подгонка: влезающие заголовки, сетки, без горизонтального перелива */
+html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
+@media(max-width:760px){
+  .hero h1{font-size:clamp(28px,8.6vw,46px);letter-spacing:.03em}
+  .modview h1{font-size:clamp(26px,7vw,40px);letter-spacing:.02em}
+  .card{padding:16px 18px 18px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:14px 10px}
+  .big{font-size:34px}
+  .group h2{font-size:clamp(24px,5.4vw,30px)}
+  .dash-title{font-size:clamp(22px,5.4vw,26px)}
+}
 </style>
 </head>
 <body>
