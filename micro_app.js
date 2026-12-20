@@ -4336,6 +4336,7 @@ const modBtn = m => {
   const r = S.results[m.id];
   return `<button class="mod" onclick="openModById('${m.id}')">
     <div class="modttl">${m.title}</div>
+    ${r !== undefined ? `<div class="prog"><div class="bar"><i style="width:${r}%"></i></div><div class="prog-line">Пройдено: ${r}%</div></div>` : ''}
     ${r !== undefined ? `<span class="score-pill">Продолжить · ${r}%</span>` : `<span class="tag">Начать</span>`}
   </button>`;
 };
