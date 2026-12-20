@@ -4341,14 +4341,12 @@ const modBtn = m => {
 };
 home = function(){
   const groups = moduleGroups();
-  const subsWord = n => n === 1 ? 'подмодуль' : (n < 5 ? 'подмодуля' : 'подмодулей');
   const groupCard = (g, i) => {
     const done = g.subs.filter(m => S.results[m.id] !== undefined);
     const avg = done.length ? Math.round(done.reduce((s,m) => s + S.results[m.id], 0) / done.length) : null;
     return `<button class="mod" onclick="openModGroup(${i})">
       <div class="modnum">модуль ${g.num}</div>
       <div class="modttl">${g.title}</div>
-      <div class="modmeta">${g.subs.length} ${subsWord(g.subs.length)} · ${g.eq}</div>
       ${avg !== null ? `<div class="prog"><div class="bar"><i style="width:${avg}%"></i></div><div class="prog-line">Освоено ${done.length} из ${g.subs.length} · в среднем ${avg}%</div></div>` : ''}
       ${avg !== null ? `<span class="score-pill">Продолжить · ${avg}%</span>` : `<span class="tag">Открыть карту</span>`}
     </button>`;
