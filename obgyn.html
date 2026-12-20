@@ -146,6 +146,26 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
 .menu-btn:hover{transform:scale(1.06)}
 .status{transition:background .15s ease}
 .menu{transition:opacity .15s ease,transform .15s ease}
+
+/* Карточки модулей в стиле микробиологии */
+.mod{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:28px 26px 22px;border:0;
+  border-radius:18px;background:var(--paper);box-shadow:0 18px 36px rgba(48,40,22,.14);min-height:248px;
+  text-align:left;width:100%;cursor:pointer;font:inherit;color:var(--ink);
+  transition:transform .16s ease,box-shadow .16s ease}
+.mod:hover{transform:translateY(-3px);box-shadow:0 24px 44px rgba(48,40,22,.19)}
+.mod:active{transform:translateY(-1px)}
+.modnum{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4e594c;margin-bottom:12px}
+.modttl{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(24px,2.8vw,30px);
+  line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+.modmeta{color:#4e594c;font-size:15px;line-height:1.45;margin-top:10px}
+.prog{margin-top:16px;width:100%}
+.prog-line{margin-top:6px;font-size:13px;line-height:1.35;color:#4e594c}
+.bar{height:5px;border-radius:4px;overflow:hidden;background:rgba(30,51,34,.12)}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .35s}
+.tag{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--ink);color:var(--ink);background:transparent;border-radius:999px;
+  padding:8px 16px;min-height:40px;font-size:14px;font-weight:600;line-height:1}
+button:focus-visible{outline:3px solid #c98a22;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -166,20 +186,20 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
 <main class="hero" id="gridView">
   <h1>Акушерство и гинекология</h1>
   <div class="courses">
-<a class="course light" href="#m1"><h2>1. Организация помощи и санэпидрежим</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m2"><h2>2. Репродуктивная система и возрастные периоды</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m3"><h2>3. Нарушения менструального цикла и нейроэндокринные синдромы</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m4"><h2>4. Инфекции в гинекологии</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m5"><h2>5. Доброкачественная и злокачественная патология; «острый живот»</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m6"><h2>6. Аборты, невынашивание, бесплодие, ВРТ</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m7"><h2>7. Контрацепция и планирование семьи</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m8"><h2>8. Пролапс, травмы, пороки развития</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m9"><h2>9. Физиологическая беременность</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m10"><h2>10. Экстрагенитальная патология и беременность</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m11"><h2>11. Осложнения беременности</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m12"><h2>12. Роды и родоразрешение</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m13"><h2>13. Послеродовой период</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m14"><h2>14. Новорождённый</h2><span class="status"><i></i> Открыть карту</span></a>
+<button class="mod" onclick="location.hash='#m1'"><div class="modnum">модуль 1</div><div class="modttl">Организация помощи и санэпидрежим</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m2'"><div class="modnum">модуль 2</div><div class="modttl">Репродуктивная система и возрастные периоды</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m3'"><div class="modnum">модуль 3</div><div class="modttl">Нарушения менструального цикла и нейроэндокринные синдромы</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m4'"><div class="modnum">модуль 4</div><div class="modttl">Инфекции в гинекологии</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m5'"><div class="modnum">модуль 5</div><div class="modttl">Доброкачественная и злокачественная патология; «острый живот»</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m6'"><div class="modnum">модуль 6</div><div class="modttl">Аборты, невынашивание, бесплодие, ВРТ</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m7'"><div class="modnum">модуль 7</div><div class="modttl">Контрацепция и планирование семьи</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m8'"><div class="modnum">модуль 8</div><div class="modttl">Пролапс, травмы, пороки развития</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m9'"><div class="modnum">модуль 9</div><div class="modttl">Физиологическая беременность</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m10'"><div class="modnum">модуль 10</div><div class="modttl">Экстрагенитальная патология и беременность</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m11'"><div class="modnum">модуль 11</div><div class="modttl">Осложнения беременности</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m12'"><div class="modnum">модуль 12</div><div class="modttl">Роды и родоразрешение</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m13'"><div class="modnum">модуль 13</div><div class="modttl">Послеродовой период</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
+<button class="mod" onclick="location.hash='#m14'"><div class="modnum">модуль 14</div><div class="modttl">Новорождённый</div><div class="modmeta">теория и практика</div><div class="prog"><div class="bar"><i style="width:0%"></i></div><div class="prog-line">Пройдено: 0%</div></div><span class="tag">Начать</span></button>
   </div>
 </main>
 
