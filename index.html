@@ -8,300 +8,271 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#2f6f5e">
+<meta name="theme-color" content="#ccc1a3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f5f0; --card:#fffdf8; --ink:#1d2321; --muted:#6b7570;
-  --line:#e2ded2; --accent:#2f6f5e; --accent-soft:#e6f0ec;
-  --violet:#6b4fa0; --crimson:#b4443a; --amber:#c98a22;
-  --ok:#2f7d5d; --bad:#b4443a;
-  --shadow:0 1px 2px rgba(29,35,33,.05),0 8px 24px -12px rgba(29,35,33,.18);
+  --bg:#ccc1a3; --card:#f3efe3; --ink:#1e3322; --muted:#5c6658;
+  --line:#c3b89a; --accent:#1e3322; --accent-soft:#e7e1d2;
+  --cream:#f3efe3; --forest:#273929; --paper:#eee8da;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.55;display:flex;flex-direction:column;min-height:100vh}
-.wrap{max-width:780px;margin:0 auto;padding:18px 16px 64px;flex:1 0 auto;width:100%}
-h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(24px,5vw,33px)}
-.sub{color:var(--muted);font-size:14.5px;margin-top:7px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);overflow:hidden}
-.card+.card{margin-top:14px}
-button{font:inherit;cursor:pointer;border:none;border-radius:10px}
-.btn{background:var(--accent);color:#fff;padding:12px 20px;font-weight:600;font-size:15px}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
-.btn:disabled{opacity:.4;cursor:default}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.sp{justify-content:space-between}
-.tag{display:inline-block;font-size:11.5px;font-weight:600;text-transform:uppercase;
-  letter-spacing:.07em;padding:4px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
-.tag.grey{background:#eeebe3;color:var(--muted)}
+html,body{margin:0}
+body{
+  min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;
+  display:flex;flex-direction:column;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
 
-.mod{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);
-  border-radius:13px;background:var(--card);margin-top:10px;text-align:left;width:100%}
-.mod:hover{border-color:var(--accent)}
-.mod[data-locked="1"]{opacity:.55;cursor:default}
-.mod[data-locked="1"]:hover{border-color:var(--line)}
-.modnum{flex:0 0 38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);
-  display:grid;place-items:center;font-weight:700;font-size:14px}
-.modttl{font-weight:600;font-size:15px;line-height:1.3}
-.modmeta{color:var(--muted);font-size:13px;margin-top:2px}
-.score-pill{font-size:12.5px;font-weight:700;color:var(--ok);background:#e8f3ed;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:26px 36px 0;position:relative;z-index:40;
+}
+.logo{
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;
+  font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;text-decoration:none;line-height:1;
+}
+.top-actions{display:flex;align-items:center;gap:10px}
+.login-btn{
+  background:transparent;border:1.5px solid var(--ink);border-radius:12px;
+  padding:7px 22px;min-height:44px;font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:22px;line-height:1;
+}
+.login-btn:hover{background:rgba(30,51,34,.06)}
+.menu-btn{
+  width:44px;height:44px;border:none;background:transparent;border-radius:10px;
+  display:grid;gap:5px;place-content:center;padding:0;
+}
+.menu-btn span{display:block;width:22px;height:1.6px;background:var(--ink);border-radius:1px}
+.menu-btn[aria-expanded="true"]{background:rgba(30,51,34,.08)}
 
-.group{margin-top:28px;margin-bottom:10px}
-.group h2{font-size:clamp(25px,4vw,32px);font-weight:700;line-height:1.15;color:var(--ink)}
-.group .sub{margin:10px 0 0;font-size:clamp(16px,2.4vw,21px);line-height:1.35}
+.menu{
+  position:absolute;top:78px;right:28px;z-index:50;width:min(320px,calc(100vw - 32px));
+  background:var(--cream);border-radius:16px;padding:8px;
+  box-shadow:0 18px 40px rgba(40,35,20,.16);
+}
+.menu a,.menu button{
+  display:block;width:100%;text-align:left;text-decoration:none;color:var(--ink);
+  background:none;border:none;border-radius:10px;padding:12px 14px;font-size:15px;
+}
+.menu a:hover,.menu button:hover{background:rgba(30,51,34,.06)}
 
-.slide-img{background:#fffefb;border:1px solid var(--line);border-radius:12px;padding:10px;margin:14px 0;overflow:hidden}
-.slide-img svg,.slide-img img{display:block;width:100%;height:auto;max-width:100%;border-radius:6px}
-button:focus-visible{outline:3px solid #c98a22;outline-offset:3px}
-@media(max-width:420px){.card{padding:15px}.qtext{font-size:16px}.opt{padding:11px 10px;font-size:14px}.wrap{padding-left:12px;padding-right:12px}}
-.photo-cap{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
-.topic-stat{margin:10px 0}.topic-stat .row{font-size:13px;color:var(--muted);gap:8px}.topic-stat .row b{color:var(--ink);white-space:nowrap}.topic-stat .bar{height:6px;margin-top:5px}
-.theory p{font-size:15.2px;margin:9px 0;overflow-wrap:break-word}
-.theory ul{margin:9px 0;padding-left:20px;font-size:14.8px}
-.theory li{margin:6px 0;overflow-wrap:break-word}
-.theory b{color:#111}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--line)}
-.dot.on{background:var(--accent);transform:scale(1.3)}
-.hl{background:linear-gradient(transparent 62%,#ffe9a8 62%);padding:0 1px}
+.hero{flex:1;width:min(1080px,100%);margin:0 auto;padding:64px 22px 36px}
+.hero h1{
+  margin:0 0 54px;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:600;font-size:clamp(46px,8.4vw,96px);line-height:.92;letter-spacing:.045em;
+  text-transform:uppercase;
+}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.course{
+  display:flex;flex-direction:column;min-height:248px;border-radius:18px;padding:30px 28px 24px;
+  text-decoration:none;box-shadow:0 18px 36px rgba(48,40,22,.14);
+  transition:transform .16s ease;
+}
+.course:hover{transform:translateY(-2px)}
+.course h2{
+  margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;
+  font-size:clamp(28px,3vw,38px);line-height:1.12;letter-spacing:-.01em;
+}
+.course .meta{margin:16px 0 0;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}
+.course.light{background:var(--paper);color:var(--ink)}
+.course.light .meta{color:#4e594c}
+.course.dark{background:var(--forest);color:#f4f0e6}
+.course.dark .meta{color:rgba(244,240,230,.78)}
+.status{
+  margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  border-radius:999px;padding:8px 16px;min-height:40px;font-size:15px;line-height:1;
+  background:transparent;
+}
+.course.light .status{border:1.5px solid var(--ink);color:var(--ink)}
+.course.dark .status{border:1.5px solid rgba(244,240,230,.72);color:#f4f0e6}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block}
+.course.dark .status i{display:none}
+.prog{margin-top:16px}
+.bar{height:4px;border-radius:4px;overflow:hidden;background:rgba(30,51,34,.12)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.course.dark .bar{background:rgba(244,240,230,.18)}
+.course.dark .bar i{background:#f4f0e6}
+.prog-line{margin-top:6px;font-size:13px;line-height:1.35}
+.course.light .prog-line{color:#4e594c}
+.course.dark .prog-line{color:rgba(244,240,230,.75)}
 
-.facts{display:grid;gap:10px;margin:14px 0}
-.theory-cards{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0 16px}
-.theory-card{background:#f8f6f0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
-.theory-card-title{font-weight:700;color:var(--accent);font-size:14px;line-height:1.35;margin-bottom:7px}
-.theory-card-detail{font-size:14px;line-height:1.48;color:var(--ink);margin-top:5px;overflow-wrap:anywhere}
-.theory-card-detail b{display:inline;color:var(--muted);font-size:11px;letter-spacing:.045em;text-transform:uppercase;margin-right:5px}
-.theory-card-detail:first-of-type{margin-top:0}
-.theory-cards.compare .theory-card{background:#fbfaf6}
-.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.quiz-exit{font-size:12.5px;padding:7px 11px;white-space:nowrap}
+.site-footer{margin-top:auto;padding:8px 36px 28px}
+.site-footer-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+.sf-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px}
+.sf-sub2{font-size:13px;color:#4e594c;margin-top:2px}
+.sf-links{display:flex;gap:16px;flex-wrap:wrap}
+.sf-links a,.sf-links button{
+  background:none;border:none;padding:0;color:var(--ink);text-decoration:none;font-size:13.5px;
+}
+.sf-links a:hover,.sf-links button:hover{text-decoration:underline}
 
-.fact{background:#f8f6f0;border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:14.3px}
-.fact strong{display:block;font-size:12.5px;color:var(--accent);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
-.fact-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:520px){.fact-row{grid-template-columns:1fr}}
+.sheet-bg{position:fixed;inset:0;background:rgba(30,40,28,.35);z-index:80}
+.sheet{
+  position:fixed;z-index:81;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(440px,calc(100vw - 32px));background:var(--cream);color:var(--ink);
+  border-radius:18px;padding:26px 24px 22px;box-shadow:0 24px 50px rgba(40,35,20,.22);
+}
+.sheet h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px}
+.sheet p{margin:12px 0 0;font-size:15.5px;color:#3e4a3d}
+.sheet-actions{display:flex;justify-content:flex-end;margin-top:20px}
+.sheet-actions button{
+  background:var(--forest);color:#f4f0e6;border:none;border-radius:12px;padding:10px 18px;min-height:44px;
+}
 
-.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:12px;gap:8px;flex-wrap:wrap}
-.bar{height:5px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
-.bar i{display:block;height:100%;background:var(--accent);transition:width .35s}
-.qtext{font-size:17px;font-weight:600;font-family:Spectral,serif;line-height:1.4;overflow-wrap:break-word}
-.opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
-.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line);
-  border-radius:11px;padding:12px 14px;font-size:14.8px;width:100%;transition:.14s;overflow-wrap:break-word}
-.opt:hover:not(:disabled){border-color:var(--accent);background:#fcfffd}
-.opt .let{flex:0 0 24px;height:24px;border-radius:7px;background:#f1efe8;color:var(--muted);
-  display:grid;place-items:center;font-weight:700;font-size:12.5px}
-.opt.good{border-color:var(--ok);background:#eef7f2}
-.opt.good .let{background:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--bad);background:#fcf0ef}
-.opt.wrong .let{background:var(--bad);color:#fff}
-.fb{margin-top:14px;border-radius:12px;padding:14px;font-size:14.5px;border:1px solid;overflow-wrap:break-word}
-.fb.good{background:#eef7f2;border-color:#c6e3d4}
-.fb.bad{background:#fcf0ef;border-color:#f0d2cf}
-.fb b{display:block;margin-bottom:4px;font-size:14px}
-.hintbtn{background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 0;margin-top:10px}
-.hintbox{margin-top:8px;font-size:14px;color:var(--amber);background:#fdf6e6;border:1px solid #f0e2c0;
-  border-radius:10px;padding:10px 12px;overflow-wrap:break-word}
-
-.ring{display:grid;place-items:center;margin:6px auto 14px}
-.big{font-size:40px;font-weight:700;font-family:Spectral,serif}
-.mistake{border-left:3px solid var(--bad);padding:8px 0 8px 12px;margin:10px 0;font-size:14.3px;overflow-wrap:break-word}
-.mistake .t{font-weight:600}
-.mistake .m{color:var(--muted);margin-top:3px}
-.legend{font-size:13px;color:var(--muted);margin-top:6px}
-
-/* Режим распознавания микропрепаратов */
-.micro-entry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;margin:18px 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#edf4ef,#fffdf8);color:var(--ink);cursor:pointer}
-.micro-entry .micro-icon{font-size:28px}.micro-entry strong{display:block;font-size:16px;margin-bottom:4px}.micro-entry small{display:block;color:var(--muted);line-height:1.45}
-.micro-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 18px}.micro-toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer}.micro-toggle.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.micro-image{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin:12px auto 16px;max-width:680px}.micro-image .slide-img{max-width:100%;margin:0 auto}.micro-image img{max-height:390px;object-fit:contain}.micro-source{font-size:12px;color:var(--muted);margin:8px 2px 0;line-height:1.4}
-.micro-prompt{font:600 19px/1.4 'Inter',sans-serif;margin:12px 0}.micro-note{font-size:13px;color:var(--muted);line-height:1.5;background:#f3f1e9;border-radius:12px;padding:11px 13px;margin:12px 0}.micro-feedback{padding:14px;border-radius:14px;margin-top:14px;line-height:1.55}.micro-feedback.good{background:#e8f3ed;border:1px solid #b9d8c7}.micro-feedback.bad{background:#f8ece8;border:1px solid #e7c5bb}.micro-stat{font-size:13px;color:var(--muted)}
-@media(max-width:560px){.micro-entry{padding:14px}.micro-prompt{font-size:17px}.micro-image{padding:6px}.micro-image img{max-height:280px}.micro-toolbar{gap:6px}}
-
-
-/* v2.3 — комплексное описание микропрепарата */
-.complex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.complex-field{min-width:0}.complex-field label{display:block;font-weight:650;font-size:14px;margin:0 0 6px}
-.complex-field select{width:100%;min-height:46px;border:1px solid var(--line,#d8ddd4);border-radius:12px;padding:10px;background:var(--card,#fff);color:inherit;font:inherit}
-.complex-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.complex-feedback{margin-top:14px;padding:14px;border-radius:14px;background:var(--soft,#f2f4ee);line-height:1.55}
-.complex-feedback .ok{color:#23734b}.complex-feedback .bad{color:#a34236}.complex-progress{font-size:13px;color:var(--muted,#777);margin:8px 0}
-@media(max-width:560px){.complex-grid{grid-template-columns:1fr}.complex-actions>*{width:100%}.complex-field select{font-size:16px}}
-
-
-/* AuStudy — хаб предметов */
-.brand{display:flex;align-items:center;gap:13px;margin-top:6px}
-.brand-mark{flex:0 0 46px;height:46px;border-radius:13px;background:var(--accent);color:#fff;
-  display:grid;place-items:center;font-family:Spectral,Georgia,serif;font-weight:600;font-size:21px;box-shadow:var(--shadow)}
-.brand-name{font-family:Spectral,Georgia,serif;font-size:23px;font-weight:600;letter-spacing:-.01em}
-.brand-sub{color:var(--muted);font-size:13.5px;margin-top:1px}
-.subject{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);
-  border-radius:14px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);margin-top:12px;transition:border-color .15s}
-.subject:hover{border-color:var(--accent)}
-.subject .modnum{flex:0 0 46px;height:46px;font-size:20px}
-.subject .bar{margin:0}
-.subject.ghost{border-style:dashed;background:transparent;box-shadow:none;cursor:default}
-.subject.ghost:hover{border-color:var(--line)}
-.subject.ghost .modnum{background:#eeebe3;color:var(--muted)}
-
-/* Промо установки PWA (AuStudy) */
-.inst-bg{position:fixed;inset:0;background:rgba(29,35,33,.45);z-index:9998}
-.inst-sheet{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);background:var(--card,#fffdf8);border-radius:20px 20px 0 0;border:1px solid var(--line,#e2ded2);border-bottom:none;padding:16px 18px 22px;box-shadow:0 -8px 40px rgba(29,35,33,.28);max-height:86vh;overflow-y:auto}
-@media(min-width:640px){.inst-sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:20px;border-bottom:1px solid var(--line,#e2ded2);padding:24px}}
-.inst-grip{width:38px;height:4px;border-radius:2px;background:var(--line,#e2ded2);margin:0 auto 14px}
+/* Промо установки PWA */
+.inst-bg{position:fixed;inset:0;background:rgba(30,40,28,.4);z-index:9998}
+.inst-sheet{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);background:var(--cream);border-radius:20px 20px 0 0;padding:16px 18px 22px;box-shadow:0 -8px 40px rgba(40,35,20,.28);max-height:86vh;overflow-y:auto}
+@media(min-width:640px){.inst-sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:20px;padding:24px}}
+.inst-grip{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
 @media(min-width:640px){.inst-grip{display:none}}
-.inst-x{position:absolute;top:10px;right:10px;background:transparent;color:var(--muted,#6b7570);font-size:15px;padding:8px;line-height:1}
+.inst-x{position:absolute;top:10px;right:10px;background:transparent;border:none;color:var(--muted);font-size:15px;padding:8px;line-height:1}
 .inst-head{display:flex;gap:12px;align-items:flex-start;padding-right:30px}
-.inst-appicon{width:48px;height:48px;border-radius:11px;box-shadow:0 1px 3px rgba(29,35,33,.18)}
-.inst-head h2{font-size:20px}
-.inst-sub{color:var(--muted,#6b7570);font-size:13.5px;margin-top:4px;line-height:1.45}
-.inst-tabs{display:flex;gap:6px;margin:14px 0 12px;background:#f1efe8;border-radius:12px;padding:4px}
-.inst-tab{flex:1;background:transparent;color:var(--muted,#6b7570);font-size:13.5px;font-weight:600;padding:8px;border-radius:9px}
-.inst-tab.active{background:var(--card,#fffdf8);color:var(--accent,#2f6f5e);box-shadow:0 1px 3px rgba(29,35,33,.12)}
+.inst-appicon{width:48px;height:48px;border-radius:11px}
+.inst-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;margin:0}
+.inst-sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
+.inst-tabs{display:flex;gap:6px;margin:14px 0 12px;background:rgba(30,51,34,.06);border-radius:12px;padding:4px}
+.inst-tab{flex:1;background:transparent;border:none;color:var(--muted);font-size:13.5px;font-weight:600;padding:8px;border-radius:9px}
+.inst-tab.active{background:var(--cream);color:var(--ink);box-shadow:0 1px 3px rgba(40,35,20,.12)}
 .inst-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:instep}
-.inst-steps li{display:flex;gap:11px;align-items:center;background:#f8f6f0;border:1px solid var(--line,#e2ded2);border-radius:12px;padding:11px 13px;font-size:14.3px;line-height:1.4}
-.inst-steps li::before{counter-increment:instep;content:counter(instep);flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent-soft,#e6f0ec);color:var(--accent,#2f6f5e);display:grid;place-items:center;font-size:12px;font-weight:700}
-.inst-steps .ic{flex:0 0 26px;height:26px;border-radius:7px;border:1.5px solid var(--line,#e2ded2);display:grid;place-items:center;color:var(--accent,#2f6f5e)}
-.inst-note{font-size:12.5px;color:var(--muted,#6b7570);margin:10px 0 0;line-height:1.45}
+.inst-steps li{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.35);border-radius:12px;padding:11px 13px;font-size:14.3px;line-height:1.4}
+.inst-steps li::before{counter-increment:instep;content:counter(instep);flex:0 0 22px;height:22px;border-radius:50%;background:rgba(30,51,34,.08);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:700}
+.inst-steps .ic{flex:0 0 26px;height:26px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.inst-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.45}
 .inst-actions{display:flex;gap:10px;margin-top:16px;justify-content:flex-end}
-.inst-native{width:100%;margin-bottom:12px}
+.inst-native{width:100%;margin-bottom:12px;background:var(--forest);color:#f4f0e6;border:none;border-radius:12px;padding:12px;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 16px;min-height:44px}
 .inst-lock{overflow:hidden}
 
-/* Шапка сайта */
-.site-header{position:sticky;top:0;z-index:100;background:rgba(247,245,240,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.site-header-in{max-width:780px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.site-header .brand{margin-top:0}
-a.brand{color:inherit;text-decoration:none}
-.site-nav{display:flex;gap:8px}
-.site-nav a{font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);white-space:nowrap}
-.site-nav a:hover{border-color:var(--accent)}
-@media(max-width:460px){.site-header .brand-sub{display:none}.site-nav a{padding:7px 10px;font-size:12.5px}}
-/* Подвал сайта */
-.site-footer{margin-top:48px;border-top:1px solid var(--line);background:#f1efe8}
-.site-footer-in{max-width:780px;margin:0 auto;padding:26px 16px 30px}
-.sf-top{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
-.sf-brand{display:flex;gap:11px;align-items:center}
-.sf-mark{flex:0 0 38px;height:38px;border-radius:11px;font-size:17px}
-.sf-name{font-family:Spectral,Georgia,serif;font-size:18px;font-weight:600}
-.sf-sub2{color:var(--muted);font-size:12.5px;margin-top:1px}
-.sf-links{display:grid;gap:8px}
-.sf-links a,.sf-links button{font:inherit;font-size:13.5px;color:var(--accent);text-decoration:none;background:none;border:none;padding:0;text-align:left}
-.sf-links a:hover,.sf-links button:hover{text-decoration:underline}
-.sf-bottom{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:760px){
+  .top{padding:18px 16px 0}
+  .hero{padding:42px 16px 24px}
+  .hero h1{margin-bottom:28px}
+  .courses{grid-template-columns:1fr}
+  .course{min-height:0}
+  .status{margin-top:22px}
+  .site-footer{padding:8px 16px 22px}
+  .menu{right:12px;top:68px}
+  .login-btn{font-size:20px;padding:6px 16px}
+}
 </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="site-header-in">
-    <a class="brand" href="index.html">
-      <div class="brand-mark">Au</div>
-      <div>
-        <div class="brand-name">AuStudy</div>
-        <div class="brand-sub">подготовка к медицинским экзаменам</div>
-      </div>
-    </a>
-    <nav class="site-nav">
-      <a href="obgyn.html">Акушерство</a>
-      <a href="microbiology.html">Микробиология</a>
-    </nav>
+<header class="top">
+  <a class="logo" href="index.html">AuStudy</a>
+  <div class="top-actions">
+    <button class="login-btn" id="loginBtn" type="button">Войти</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="siteMenu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
+  <nav class="menu" id="siteMenu" hidden>
+    <a href="microbiology.html">Медицинская микробиология</a>
+    <a href="obgyn.html">Акушерство и гинекология</a>
+    <button type="button" id="sfInstall">Установить на домашний экран</button>
+    <a href="https://github.com/ArtemPetrusevich/microbiology-trainer" target="_blank" rel="noopener">Исходный код на GitHub</a>
+  </nav>
 </header>
 
-<div class="wrap">
-
-
-  <div class="group">
-    <h2>Предметы</h2>
-    <p class="sub">Выбери дисциплину. Прогресс хранится локально в браузере.</p>
+<main class="hero">
+  <h1>Учиться глубже</h1>
+  <div class="courses">
+    <a class="course light" href="microbiology.html">
+      <h2>Медицинская микробиология</h2>
+      <p class="meta">полный курс · 149 ситуационных задач · 24 микропрепарата</p>
+      <div class="prog" id="micro-prog"></div>
+      <span class="status" id="micro-tag"><i></i> открыт</span>
+    </a>
+    <a class="course dark" href="obgyn.html">
+      <h2>Акушерство и гинекология</h2>
+      <p class="meta">4 курс · 14 модулей · в наполнении</p>
+      <div class="prog" id="obgyn-prog"></div>
+      <span class="status" id="obgyn-tag"><i></i> в сборке</span>
+    </a>
   </div>
-
-  <a class="subject" href="microbiology.html">
-    <div class="modnum">🧫</div>
-    <div style="flex:1;min-width:0">
-      <div class="modttl">Медицинская микробиология</div>
-      <div class="modmeta">полный курс · 149 ситуационных задач · 24 микропрепарата</div>
-      <div id="micro-prog"></div>
-    </div>
-    <span class="tag" id="micro-tag">открыт</span>
-  </a>
-
-  <a class="subject" href="obgyn.html">
-    <div class="modnum">👶</div>
-    <div style="flex:1;min-width:0">
-      <div class="modttl">Акушерство и гинекология</div>
-      <div class="modmeta">4 курс МПФ · 14 модулей · банк вопросов в наполнении</div>
-      <div id="obgyn-prog"></div>
-    </div>
-    <span class="tag grey" id="obgyn-tag">в сборке</span>
-  </a>
-
-  <div class="subject ghost" aria-disabled="true">
-    <div class="modnum">＋</div>
-    <div style="flex:1;min-width:0">
-      <div class="modttl" style="color:var(--muted)">Новые предметы</div>
-      <div class="modmeta">Скоро: добавим по мере подготовки</div>
-    </div>
-  </div>
-
-
-</div>
+</main>
 
 <footer class="site-footer">
   <div class="site-footer-in">
-    <div class="sf-top">
-      <div class="sf-brand">
-        <div class="brand-mark sf-mark">Au</div>
-        <div>
-          <div class="sf-name">AuStudy</div>
-          <div class="sf-sub2">учебная платформа для подготовки к экзаменам</div>
-        </div>
-      </div>
-      <nav class="sf-links">
-        <a href="obgyn.html">Акушерство и гинекология</a>
-          <a href="microbiology.html">Тренажёр по микробиологии</a>
-        <button type="button" id="sfInstall" onclick="if(window.AuStudyShowInstall)AuStudyShowInstall();">Установить на домашний экран</button>
-        <a href="https://github.com/ArtemPetrusevich/microbiology-trainer" target="_blank" rel="noopener">Исходный код на GitHub</a>
-      </nav>
+    <div>
+      <div class="sf-name">AuStudy</div>
+      <div class="sf-sub2">Прогресс хранится локально в этом браузере</div>
     </div>
-    <div class="sf-bottom">© 2026 AuStudy · Прогресс обучения хранится локально в вашем браузере</div>
+    <nav class="sf-links">
+      <a href="microbiology.html">Микробиология</a>
+      <a href="obgyn.html">Акушерство</a>
+    </nav>
   </div>
 </footer>
+
+<div class="sheet-bg" id="loginBg" hidden></div>
+<div class="sheet" id="loginSheet" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <h2 id="loginTitle">Вход</h2>
+  <p>Аккаунт пока не нужен. Прогресс по предметам остаётся в этом браузере и никуда не отправляется.</p>
+  <div class="sheet-actions"><button type="button" id="loginClose">Понятно</button></div>
+</div>
+
 <script>
-// Прогресс из localStorage, который заполняют microbiology.html и obgyn.html (тот же origin)
 (function(){
-  function renderSubject(tagId, boxId, metaKey, resKey, tasksKey) {
-    const pill = document.getElementById(tagId), box = document.getElementById(boxId);
-    if (!pill && !box) return;
-    let meta = null, res = {}, done = [];
+  function renderSubject(boxId, metaKey, resKey, tasksKey) {
+    var box = document.getElementById(boxId);
+    if (!box) return;
+    var meta = null, res = {}, done = [];
     try { meta = JSON.parse(localStorage.getItem(metaKey) || 'null'); } catch (e) {}
     try { res = JSON.parse(localStorage.getItem(resKey) || 'null') || {}; } catch (e) {}
     try { done = (JSON.parse(localStorage.getItem(tasksKey) || 'null') || {}).done || []; } catch (e) {}
-    if (!meta || !Array.isArray(meta.modules) || !meta.modules.length) return; // нет меты — карточка остаётся без прогресса
-    if (typeof res !== 'object') res = {};
+    if (!meta || !Array.isArray(meta.modules) || !meta.modules.length) return;
+    if (typeof res !== 'object' || !res) res = {};
     if (!Array.isArray(done)) done = [];
-
-    const ids = meta.modules;
-    const doneMods = ids.filter(id => typeof res[id] === 'number');
-    const nTasks = Math.min(done.length, meta.tasks || done.length);
-    const total = meta.tasks || 0;
+    var ids = meta.modules;
+    var doneMods = ids.filter(function(id){ return typeof res[id] === 'number'; });
+    var nTasks = Math.min(done.length, meta.tasks || done.length);
+    var total = meta.tasks || 0;
     if (!total) return;
-    // Прогресс = среднее между покрытием модулей и решёнными задачами
-    const pct = Math.round(100 * (doneMods.length / ids.length + nTasks / total) / 2);
-
-    if (pill) { pill.className = 'score-pill'; pill.textContent = pct + '%'; }
-    if (box) {
-      box.innerHTML = '<div class="bar"><i style="width:' + pct + '%"></i></div>'
-        + '<div class="modmeta" style="margin-top:5px">модули ' + doneMods.length + '/' + ids.length
-        + ' · задачи ' + nTasks + '/' + total + '</div>';
-    }
+    var pct = Math.round(100 * (doneMods.length / ids.length + nTasks / total) / 2);
+    box.innerHTML = '<div class="bar"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="prog-line">пройдено ' + pct + '% · модули ' + doneMods.length + '/' + ids.length
+      + ' · задачи ' + nTasks + '/' + total + '</div>';
   }
+  renderSubject('micro-prog','micro_hub_meta_v1','micro_results_v3','micro_tasks_v1');
+  renderSubject('obgyn-prog','obgyn_hub_meta_v1','obgyn_results_v1','obgyn_tasks_v1');
 
-  renderSubject('micro-tag','micro-prog','micro_hub_meta_v1','micro_results_v3','micro_tasks_v1');
-  renderSubject('obgyn-tag','obgyn-prog','obgyn_hub_meta_v1','obgyn_results_v1','obgyn_tasks_v1');
+  var menu = document.getElementById('siteMenu');
+  var menuBtn = document.getElementById('menuBtn');
+  function setMenu(open){
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menuBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setMenu(menu.hidden);
+  });
+  document.addEventListener('click', function(e){
+    if (menu.hidden) return;
+    if (!menu.contains(e.target) && e.target !== menuBtn) setMenu(false);
+  });
+  document.getElementById('sfInstall').addEventListener('click', function(){
+    setMenu(false);
+    if (window.AuStudyShowInstall) window.AuStudyShowInstall();
+  });
+
+  var loginBg = document.getElementById('loginBg');
+  var loginSheet = document.getElementById('loginSheet');
+  function setLogin(open){
+    loginBg.hidden = !open;
+    loginSheet.hidden = !open;
+  }
+  document.getElementById('loginBtn').addEventListener('click', function(){ setLogin(true); });
+  document.getElementById('loginClose').addEventListener('click', function(){ setLogin(false); });
+  loginBg.addEventListener('click', function(){ setLogin(false); });
 })();
 </script>
-<!-- AuStudy: промо установки PWA при первом запуске -->
+
 <div id="installWrap" hidden>
   <div class="inst-bg" id="instBg"></div>
   <div class="inst-sheet" role="dialog" aria-modal="true" aria-labelledby="instTitle">
@@ -327,7 +298,7 @@ a.brand{color:inherit;text-decoration:none}
       <p class="inst-note">Установка работает в Safari. Если открыли сайт из мессенджера или соцсети — сначала откройте его в Safari.</p>
     </div>
     <div class="inst-pane" id="instAndroid" hidden>
-      <button class="btn inst-native" id="instNative" type="button" hidden>Установить приложение</button>
+      <button class="inst-native" id="instNative" type="button" hidden>Установить приложение</button>
       <ol class="inst-steps">
         <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>Откройте меню Chrome (&#8942;)</li>
         <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Выберите «Установить приложение» или «Добавить на главный экран»</li>
@@ -350,7 +321,7 @@ a.brand{color:inherit;text-decoration:none}
   var ua=navigator.userAgent||'';
   var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var isAndroid=/android/i.test(ua);
-  if(!isIOS&&!isAndroid){var sb2=document.getElementById('sfInstall');if(sb2)sb2.hidden=true;wrap.remove();return;}
+  if(!isIOS&&!isAndroid){var sb2=document.getElementById('sfInstall');if(sb2)sb2.hidden=true;}
   var deferred=null;
   var panes={instIOS:document.getElementById('instIOS'),instAndroid:document.getElementById('instAndroid')};
   var tabs=Array.prototype.slice.call(document.querySelectorAll('#instTabs .inst-tab'));
@@ -385,6 +356,7 @@ a.brand{color:inherit;text-decoration:none}
   }
   window.addEventListener('load',function(){
     if(standalone()){wrap.remove();return;}
+    if(!isIOS&&!isAndroid)return;
     var s=st();
     if(s.installed)return;
     if(s.dismissedAt&&Date.now()-s.dismissedAt<RE_DAYS)return;
@@ -393,7 +365,5 @@ a.brand{color:inherit;text-decoration:none}
   window.AuStudyShowInstall=function(){show();};
 })();
 </script>
-<!-- /AuStudy: промо установки PWA -->
-
 </body>
 </html>
