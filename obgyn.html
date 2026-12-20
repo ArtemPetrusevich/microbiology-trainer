@@ -151,20 +151,20 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
 <main class="hero" id="gridView">
   <h1>Акушерство и гинекология</h1>
   <div class="courses">
-<a class="course light" href="#m1"><h2>Организация помощи и санэпидрежим</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m2"><h2>Репродуктивная система и возрастные периоды</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m3"><h2>Нарушения менструального цикла и нейроэндокринные синдромы</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m4"><h2>Инфекции в гинекологии</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m5"><h2>Доброкачественная и злокачественная патология; «острый живот»</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m6"><h2>Аборты, невынашивание, бесплодие, ВРТ</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m7"><h2>Контрацепция и планирование семьи</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m8"><h2>Пролапс, травмы, пороки развития</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m9"><h2>Физиологическая беременность</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m10"><h2>Экстрагенитальная патология и беременность</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m11"><h2>Осложнения беременности</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m12"><h2>Роды и родоразрешение</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m13"><h2>Послеродовой период</h2><span class="status"><i></i> Открыть карту</span></a>
-<a class="course light" href="#m14"><h2>Новорождённый</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m1"><h2>1. Организация помощи и санэпидрежим</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m2"><h2>2. Репродуктивная система и возрастные периоды</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m3"><h2>3. Нарушения менструального цикла и нейроэндокринные синдромы</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m4"><h2>4. Инфекции в гинекологии</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m5"><h2>5. Доброкачественная и злокачественная патология; «острый живот»</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m6"><h2>6. Аборты, невынашивание, бесплодие, ВРТ</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m7"><h2>7. Контрацепция и планирование семьи</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m8"><h2>8. Пролапс, травмы, пороки развития</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m9"><h2>9. Физиологическая беременность</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m10"><h2>10. Экстрагенитальная патология и беременность</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m11"><h2>11. Осложнения беременности</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m12"><h2>12. Роды и родоразрешение</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m13"><h2>13. Послеродовой период</h2><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m14"><h2>14. Новорождённый</h2><span class="status"><i></i> Открыть карту</span></a>
   </div>
 </main>
 
@@ -204,9 +204,9 @@ function renderModule(i){
   document.getElementById('mvTitle').textContent = 'Модуль ' + (i+1) + '. ' + m.title;
 document.getElementById('mvMeta').textContent = '';
   let h = '';
-  m.topics.forEach(function(t){
+  m.topics.forEach(function(t, ti){
     h += '<article class="tcard">'
-      + '<h3 class="tname">' + t.t + '</h3>'
+      + '<h3 class="tname">' + (i+1) + '.' + (ti+1) + '. ' + t.t + '</h3>'
       + '</article>';
   });
   document.getElementById('mvTopics').innerHTML = h;
