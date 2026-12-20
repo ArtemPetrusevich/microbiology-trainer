@@ -2,7 +2,11 @@
 // HTML-страницы всегда берём из сети: кэш остаётся только офлайн-страховкой,
 // чтобы браузер никогда не показывал устаревшую или обрезанную копию страницы.
 // Прочие ресурсы (иконки, манифест) — cache-first.
+<<<<<<< Updated upstream
 const CACHE = 'austudy-v59';
+=======
+const CACHE = 'austudy-v57';;
+>>>>>>> Stashed changes
 const ASSETS = [
   './index.html',
   './microbiology.html',
