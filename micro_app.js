@@ -1553,38 +1553,40 @@ function home(){
   const m2mods = MODULES.filter(m => String(m.id).startsWith('2.'));
   const rest = MODULES.filter(m => !m1mods.includes(m) && !m2mods.includes(m));
   app.innerHTML = `
-  <h1>Микробиология: тренажёр к экзамену</h1>
-  <p class="sub" style="margin:8px 0 0"><a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:600">← AuStudy</a></p>
+  <h1>Медицинская микробиология</h1>
+  <p class="hero-sub">Экзаменационный перечень 2025–2026: 18 модулей · 323 вопроса · 149 задач · 24 микропрепарата<br><a href="index.html" style="color:inherit;text-decoration:none;font-weight:600">← на платформу AuStudy</a></p>
   ${v24Dashboard()}
   <button class="micro-entry" onclick="openMicroMode()"><span class="micro-icon">🔬</span><span><strong>Распознавание микропрепаратов</strong><small>Практика по микрофотографиям: морфология, окраска и метод микроскопии. С подсказками или в экзаменационном режиме.</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
   <p class="sub">Модули 1 и 2 разбиты на самостоятельные подмодули. Теория, схемы, тесты с объяснениями и повторение ошибок.</p>
   <div class="group"><h2>Модуль 1. Морфология, структура, микроскопия</h2>
   <p class="sub">Экзаменационные вопросы: 4, 20, 29, 33, 37, 44, 52, 53</p></div>
-  ${m1mods.map(m => {
+  <div class="courses">${m1mods.map(m => {
     const r = S.results[m.id];
     return `<button class="mod" onclick="openModById('${m.id}')">
-      <div class="modnum">${m.id}</div>
-      <div style="flex:1;min-width:0"><div class="modttl">${m.title}</div>
-      <div class="modmeta">${m.qs} · теория + ${m.quiz.length} вопросов</div></div>
-      ${r !== undefined ? `<span class="score-pill">${r}%</span>` : `<span class="tag">начать</span>`}
+      <div class="modnum">модуль ${m.id}</div>
+      <div class="modttl">${m.title}</div>
+      <div class="modmeta">${m.qs} · теория + ${m.quiz.length} вопросов</div>
+      ${r !== undefined ? `<div class="prog"><div class="bar"><i style="width:${r}%"></i></div><div class="prog-line">Пройдено: ${r}%</div></div>` : ''}
+      ${r !== undefined ? `<span class="score-pill">Продолжить · ${r}%</span>` : `<span class="tag">Начать</span>`}
     </button>`;
-  }).join('')}
+  }).join('')}</div>
   <div class="group"><h2>Модуль 2. Физиология, культивирование и генетика бактерий</h2><p class="sub">Пять самостоятельных подмодулей: от обмена веществ до молекулярной диагностики. Теория разбита на последовательные занятия, тесты распределены по темам.</p></div>
-  ${m2mods.map(m => {
+  <div class="courses">${m2mods.map(m => {
     const r = S.results[m.id];
     return `<button class="mod" onclick="openModById('${m.id}')">
-      <div class="modnum">${m.id}</div>
-      <div style="flex:1;min-width:0"><div class="modttl">${m.title}</div>
-      <div class="modmeta">${m.qs} · ${m.theory.length} карточек теории + ${m.quiz.length} вопросов</div></div>
-      ${r !== undefined ? `<span class="score-pill">${r}%</span>` : `<span class="tag">начать</span>`}
+      <div class="modnum">модуль ${m.id}</div>
+      <div class="modttl">${m.title}</div>
+      <div class="modmeta">${m.qs} · ${m.theory.length} карточек теории + ${m.quiz.length} вопросов</div>
+      ${r !== undefined ? `<div class="prog"><div class="bar"><i style="width:${r}%"></i></div><div class="prog-line">Пройдено: ${r}%</div></div>` : ''}
+      ${r !== undefined ? `<span class="score-pill">Продолжить · ${r}%</span>` : `<span class="tag">Начать</span>`}
     </button>`;
-  }).join('')}
+  }).join('')}</div>
   <div class="group"><h2>Следующие модули</h2><p class="sub">Разделы открываются после подготовки полного учебного пакета.</p></div>
-  ${rest.map(m => `<button class="mod" data-locked="1">
-    <div class="modnum">${m.id}</div>
-    <div style="flex:1;min-width:0"><div class="modttl">${m.title}</div>
-    <div class="modmeta">${m.qs} · <i>скоро</i></div></div>
-    <span class="tag grey">скоро</span></button>`).join('')}
+  <div class="courses">${rest.map(m => `<button class="mod" data-locked="1">
+    <div class="modnum">модуль ${m.id}</div>
+    <div class="modttl">${m.title}</div>
+    <div class="modmeta">${m.qs} · <i>скоро</i></div>
+    <span class="tag grey">Скоро</span></button>`).join('')}</div>
   <p class="legend">Итоговые проценты, незавершённые занятия и положение внутри теории/теста сохраняются локально на этом устройстве при доступном хранилище браузера. Микрофотографии встроены в файл и доступны без интернета.</p>`;
 }
 
@@ -4162,8 +4164,8 @@ function tasksHome(){
   </div>
   <div class="group"><h2>Задачи (${list.length})</h2></div>
   ${list.map(t => `<button class="mod" onclick="openTask(${t.n})">
-    <div class="modnum">${t.n}</div>
-    <div style="flex:1;min-width:0"><div class="modmeta" style="margin-top:0">${t.s.slice(0,140)}…</div></div>
+    <div class="modnum">задача № ${t.n}</div>
+    <div class="modmeta" style="margin-top:0">${t.s.slice(0,140)}…</div>
     ${TSTATE.done.includes(t.n) ? '<span class="score-pill">✓</span>' : (TSTATE.hard.includes(t.n) ? '<span class="tag grey">сложная</span>' : '<span class="tag">открыть</span>')}
   </button>`).join('') || '<p class="sub">Ничего не найдено.</p>'}`;
 }
@@ -4330,24 +4332,26 @@ home = function(){
     const meta = m.navigator ? `${m.qs} · ${m.theory.length} справок`
       : `${m.qs} · ${m.theory.length} карточек + ${m.quiz.length} вопросов`;
     return `<button class="mod" onclick="openModById('${m.id}')">
-      <div class="modnum">${m.id}</div>
-      <div style="flex:1;min-width:0"><div class="modttl">${m.title}</div><div class="modmeta">${meta}</div></div>
-      ${r !== undefined ? `<span class="score-pill">${r}%</span>` : `<span class="tag">начать</span>`}
+      <div class="modnum">модуль ${m.id}</div>
+      <div class="modttl">${m.title}</div>
+      <div class="modmeta">${meta}</div>
+      ${r !== undefined ? `<div class="prog"><div class="bar"><i style="width:${r}%"></i></div><div class="prog-line">Пройдено: ${r}%</div></div>` : ''}
+      ${r !== undefined ? `<span class="score-pill">Продолжить · ${r}%</span>` : `<span class="tag">Начать</span>`}
     </button>`;
   };
   app.innerHTML = `
-  <h1>Микробиология: тренажёр к экзамену</h1>
-  <p class="sub" style="margin:8px 0 0"><a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:600">← AuStudy</a></p>
+  <h1>Медицинская микробиология</h1>
+  <p class="hero-sub">Экзаменационный перечень 2025–2026: 18 модулей · 323 вопроса · 149 задач · 24 микропрепарата<br><a href="index.html" style="color:inherit;text-decoration:none;font-weight:600">← на платформу AuStudy</a></p>
   ${v24Dashboard()}
   <button class="micro-entry" onclick="openMicroMode()"><span class="micro-icon">🔬</span><span><strong>Распознавание микропрепаратов</strong><small>Учебные препараты с описаниями: морфология, окраска, метод микроскопии.</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
   <button class="micro-entry" onclick="openTasks()"><span class="micro-icon">🩺</span><span><strong>Ситуационные задачи</strong><small>149 задач для самопроверки. Переворачиваемые карточки с эталонными ответами, отметки «прорешано» и «сложная».</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
   <button class="micro-entry" onclick="openExamRun()"><span class="micro-icon">🎓</span><span><strong>Итоговый прогон</strong><small>Экзаменационный билет: вопрос по общей микробиологии, тема вопроса №2 и 3 ситуационные задачи. Как на реальном экзамене.</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
   ${moduleHeader('Модуль 1. Морфология, структура, микроскопия', 'Экзаменационные вопросы: 4, 20, 29, 33, 37, 44, 52, 53')}
-  ${g1.map(modBtn).join('')}
+  <div class="courses">${g1.map(modBtn).join('')}</div>
   ${moduleHeader('Модуль 2. Физиология, культивирование и генетика бактерий', 'Экзаменационные вопросы: 3, 9, 18, 23, 31, 49, 54, 56, 58–60')}
-  ${g2.map(modBtn).join('')}
-  ${g3groups.map(g => `${moduleHeader(`Модуль ${g.n}. ${g.title}`, g.examQuestions)}${g.subs.map(modBtn).join('')}`).join('')}
-  ${exam ? `<div class="group"><h2>Самоконтроль</h2></div>${modBtn(exam)}` : ''}
+  <div class="courses">${g2.map(modBtn).join('')}</div>
+  ${g3groups.map(g => `${moduleHeader(`Модуль ${g.n}. ${g.title}`, g.examQuestions)}<div class="courses">${g.subs.map(modBtn).join('')}</div>`).join('')}
+  ${exam ? `<div class="group"><h2>Самоконтроль</h2></div><div class="courses">${modBtn(exam)}</div>` : ''}
   <p class="legend">Итоговые проценты, незавершённые занятия и отметки задач сохраняются локально на этом устройстве. Микрофотографии встроены в файл и доступны без интернета.</p>`;
 };
 
