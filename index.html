@@ -19,8 +19,8 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.55}
-.wrap{max-width:780px;margin:0 auto;padding:18px 16px 64px}
+  -webkit-font-smoothing:antialiased;line-height:1.55;display:flex;flex-direction:column;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 64px;flex:1 0 auto;width:100%}
 h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
 h1{font-size:clamp(24px,5vw,33px)}
 .sub{color:var(--muted);font-size:14.5px;margin-top:7px}
@@ -202,6 +202,7 @@ a.brand{color:inherit;text-decoration:none}
       </div>
     </a>
     <nav class="site-nav">
+      <a href="obgyn.html">Акушерство</a>
       <a href="microbiology.html">Микробиология</a>
     </nav>
   </div>
@@ -223,6 +224,16 @@ a.brand{color:inherit;text-decoration:none}
       <div id="micro-prog"></div>
     </div>
     <span class="tag" id="micro-tag">открыт</span>
+  </a>
+
+  <a class="subject" href="obgyn.html">
+    <div class="modnum">👶</div>
+    <div style="flex:1;min-width:0">
+      <div class="modttl">Акушерство и гинекология</div>
+      <div class="modmeta">4 курс МПФ · 14 модулей · банк вопросов в наполнении</div>
+      <div id="obgyn-prog"></div>
+    </div>
+    <span class="tag grey" id="obgyn-tag">в сборке</span>
   </a>
 
   <div class="subject ghost" aria-disabled="true">
@@ -247,7 +258,8 @@ a.brand{color:inherit;text-decoration:none}
         </div>
       </div>
       <nav class="sf-links">
-        <a href="microbiology.html">Тренажёр по микробиологии</a>
+        <a href="obgyn.html">Акушерство и гинекология</a>
+          <a href="microbiology.html">Тренажёр по микробиологии</a>
         <button type="button" id="sfInstall" onclick="if(window.AuStudyShowInstall)AuStudyShowInstall();">Установить на домашний экран</button>
         <a href="https://github.com/ArtemPetrusevich/microbiology-trainer" target="_blank" rel="noopener">Исходный код на GitHub</a>
       </nav>
@@ -256,33 +268,37 @@ a.brand{color:inherit;text-decoration:none}
   </div>
 </footer>
 <script>
-// Прогресс из localStorage, который заполняет microbiology.html (тот же origin)
+// Прогресс из localStorage, который заполняют microbiology.html и obgyn.html (тот же origin)
 (function(){
-  const META_KEY = 'micro_hub_meta_v1', RES_KEY = 'micro_results_v3', TASKS_KEY = 'micro_tasks_v1';
-  let meta = null, res = {}, done = [];
-  try { meta = JSON.parse(localStorage.getItem(META_KEY) || 'null'); } catch (e) {}
-  try { res = JSON.parse(localStorage.getItem(RES_KEY) || 'null') || {}; } catch (e) {}
-  try { done = (JSON.parse(localStorage.getItem(TASKS_KEY) || 'null') || {}).done || []; } catch (e) {}
-  if (!meta || !Array.isArray(meta.modules) || !meta.modules.length) return;
-  if (typeof res !== 'object') res = {};
-  if (!Array.isArray(done)) done = [];
+  function renderSubject(tagId, boxId, metaKey, resKey, tasksKey) {
+    const pill = document.getElementById(tagId), box = document.getElementById(boxId);
+    if (!pill && !box) return;
+    let meta = null, res = {}, done = [];
+    try { meta = JSON.parse(localStorage.getItem(metaKey) || 'null'); } catch (e) {}
+    try { res = JSON.parse(localStorage.getItem(resKey) || 'null') || {}; } catch (e) {}
+    try { done = (JSON.parse(localStorage.getItem(tasksKey) || 'null') || {}).done || []; } catch (e) {}
+    if (!meta || !Array.isArray(meta.modules) || !meta.modules.length) return; // нет меты — карточка остаётся без прогресса
+    if (typeof res !== 'object') res = {};
+    if (!Array.isArray(done)) done = [];
 
-  const ids = meta.modules;
-  const doneMods = ids.filter(id => typeof res[id] === 'number');
-  const nTasks = Math.min(done.length, meta.tasks || done.length);
-  const total = meta.tasks || 0;
-  if (!total) return;
-  // Прогресс = среднее между покрытием модулей и решёнными задачами
-  const pct = Math.round(100 * (doneMods.length / ids.length + nTasks / total) / 2);
+    const ids = meta.modules;
+    const doneMods = ids.filter(id => typeof res[id] === 'number');
+    const nTasks = Math.min(done.length, meta.tasks || done.length);
+    const total = meta.tasks || 0;
+    if (!total) return;
+    // Прогресс = среднее между покрытием модулей и решёнными задачами
+    const pct = Math.round(100 * (doneMods.length / ids.length + nTasks / total) / 2);
 
-  const pill = document.getElementById('micro-tag');
-  if (pill) { pill.className = 'score-pill'; pill.textContent = pct + '%'; }
-  const box = document.getElementById('micro-prog');
-  if (box) {
-    box.innerHTML = '<div class="bar"><i style="width:' + pct + '%"></i></div>'
-      + '<div class="modmeta" style="margin-top:5px">модули ' + doneMods.length + '/' + ids.length
-      + ' · задачи ' + nTasks + '/' + total + '</div>';
+    if (pill) { pill.className = 'score-pill'; pill.textContent = pct + '%'; }
+    if (box) {
+      box.innerHTML = '<div class="bar"><i style="width:' + pct + '%"></i></div>'
+        + '<div class="modmeta" style="margin-top:5px">модули ' + doneMods.length + '/' + ids.length
+        + ' · задачи ' + nTasks + '/' + total + '</div>';
+    }
   }
+
+  renderSubject('micro-tag','micro-prog','micro_hub_meta_v1','micro_results_v3','micro_tasks_v1');
+  renderSubject('obgyn-tag','obgyn-prog','obgyn_hub_meta_v1','obgyn_results_v1','obgyn_tasks_v1');
 })();
 </script>
 <!-- AuStudy: промо установки PWA при первом запуске -->
