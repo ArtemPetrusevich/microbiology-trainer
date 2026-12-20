@@ -20,6 +20,7 @@
 :root{
   --bg:#ccc1a3; --card:#f3efe3; --ink:#1e3322; --muted:#5c6658;
   --line:#c3b89a; --accent:#273929; --accent-soft:#e7e1d2;
+  --paper:#eee8da; --cream:#f3efe3;
   --violet:#6b4fa0; --crimson:#a34236; --amber:#c98a22;
   --ok:#3e6b45; --bad:#a34236;
   --shadow:0 1px 2px rgba(48,40,22,.06),0 10px 26px -14px rgba(48,40,22,.28);
@@ -189,9 +190,37 @@ h1{font-size:clamp(38px,7vw,76px);letter-spacing:.045em;text-transform:uppercase
 .micro-entry strong{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(22px,3vw,27px);line-height:1.15;letter-spacing:-.01em}
 .micro-entry small{font-size:13.5px}
 @media(max-width:520px){.dash{padding:20px 18px 18px}}
+
+/* Шапка витрины */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 36px 0;position:relative;z-index:40}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;text-decoration:none;line-height:1;color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{width:44px;height:44px;border:none;background:transparent;border-radius:10px;display:grid;gap:5px;place-content:center;padding:0}
+.menu-btn span{display:block;width:22px;height:1.6px;background:var(--ink);border-radius:1px}
+.menu-btn[aria-expanded="true"]{background:rgba(30,51,34,.08)}
+.menu{position:absolute;top:78px;right:28px;z-index:50;width:min(320px,calc(100vw - 32px));background:var(--card);border-radius:16px;padding:8px;box-shadow:0 18px 40px rgba(40,35,20,.16)}
+.menu a,.menu button{display:block;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:none;border:none;border-radius:10px;padding:12px 14px;font-size:15px}
+.menu a:hover,.menu button:hover{background:rgba(30,51,34,.06)}
+@media(max-width:640px){.top{padding:20px 20px 0}.menu{right:12px;top:68px}}
+/* Экран модуля: карта подмодулей */
+.page-title{font-size:clamp(30px,4.6vw,54px);letter-spacing:.02em;text-transform:uppercase;text-align:center;line-height:1.02}
+.mv-meta{margin:12px auto 6px;max-width:640px;text-align:center;color:#4e594c;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:2}
 </style>
 </head>
 <body>
+<header class="top">
+  <a class="logo" href="index.html">AuStudy</a>
+  <div class="top-actions">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="siteMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="menu" id="siteMenu" hidden>
+    <a href="microbiology.html">Медицинская микробиология</a>
+    <a href="obgyn.html">Акушерство и гинекология</a>
+    <a href="https://github.com/ArtemPetrusevich/microbiology-trainer" target="_blank" rel="noopener">Исходный код на GitHub</a>
+  </nav>
+</header>
 <div class="wrap" id="app"><div class="card" style="margin-top:24px"><b>Загружаю тренажёр…</b><p class="sub">Обычно это занимает пару секунд.</p></div></div>
 <script>
 (function(){
@@ -318,5 +347,22 @@ h1{font-size:clamp(38px,7vw,76px);letter-spacing:.045em;text-transform:uppercase
 </script>
 <!-- /AuStudy: промо установки PWA -->
 
+<script>
+(function(){
+  var menuBtn = document.getElementById('menuBtn');
+  var menu = document.getElementById('siteMenu');
+  if (menuBtn){
+    menuBtn.addEventListener('click', function(){
+      var open = menu.hidden;
+      menu.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function(e){
+      if (menu.hidden || e.target.closest('#siteMenu') || e.target.closest('#menuBtn')) return;
+      menu.hidden = true; menuBtn.setAttribute('aria-expanded','false');
+    });
+  }
+})();
+</script>
 </body>
 </html>

@@ -1542,9 +1542,7 @@ function v24Dashboard(){
   <p class="dash-note">Прогресс и незавершённые занятия сохраняются на этом устройстве.</p></section>`;
 }
 function render(){
-  v24Restore();
-  if(!['home','theory','quiz','done','micro','microquiz','microdone','complex','complexdone','tasks','taskview'].includes(S.view)) S.view='home';
-  v24Save();
+  v24Restore(); v24Save();
   if(S.view==='home') return home();
   if(S.view==='theory') return theory();
   if(S.view==='quiz') return quiz();
@@ -1554,7 +1552,6 @@ function render(){
   if(S.view==='microdone') return microDone();
   if(S.view==='complex') return complexQuiz();
   if(S.view==='complexdone') return complexDone();
-  if(S.view==='tasks'||S.view==='taskview') return (typeof window.__renderTasks==='function') ? window.__renderTasks(S.view) : (S.view='home', home());
 }
 
 function home(){
@@ -1563,7 +1560,7 @@ function home(){
   const rest = MODULES.filter(m => !m1mods.includes(m) && !m2mods.includes(m));
   app.innerHTML = `
   <h1>Медицинская микробиология</h1>
-  <p class="hero-sub">Экзаменационный перечень 2025–2026: 18 модулей · 323 вопроса · 149 задач · 24 микропрепарата<br><a href="index.html" style="color:inherit;text-decoration:none;font-weight:600">← на платформу AuStudy</a></p>
+  <p class="hero-sub">Экзаменационный перечень 2025–2026 · 323 вопроса · 149 задач · 24 микропрепарата</p>
   ${v24Dashboard()}
   <button class="micro-entry" onclick="openMicroMode()"><span class="micro-icon">🔬</span><span><strong>Распознавание микропрепаратов</strong><small>Практика по микрофотографиям: морфология, окраска и метод микроскопии. С подсказками или в экзаменационном режиме.</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
   <p class="sub">Модули 1 и 2 разбиты на самостоятельные подмодули. Теория, схемы, тесты с объяснениями и повторение ошибок.</p>
@@ -4315,58 +4312,94 @@ window.startQuiz = () => {
 };
 
 // --- Главная страница v2.6 ---
-home = function(){
-  const moduleHeader = (title, examQuestions) => `<div class="group"><h2>${title}</h2><p class="sub">${examQuestions}</p></div>`;
+function moduleGroups(){
   const g1 = MODULES.filter(m => String(m.id).startsWith('1.'));
   const g2 = MODULES.filter(m => String(m.id).startsWith('2.'));
-  const g3titles = {3:'Бактериофаги',4:'Деконтаминация и антимикробная терапия',5:'Инфекция, патогенность, токсины',6:'Иммунодиагностика и иммунобиологические препараты',7:'Микробиота, микозы, история и новые технологии',8:'Общая вирусология',9:'Частная микробиология (вопрос №2)'};
+  const g3titles = {3:'Бактериофаги',4:'Деконтаминация и антимикробная терапия',5:'Инфекция, патогенность, токсины',6:'Иммунодиагностика и иммунобиологические препараты',7:'Микробиота, микозы, история и новые технологии',8:'Общая вирусология'};
   const g3examQuestions = {
     3:'Экзаменационные вопросы: 5, 6, 51; 8 — фаготипирование',
     4:'Экзаменационные вопросы: 1, 2, 12, 21, 22, 24, 41–43, 50',
     5:'Экзаменационные вопросы: 36, 38, 40, 55',
     6:'Экзаменационные вопросы: 7, 10, 14–16, 28, 30, 35, 45–48',
     7:'Экзаменационные вопросы: 11, 13, 17, 25–27, 32, 39, 57',
-    8:'Экзаменационные вопросы: 19, 34, 61',
-    9:'Экзаменационный вопрос: 2'
+    8:'Экзаменационные вопросы: 19, 34, 61'
   };
-  const g3groups = [3,4,5,6,7,8,9].map(n => {
-    const subs = n === 9
-      ? MODULES.filter(m => m.id === 9)
-      : MODULES.filter(m => String(m.id).startsWith(n + '.'));
-    return { n, title: g3titles[n], subs, examQuestions: g3examQuestions[n] };
+  const g3groups = [3,4,5,6,7,8].map(n => {
+    const subs = MODULES.filter(m => String(m.id).startsWith(n + '.'));
+    return { num:String(n), title:g3titles[n], subs, eq:g3examQuestions[n] };
   }).filter(g => g.subs.length);
-  const exam = MODULES.find(m => m.id === 'exam');
-  const modBtn = m => {
-    const r = S.results[m.id];
-    const meta = m.navigator ? `${m.qs} · ${m.theory.length} справок`
-      : `${m.qs} · ${m.theory.length} карточек + ${m.quiz.length} вопросов`;
-    return `<button class="mod" onclick="openModById('${m.id}')">
-      <div class="modnum">модуль ${m.id}</div>
-      <div class="modttl">${m.title}</div>
-      <div class="modmeta">${meta}</div>
-      ${r !== undefined ? `<div class="prog"><div class="bar"><i style="width:${r}%"></i></div><div class="prog-line">Пройдено: ${r}%</div></div>` : ''}
-      ${r !== undefined ? `<span class="score-pill">Продолжить · ${r}%</span>` : `<span class="tag">Начать</span>`}
+  return [
+    { num:'1', title:'Морфология, структура, микроскопия', subs:g1, eq:'Экзаменационные вопросы: 4, 20, 29, 33, 37, 44, 52, 53' },
+    { num:'2', title:'Физиология, культивирование и генетика бактерий', subs:g2, eq:'Экзаменационные вопросы: 3, 9, 18, 23, 31, 49, 54, 56, 58–60' }
+  ].concat(g3groups);
+}
+const modBtn = m => {
+  const r = S.results[m.id];
+  const meta = m.navigator ? `${m.qs} · ${m.theory.length} справок`
+    : `${m.qs} · ${m.theory.length} карточек + ${m.quiz.length} вопросов`;
+  const label = m.id === 'exam' ? 'самоконтроль' : 'подмодуль ' + m.id;
+  return `<button class="mod" onclick="openModById('${m.id}')">
+    <div class="modnum">${label}</div>
+    <div class="modttl">${m.title}</div>
+    <div class="modmeta">${meta}</div>
+    ${r !== undefined ? `<div class="prog"><div class="bar"><i style="width:${r}%"></i></div><div class="prog-line">Пройдено: ${r}%</div></div>` : ''}
+    ${r !== undefined ? `<span class="score-pill">Продолжить · ${r}%</span>` : `<span class="tag">Начать</span>`}
+  </button>`;
+};
+home = function(){
+  const groups = moduleGroups();
+  const subsWord = n => n === 1 ? 'подмодуль' : (n < 5 ? 'подмодуля' : 'подмодулей');
+  const groupCard = (g, i) => {
+    const done = g.subs.filter(m => S.results[m.id] !== undefined);
+    const avg = done.length ? Math.round(done.reduce((s,m) => s + S.results[m.id], 0) / done.length) : null;
+    return `<button class="mod" onclick="openModGroup(${i})">
+      <div class="modnum">модуль ${g.num}</div>
+      <div class="modttl">${g.title}</div>
+      <div class="modmeta">${g.subs.length} ${subsWord(g.subs.length)} · ${g.eq}</div>
+      ${avg !== null ? `<div class="prog"><div class="bar"><i style="width:${avg}%"></i></div><div class="prog-line">Освоено ${done.length} из ${g.subs.length} · в среднем ${avg}%</div></div>` : ''}
+      ${avg !== null ? `<span class="score-pill">Продолжить · ${avg}%</span>` : `<span class="tag">Открыть карту</span>`}
     </button>`;
   };
+  const practice = (title, note, fn) => `<button class="mod" onclick="${fn}">
+    <div class="modnum">практика</div>
+    <div class="modttl">${title}</div>
+    <div class="modmeta">${note}</div>
+    <span class="tag">Открыть</span>
+  </button>`;
   app.innerHTML = `
   <h1>Медицинская микробиология</h1>
-  <p class="hero-sub">Экзаменационный перечень 2025–2026: 18 модулей · 323 вопроса · 149 задач · 24 микропрепарата<br><a href="index.html" style="color:inherit;text-decoration:none;font-weight:600">← на платформу AuStudy</a></p>
+  <p class="hero-sub">Экзаменационный перечень 2025–2026 · 323 вопроса · 149 задач · 24 микропрепарата</p>
   ${v24Dashboard()}
-  <button class="micro-entry" onclick="openMicroMode()"><span class="micro-icon">🔬</span><span><strong>Распознавание микропрепаратов</strong><small>Учебные препараты с описаниями: морфология, окраска, метод микроскопии.</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
-  <button class="micro-entry" onclick="openTasks()"><span class="micro-icon">🩺</span><span><strong>Ситуационные задачи</strong><small>149 задач для самопроверки. Переворачиваемые карточки с эталонными ответами, отметки «прорешано» и «сложная».</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
-  <button class="micro-entry" onclick="openExamRun()"><span class="micro-icon">🎓</span><span><strong>Итоговый прогон</strong><small>Экзаменационный билет: вопрос по общей микробиологии, тема вопроса №2 и 3 ситуационные задачи. Как на реальном экзамене.</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
-  ${moduleHeader('Модуль 1. Морфология, структура, микроскопия', 'Экзаменационные вопросы: 4, 20, 29, 33, 37, 44, 52, 53')}
-  <div class="courses">${g1.map(modBtn).join('')}</div>
-  ${moduleHeader('Модуль 2. Физиология, культивирование и генетика бактерий', 'Экзаменационные вопросы: 3, 9, 18, 23, 31, 49, 54, 56, 58–60')}
-  <div class="courses">${g2.map(modBtn).join('')}</div>
-  ${g3groups.map(g => `${moduleHeader(`Модуль ${g.n}. ${g.title}`, g.examQuestions)}<div class="courses">${g.subs.map(modBtn).join('')}</div>`).join('')}
-  ${exam ? `<div class="group"><h2>Самоконтроль</h2></div><div class="courses">${modBtn(exam)}</div>` : ''}
+  <div class="group"><h2>Модули</h2></div>
+  <div class="courses">${groups.map(groupCard).join('')}</div>
+  <div class="group"><h2>Практика</h2></div>
+  <div class="courses">
+    ${practice('Распознавание микропрепаратов','24 препарата: морфология, окраска, метод микроскопии. С подсказками или в экзаменационном режиме.','openMicroMode()')}
+    ${practice('Ситуационные задачи','149 задач для самопроверки: переворачиваемые карточки с эталонными ответами, отметки «прорешано» и «сложная».','openTasks()')}
+    ${practice('Итоговый прогон','Экзаменационный билет: вопрос по общей микробиологии, тема вопроса №2 и 3 ситуационные задачи. Как на реальном экзамене.','openExamRun()')}
+  </div>
   <p class="legend">Итоговые проценты, незавершённые занятия и отметки задач сохраняются локально на этом устройстве. Микрофотографии встроены в файл и доступны без интернета.</p>`;
 };
+window.openModGroup = i => { S.view = 'modmap'; S.mgIdx = i; scrollTo(0,0); render(); };
+function modmap(){
+  const g = moduleGroups()[S.mgIdx];
+  if(!g){ S.view='home'; return home(); }
+  app.innerHTML = `
+  <div class="row sp" style="margin-bottom:18px">
+    <button class="btn ghost" onclick="goHome()">← Все модули</button>
+    <span class="tag">${g.subs.length} подмодулей</span>
+  </div>
+  <h1 class="page-title">Модуль ${g.num}. ${g.title}</h1>
+  <p class="mv-meta">${g.eq}</p>
+  <div class="courses">${g.subs.map(modBtn).join('')}</div>
+  <p class="legend">Выбери подмодуль: теория, схемы и тесты с объяснениями.</p>`;
+  scrollTo(0,0);
+}
 
 // --- Расширение рендера на задачи ---
 const __origRender = render;
 render = function(){
+  if (S.view === 'modmap') return modmap();
   if (S.view === 'tasks' || S.view === 'taskview'){ v24Save(); return window.__renderTasks(S.view); }
   return __origRender();
 };
