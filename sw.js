@@ -1,5 +1,8 @@
-// AuStudy: офлайн-кэш платформы
-const CACHE = 'austudy-v5';
+// AuStudy: офлайн-кэш платформы.
+// HTML-страницы всегда берём из сети: кэш остаётся только офлайн-страховкой,
+// чтобы браузер никогда не показывал устаревшую или обрезанную копию страницы.
+// Прочие ресурсы (иконки, манифест) — cache-first.
+const CACHE = 'austudy-v6';
 const ASSETS = [
   './index.html',
   './microbiology.html',
@@ -16,6 +19,20 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  const isPage = e.request.mode === 'navigate' || /\.html?$/.test(url.pathname);
+  if (isPage) {
+    e.respondWith(
+      fetch(e.request).then(resp => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+        }
+        return resp;
+      }).catch(() => caches.match(e.request).then(hit => hit || caches.match('./index.html')))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(resp => {
       const copy = resp.clone();

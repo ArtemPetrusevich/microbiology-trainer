@@ -159,6 +159,21 @@ button:focus-visible{outline:3px solid #c98a22;outline-offset:3px}
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script>
+(function(){
+  var msg='';
+  window.addEventListener('error',function(e){ if(e&&e.message){msg=String(e.message);} });
+  setTimeout(function(){
+    var a=document.getElementById('app');
+    if(a&&!a.innerHTML.trim()){
+      var esc=msg.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      a.innerHTML='<div class="card" style="margin-top:24px"><b>Тренажёр не запустился.</b>'
+        +(esc?'<p class="sub">Текст ошибки: <code>'+esc+'</code></p>':'')
+        +'<p class="sub">Страница могла загрузиться не целиком. Обновите её (⌘R) или закройте вкладку и откройте заново. Если не помогло — напишите текст ошибки разработчику.</p></div>';
+    }
+  },3500);
+})();
+</script>
 <!-- Версия 2.0: исправлены расчёт прогресса и формулировки; разделы 2–8 явно отмечены как находящиеся в разработке. -->
 
 <script>
