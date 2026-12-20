@@ -205,16 +205,12 @@ function renderModule(i){
 document.getElementById('mvMeta').textContent = '';
   let h = '';
   m.topics.forEach(function(t){
-    const warn = t.s.indexOf('⚠') === 0;
     h += '<article class="tcard">'
       + '<h3 class="tname">' + t.t + '</h3>'
-      + '<p class="tinfo"><b>Перечень</b>' + t.n + '</p>'
-      + '<p class="tinfo' + (warn ? ' warn' : '') + '"><b>Источник</b>' + t.s + '</p>'
-      + '<p class="tcov">' + (t.c === 'k' ? '✅' : t.c === 'p' ? '◑' : '📖') + ' ' + COV_TXT[t.c] + '</p>'
       + '</article>';
   });
   document.getElementById('mvTopics').innerHTML = h;
-  document.getElementById('mvSummary').textContent = 'Карта составлена по 48 файлам клинических рекомендаций и учебникам (Айламазян, Williams Obstetrics 26e, Рищук). Файлы КР — на Яндекс Диске в source/клинрекомендации/.';
+document.getElementById('mvSummary').textContent = '';
   grid.style.display = 'none';
   view.classList.add('open');
   window.scrollTo(0,0);
