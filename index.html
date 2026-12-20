@@ -171,13 +171,11 @@ a.logo,button.menu-btn{color:var(--ink)}
   <div class="courses">
     <a class="course light" href="microbiology.html">
       <h2>Медицинская микробиология</h2>
-      <p class="meta">полный курс · 149 ситуационных задач · 24 микропрепарата</p>
       <div class="prog" id="micro-prog"></div>
       <span class="status" id="micro-tag"><i></i> открыт</span>
     </a>
     <a class="course dark" href="obgyn.html">
       <h2>Акушерство и гинекология</h2>
-      <p class="meta">4 курс · 14 модулей · в наполнении</p>
       <div class="prog" id="obgyn-prog"></div>
       <span class="status" id="obgyn-tag"><i></i> в сборке</span>
     </a>
@@ -217,8 +215,7 @@ a.logo,button.menu-btn{color:var(--ink)}
     if (!total) return;
     var pct = Math.round(100 * (doneMods.length / ids.length + nTasks / total) / 2);
     box.innerHTML = '<div class="bar"><i style="width:' + pct + '%"></i></div>'
-      + '<div class="prog-line">пройдено ' + pct + '% · модули ' + doneMods.length + '/' + ids.length
-      + ' · задачи ' + nTasks + '/' + total + '</div>';
+      + '<div class="prog-line">пройдено ' + pct + '%</div>';
   }
   renderSubject('micro-prog','micro_hub_meta_v1','micro_results_v3','micro_tasks_v1');
   renderSubject('obgyn-prog','obgyn_hub_meta_v1','obgyn_results_v1','obgyn_tasks_v1');
