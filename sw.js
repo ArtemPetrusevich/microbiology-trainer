@@ -31,8 +31,6 @@ const ASSETS = [
   './assets/obgyn/fig_4_15.jpg',
   './assets/obgyn/fig_4_17.jpg',
   './assets/obgyn/fig_30_1.jpg',
-  './assets/micro/wall_gram.jpg',
-  './assets/micro/pg_layer.jpg',
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
