@@ -209,6 +209,7 @@ a.brand{color:inherit;text-decoration:none}
 
 <div class="wrap">
 
+
   <div class="group">
     <h2>Предметы</h2>
     <p class="sub">Выбери дисциплину. Прогресс хранится локально в браузере.</p>
@@ -232,25 +233,151 @@ a.brand{color:inherit;text-decoration:none}
     </div>
   </div>
 
+
 </div>
 
-  <footer class="site-footer">
-    <div class="site-footer-in">
-      <div class="sf-top">
-        <div class="sf-brand">
-          <div class="brand-mark sf-mark">Au</div>
-          <div>
-            <div class="sf-name">AuStudy</div>
-            <div class="sf-sub2">учебная платформа для подготовки к экзаменам</div>
-          </div>
+<footer class="site-footer">
+  <div class="site-footer-in">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="brand-mark sf-mark">Au</div>
+        <div>
+          <div class="sf-name">AuStudy</div>
+          <div class="sf-sub2">учебная платформа для подготовки к экзаменам</div>
         </div>
-        <nav class="sf-links">
-          <a href="microbiology.html">Тренажёр по микробиологии</a>
-          <button type="button" id="sfInstall" onclick="if(window.AuStudyShowInstall)AuStudyShowInstall();">Установить на домашний экран</button>
-          <a href="https://github.com/ArtemPetrusevich/microbiology-trainer" target="_blank" rel="noopener">Исходный код на GitHub</a>
-        </nav>
       </div>
-      <div class="sf-bottom">© 2026 AuStudy · Прогресс обучения хранится локально в вашем браузере</div>
+      <nav class="sf-links">
+        <a href="microbiology.html">Тренажёр по микробиологии</a>
+        <button type="button" id="sfInstall" onclick="if(window.AuStudyShowInstall)AuStudyShowInstall();">Установить на домашний экран</button>
+        <a href="https://github.com/ArtemPetrusevich/microbiology-trainer" target="_blank" rel="noopener">Исходный код на GitHub</a>
+      </nav>
     </div>
-  </footer>
+    <div class="sf-bottom">© 2026 AuStudy · Прогресс обучения хранится локально в вашем браузере</div>
+  </div>
+</footer>
 <script>
+// Прогресс из localStorage, который заполняет microbiology.html (тот же origin)
+(function(){
+  const META_KEY = 'micro_hub_meta_v1', RES_KEY = 'micro_results_v3', TASKS_KEY = 'micro_tasks_v1';
+  let meta = null, res = {}, done = [];
+  try { meta = JSON.parse(localStorage.getItem(META_KEY) || 'null'); } catch (e) {}
+  try { res = JSON.parse(localStorage.getItem(RES_KEY) || 'null') || {}; } catch (e) {}
+  try { done = (JSON.parse(localStorage.getItem(TASKS_KEY) || 'null') || {}).done || []; } catch (e) {}
+  if (!meta || !Array.isArray(meta.modules) || !meta.modules.length) return;
+  if (typeof res !== 'object') res = {};
+  if (!Array.isArray(done)) done = [];
+
+  const ids = meta.modules;
+  const doneMods = ids.filter(id => typeof res[id] === 'number');
+  const nTasks = Math.min(done.length, meta.tasks || done.length);
+  const total = meta.tasks || 0;
+  if (!total) return;
+  // Прогресс = среднее между покрытием модулей и решёнными задачами
+  const pct = Math.round(100 * (doneMods.length / ids.length + nTasks / total) / 2);
+
+  const pill = document.getElementById('micro-tag');
+  if (pill) { pill.className = 'score-pill'; pill.textContent = pct + '%'; }
+  const box = document.getElementById('micro-prog');
+  if (box) {
+    box.innerHTML = '<div class="bar"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="modmeta" style="margin-top:5px">модули ' + doneMods.length + '/' + ids.length
+      + ' · задачи ' + nTasks + '/' + total + '</div>';
+  }
+})();
+</script>
+<!-- AuStudy: промо установки PWA при первом запуске -->
+<div id="installWrap" hidden>
+  <div class="inst-bg" id="instBg"></div>
+  <div class="inst-sheet" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <div class="inst-grip" aria-hidden="true"></div>
+    <button class="inst-x" id="instX" type="button" aria-label="Закрыть">&#10005;</button>
+    <div class="inst-head">
+      <img class="inst-appicon" src="icons/icon-192.png" alt="">
+      <div>
+        <h2 id="instTitle">Установите AuStudy</h2>
+        <p class="inst-sub">Как приложение: иконка на домашнем экране, полноэкранный режим без адресной строки и работа офлайн.</p>
+      </div>
+    </div>
+    <div class="inst-tabs" id="instTabs">
+      <button class="inst-tab" type="button" data-pane="instIOS">iPhone / iPad</button>
+      <button class="inst-tab" type="button" data-pane="instAndroid">Android</button>
+    </div>
+    <div class="inst-pane" id="instIOS">
+      <ol class="inst-steps">
+        <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M8 11H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></span>На панели Safari нажмите кнопку «Поделиться»</li>
+        <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Прокрутите список вниз и выберите «На экран „Домой“»</li>
+        <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Нажмите «Добавить» — иконка появится на домашнем экране</li>
+      </ol>
+      <p class="inst-note">Установка работает в Safari. Если открыли сайт из мессенджера или соцсети — сначала откройте его в Safari.</p>
+    </div>
+    <div class="inst-pane" id="instAndroid" hidden>
+      <button class="btn inst-native" id="instNative" type="button" hidden>Установить приложение</button>
+      <ol class="inst-steps">
+        <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>Откройте меню Chrome (&#8942;)</li>
+        <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Выберите «Установить приложение» или «Добавить на главный экран»</li>
+        <li><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Подтвердите установку</li>
+      </ol>
+      <p class="inst-note" id="instAndroidNote">Если пункта нет — откройте сайт в Chrome.</p>
+    </div>
+    <div class="inst-actions">
+      <button class="btn ghost" id="instLater" type="button">Не сейчас</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='austudy_install_v1', DELAY=2500, RE_DAYS=7*24*3600*1000;
+  var wrap=document.getElementById('installWrap');
+  if(!wrap) return;
+  function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}
+  if(standalone()){var sb=document.getElementById('sfInstall');if(sb)sb.hidden=true;wrap.remove();return;}
+  var ua=navigator.userAgent||'';
+  var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isAndroid=/android/i.test(ua);
+  if(!isIOS&&!isAndroid){var sb2=document.getElementById('sfInstall');if(sb2)sb2.hidden=true;wrap.remove();return;}
+  var deferred=null;
+  var panes={instIOS:document.getElementById('instIOS'),instAndroid:document.getElementById('instAndroid')};
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('#instTabs .inst-tab'));
+  var nativeBtn=document.getElementById('instNative');
+  function st(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  function hide(mark){wrap.hidden=true;document.body.classList.remove('inst-lock');if(mark){var s=st();s.dismissedAt=Date.now();save(s);}}
+  document.getElementById('instX').addEventListener('click',function(){hide(true)});
+  document.getElementById('instBg').addEventListener('click',function(){hide(true)});
+  document.getElementById('instLater').addEventListener('click',function(){hide(true)});
+  function selectTab(name){
+    tabs.forEach(function(t){t.classList.toggle('active',t.dataset.pane===name)});
+    panes.instIOS.hidden=name!=='instIOS';
+    panes.instAndroid.hidden=name!=='instAndroid';
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){selectTab(t.dataset.pane)})});
+  function revealNative(){
+    if(deferred&&!isIOS){nativeBtn.hidden=false;
+      document.getElementById('instAndroidNote').textContent='Нажмите кнопку выше — или откройте меню Chrome (\u22EE) и выберите «Установить приложение».';
+    }
+  }
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;revealNative();});
+  window.addEventListener('appinstalled',function(){var s=st();s.installed=1;save(s);});
+  nativeBtn.addEventListener('click',function(){
+    if(!deferred)return;deferred.prompt();
+    deferred.userChoice.then(function(c){if(c&&c.outcome==='accepted'){var s=st();s.installed=1;save(s);}hide(false);deferred=null;});
+  });
+  function show(){
+    selectTab(isIOS?'instIOS':'instAndroid');
+    revealNative();
+    wrap.hidden=false;document.body.classList.add('inst-lock');
+  }
+  window.addEventListener('load',function(){
+    if(standalone()){wrap.remove();return;}
+    var s=st();
+    if(s.installed)return;
+    if(s.dismissedAt&&Date.now()-s.dismissedAt<RE_DAYS)return;
+    setTimeout(show,DELAY);
+  });
+  window.AuStudyShowInstall=function(){show();};
+})();
+</script>
+<!-- /AuStudy: промо установки PWA -->
+
+</body>
+</html>
