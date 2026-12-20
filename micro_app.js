@@ -33,28 +33,44 @@ ${[['микрококки',[[0,0]]],['диплококки',[[0,0],[1,0]]],['с�
 <path d="M500 274 q4 -12 8 0 q4 12 8 0 q4 -12 8 0 q4 12 8 0 q4 -12 8 0 q4 12 8 0 q4 -12 8 0" stroke="#435751" stroke-width="4" fill="none" stroke-linecap="round"/><text x="498" y="298" font-size="9.5" fill="${C.mut}">трепонемы / лептоспиры</text>
 </svg>`;
 
-const SVG_WALL = `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Сравнение оболочек грамположительной и грамотрицательной бактерий">
-<rect width="760" height="300" rx="18" fill="#f0f3f3"/>
+const SVG_WALL = `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif" role="img" aria-label="Сравнение оболочек грамположительной и грамотрицательной бактерий">
+<rect width="760" height="310" rx="18" fill="#f0f3f3"/>
 <text x="28" y="34" font-size="18" font-weight="700" fill="#202827">ДВА ТИПА БАКТЕРИАЛЬНОЙ ОБОЛОЧКИ</text>
 <text x="28" y="58" font-size="12" fill="#6d7775">Слои показаны схематично; толщины не в масштабе</text>
-<rect x="24" y="76" width="344" height="194" rx="14" fill="#fff" stroke="#d7dedd"/>
-<rect x="392" y="76" width="344" height="194" rx="14" fill="#fff" stroke="#d7dedd"/>
-<rect x="24" y="76" width="344" height="38" rx="14" fill="#e6efef"/><path d="M24 100v14h344v-14" fill="#e6efef"/>
-<rect x="392" y="76" width="344" height="38" rx="14" fill="#e6efed"/><path d="M392 100v14h344v-14" fill="#e6efed"/>
-<text x="42" y="101" font-size="15" font-weight="700" fill="#62807e">ГРАМПОЛОЖИТЕЛЬНАЯ (Гр+)</text>
-<text x="410" y="101" font-size="15" font-weight="700" fill="#44655f">ГРАМОТРИЦАТЕЛЬНАЯ (Гр−)</text>
-<!-- Gram positive cross-section -->
-<rect x="48" y="132" width="92" height="18" rx="5" fill="#8ea9a7"/><rect x="48" y="154" width="92" height="60" rx="6" fill="#c5d5d4" stroke="#8ea9a7"/>
-<path d="M58 158v52m16-52v52m16-52v52m16-52v52m16-52v52" stroke="#8ea9a7" stroke-width="2" opacity=".8"/>
-<rect x="48" y="218" width="92" height="12" rx="4" fill="#ad9a7c"/>
-<g stroke="#44625a" stroke-width="3" stroke-linecap="round"><path d="M62 154v-15m18 15v-18m18 18v-14m18 14v-18"/><path d="M62 139l-4-5m4 5 4-5m14 2-4-5m4 5 4-5m14 1-4-5m4 5 4-5m14 2-4-5m4 5 4-5"/></g>
-<g fill="#3d4745" font-size="11"><text x="154" y="145" font-weight="700">Тейхоевые кислоты</text><text x="154" y="161" fill="#6d7775">связаны со стенкой</text><text x="154" y="184" font-weight="700">Толстый пептидогликан</text><text x="154" y="200" fill="#6d7775">многослойная сетка</text><text x="154" y="228" font-weight="700">Цитоплазматическая</text><text x="154" y="242" font-weight="700">мембрана</text></g>
-<!-- Gram negative cross-section -->
-<rect x="416" y="132" width="92" height="12" rx="4" fill="#6f948d"/>
-<g stroke="#998266" stroke-width="2.5" stroke-linecap="round"><path d="M426 132v-14m17 14v-17m17 17v-14m17 14v-17m17 17v-14"/></g>
-<rect x="416" y="150" width="92" height="24" rx="5" fill="#e1dbd0"/><rect x="416" y="178" width="92" height="10" rx="3" fill="#c5d5d4" stroke="#8ea9a7"/><rect x="416" y="192" width="92" height="12" rx="4" fill="#ad9a7c"/>
-<g fill="#3d4745" font-size="11"><text x="522" y="137" font-weight="700">Наружная мембрана</text><text x="522" y="153" fill="#6d7775">с ЛПС и поринами</text><text x="522" y="169" font-weight="700">Периплазма</text><text x="522" y="184" fill="#6d7775">тонкий пептидогликан</text><text x="522" y="201" font-weight="700">Внутренняя мембрана</text></g>
-<text x="42" y="257" font-size="10.5" fill="#62807e">Нет наружной мембраны и ЛПС</text><text x="410" y="257" font-size="10.5" fill="#44655f">Есть наружная мембрана и ЛПС</text>
+<rect x="24" y="72" width="344" height="206" rx="14" fill="#fff" stroke="#d7dedd"/>
+<rect x="392" y="72" width="344" height="206" rx="14" fill="#fff" stroke="#d7dedd"/>
+<rect x="24" y="72" width="344" height="40" rx="14" fill="#e6efef"/><path d="M24 98v14h344v-14" fill="#e6efef"/>
+<rect x="392" y="72" width="344" height="40" rx="14" fill="#e6efed"/><path d="M392 98v14h344v-14" fill="#e6efed"/>
+<text x="42" y="97" font-size="15" font-weight="700" fill="#62807e">ГРАМПОЛОЖИТЕЛЬНАЯ (Гр+)</text>
+<text x="410" y="97" font-size="15" font-weight="700" fill="#44655f">ГРАМОТРИЦАТЕЛЬНАЯ (Гр−)</text>
+<!-- Гр+ срез: x 48..172 -->
+<rect x="48" y="124" width="124" height="58" rx="5" fill="#c5d5d4" stroke="#8ea9a7"/>
+<path d="M62 128v50m18-50v50m18-50v50m18-50v50m18-50v50m18-50v50" stroke="#8ea9a7" stroke-width="2" opacity=".75"/>
+<rect x="48" y="182" width="124" height="14" rx="4" fill="#ad9a7c"/>
+<rect x="48" y="196" width="124" height="52" rx="4" fill="#efe7d6"/>
+<circle cx="66" cy="214" r="2.4" fill="#d8cba9"/><circle cx="92" cy="226" r="2.4" fill="#d8cba9"/><circle cx="118" cy="210" r="2.4" fill="#d8cba9"/><circle cx="146" cy="232" r="2.4" fill="#d8cba9"/><circle cx="80" cy="240" r="2.4" fill="#d8cba9"/><circle cx="132" cy="242" r="2.4" fill="#d8cba9"/>
+<path d="M64 124l-4-9m10 9v-11m10 11l3-9m8 9l-3-9m12 9v-10m11 10l4-9" stroke="#44625a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<path d="M74 112l-4-5m4 5l4-5m18 3l-4-5m4 5l4-5m16 2l-4-5m4 5l4-5" stroke="#44625a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".85"/>
+<!-- Гр− срез: x 416..540 -->
+<path d="M430 112l-4-10m11 10v-13m12 13l4-11m9 11l-4-11m13 11v-12m11 12l4-11" stroke="#998266" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<rect x="416" y="112" width="124" height="18" rx="4" fill="#6f948d"/>
+<g fill="#f0f3f3"><rect x="434" y="115" width="7" height="12" rx="3"/><rect x="458" y="115" width="7" height="12" rx="3"/><rect x="482" y="115" width="7" height="12" rx="3"/><rect x="506" y="115" width="7" height="12" rx="3"/><rect x="528" y="115" width="7" height="12" rx="3"/></g>
+<rect x="416" y="130" width="124" height="30" rx="3" fill="#f3ecdd"/>
+<rect x="416" y="137" width="124" height="14" rx="3" fill="#c5d5d4" stroke="#8ea9a7"/>
+<rect x="416" y="160" width="124" height="14" rx="4" fill="#ad9a7c"/>
+<rect x="416" y="174" width="124" height="52" rx="4" fill="#efe7d6"/>
+<circle cx="434" cy="192" r="2.4" fill="#d8cba9"/><circle cx="460" cy="204" r="2.4" fill="#d8cba9"/><circle cx="486" cy="188" r="2.4" fill="#d8cba9"/><circle cx="514" cy="210" r="2.4" fill="#d8cba9"/><circle cx="448" cy="218" r="2.4" fill="#d8cba9"/><circle cx="500" cy="220" r="2.4" fill="#d8cba9"/>
+<!-- выноски Гр+ -->
+<g stroke="#8a9591" stroke-width="1.4" fill="none"><path d="M172 118h18"/><path d="M172 153h18"/><path d="M172 189h18"/></g>
+<circle cx="172" cy="118" r="2.6" fill="#44625a"/><circle cx="172" cy="153" r="2.6" fill="#44625a"/><circle cx="172" cy="189" r="2.6" fill="#ad8a5a"/>
+<g font-size="11.5" fill="#3d4745"><text x="196" y="114" font-weight="700">Тейхоевые кислоты</text><text x="196" y="129" fill="#6d7775">полимеры, связаны со стенкой</text><text x="196" y="149" font-weight="700">Толстый пептидогликан (муреин)</text><text x="196" y="164" fill="#6d7775">многослойная сетка — до 80% стенки</text><text x="196" y="185" font-weight="700">Цитоплазматическая мембрана</text><text x="196" y="200" fill="#6d7775">бислой фосфолипидов</text></g>
+<!-- выноски Гр− -->
+<g stroke="#8a9591" stroke-width="1.4" fill="none"><path d="M540 121h18"/><path d="M540 144h18"/><path d="M540 167h18"/></g>
+<circle cx="540" cy="121" r="2.6" fill="#44655f"/><circle cx="540" cy="144" r="2.6" fill="#44655f"/><circle cx="540" cy="167" r="2.6" fill="#ad8a5a"/>
+<g font-size="11.5" fill="#3d4745"><text x="564" y="114" font-weight="700">Наружная мембрана</text><text x="564" y="129" fill="#6d7775">с ЛПС и поринами (каналы)</text><text x="564" y="146" font-weight="700">Периплазма</text><text x="564" y="161" fill="#6d7775">тонкий пептидогликан — до 10% стенки</text><text x="564" y="180" font-weight="700">Цитоплазматическая мембрана</text></g>
+<text x="42" y="262" font-size="10.5" fill="#62807e">Нет наружной мембраны и ЛПС → по Граму сине-фиолетовые</text>
+<text x="410" y="262" font-size="10.5" fill="#44655f">Есть наружная мембрана и ЛПС → по Граму красные</text>
+<text x="28" y="292" font-size="10.5" fill="#6d7775">ЦПМ — цитоплазматическая мембрана · ЛПС — липополисахарид (эндотоксин)</text>
 </svg>`;
 
 const SVG_CELL = `<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif">
