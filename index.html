@@ -28,7 +28,7 @@ body{
 }
 button,a{font:inherit}
 button{cursor:pointer}
-a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
+a.logo,button.menu-btn{color:var(--ink)}
 
 .top{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
@@ -39,12 +39,6 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
   font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;text-decoration:none;line-height:1;
 }
 .top-actions{display:flex;align-items:center;gap:10px}
-.login-btn{
-  background:transparent;border:1.5px solid var(--ink);border-radius:12px;
-  padding:7px 22px;min-height:44px;font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:22px;line-height:1;
-}
-.login-btn:hover{background:rgba(30,51,34,.06)}
 .menu-btn{
   width:44px;height:44px;border:none;background:transparent;border-radius:10px;
   display:grid;gap:5px;place-content:center;padding:0;
@@ -113,15 +107,8 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
 }
 .sf-links a:hover,.sf-links button:hover{text-decoration:underline}
 
-.sheet-bg{position:fixed;inset:0;background:rgba(30,40,28,.35);z-index:80}
-.sheet{
-  position:fixed;z-index:81;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:min(440px,calc(100vw - 32px));background:var(--cream);color:var(--ink);
-  border-radius:18px;padding:26px 24px 22px;box-shadow:0 24px 50px rgba(40,35,20,.22);
-}
 .sheet h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px}
 .sheet p{margin:12px 0 0;font-size:15.5px;color:#3e4a3d}
-.sheet-actions{display:flex;justify-content:flex-end;margin-top:20px}
 .sheet-actions button{
   background:var(--forest);color:#f4f0e6;border:none;border-radius:12px;padding:10px 18px;min-height:44px;
 }
@@ -159,15 +146,14 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
   .status{margin-top:22px}
   .site-footer{padding:8px 16px 22px}
   .menu{right:12px;top:68px}
-  .login-btn{font-size:20px;padding:6px 16px}
-}
+  }
 </style>
 </head>
 <body>
 <header class="top">
   <a class="logo" href="index.html">AuStudy</a>
   <div class="top-actions">
-    <button class="login-btn" id="loginBtn" type="button">Войти</button>
+    
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="siteMenu">
       <span></span><span></span><span></span>
     </button>
@@ -211,13 +197,6 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
     </nav>
   </div>
 </footer>
-
-<div class="sheet-bg" id="loginBg" hidden></div>
-<div class="sheet" id="loginSheet" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-  <h2 id="loginTitle">Вход</h2>
-  <p>Аккаунт пока не нужен. Прогресс по предметам остаётся в этом браузере и никуда не отправляется.</p>
-  <div class="sheet-actions"><button type="button" id="loginClose">Понятно</button></div>
-</div>
 
 <script>
 (function(){
@@ -263,15 +242,6 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
     if (window.AuStudyShowInstall) window.AuStudyShowInstall();
   });
 
-  var loginBg = document.getElementById('loginBg');
-  var loginSheet = document.getElementById('loginSheet');
-  function setLogin(open){
-    loginBg.hidden = !open;
-    loginSheet.hidden = !open;
-  }
-  document.getElementById('loginBtn').addEventListener('click', function(){ setLogin(true); });
-  document.getElementById('loginClose').addEventListener('click', function(){ setLogin(false); });
-  loginBg.addEventListener('click', function(){ setLogin(false); });
 })();
 </script>
 
