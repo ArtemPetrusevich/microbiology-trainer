@@ -17,26 +17,22 @@
   --line:#c3b89a; --accent:#1e3322; --accent-soft:#e7e1d2;
   --cream:#f3efe3; --forest:#273929; --paper:#eee8da;
 }
-*{box-sizing:border-box}
 html,body{margin:0}
 body{
   min-height:100vh;background:var(--bg);color:var(--ink);
   font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;
   display:flex;flex-direction:column;
 }
-button,a{font:inherit}
-button{cursor:pointer}
 a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
 .top{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:26px 36px 0;position:relative;z-index:40;
 }
-.logo{
-  font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;
-  font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;text-decoration:none;line-height:1;
-}
 .top-actions{display:flex;align-items:center;gap:10px}
-.menu-btn{color:var(--ink)}
+.menu-btn{
+  width:44px;height:44px;border:none;background:transparent;border-radius:10px;
+  display:grid;gap:5px;place-content:center;padding:0;
+}
 .menu-btn span{display:block;width:22px;height:1.6px;background:var(--ink);border-radius:1px}
 .menu-btn[aria-expanded="true"]{background:rgba(30,51,34,.08)}
 .menu{
@@ -49,6 +45,45 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
   background:none;border:none;border-radius:10px;padding:12px 14px;font-size:15px;
 }
 .menu a:hover,.menu button:hover{background:rgba(30,51,34,.06)}
+.hero{flex:1;width:min(1080px,100%);margin:0 auto;padding:64px 22px 36px}
+.hero h1{
+  margin:0 0 54px;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:600;font-size:clamp(46px,8.4vw,96px);line-height:.92;letter-spacing:.045em;
+  text-transform:uppercase;
+}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.course{
+  display:flex;flex-direction:column;min-height:248px;border-radius:18px;padding:30px 28px 24px;
+  text-decoration:none;box-shadow:0 18px 36px rgba(48,40,22,.14);
+  transition:transform .16s ease;
+}
+.course:hover{transform:translateY(-2px)}
+.course h2{
+  margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;
+  font-size:clamp(28px,3vw,38px);line-height:1.12;letter-spacing:-.01em;
+}
+.course .meta{margin:16px 0 0;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}
+.course.light{background:var(--paper);color:var(--ink)}
+.course.light .meta{color:#4e594c}
+.course.dark{background:var(--forest);color:#f4f0e6}
+.course.dark .meta{color:rgba(244,240,230,.78)}
+.course.light .status{border:1.5px solid var(--ink);color:var(--ink)}
+.course.dark .status{border:1.5px solid rgba(244,240,230,.72);color:#f4f0e6}
+.course.dark .status i{display:none}
+.course.dark .bar{background:rgba(244,240,230,.18)}
+.course.dark .bar i{background:#f4f0e6}
+.course.light .prog-line{color:#4e594c}
+.course.dark .prog-line{color:rgba(244,240,230,.75)}
+.status{
+  margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  border-radius:999px;padding:8px 16px;min-height:40px;font-size:15px;line-height:1;
+  background:transparent;
+}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block}
+.prog{margin-top:16px}
+.prog-line{margin-top:6px;font-size:13px;line-height:1.35}
+.bar{height:4px;border-radius:4px;overflow:hidden;background:rgba(30,51,34,.12)}
+.bar i{display:block;height:100%;background:var(--ink)}
 .site-footer{margin-top:auto;padding:8px 36px 28px}
 .site-footer-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
 .sf-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px}
@@ -69,50 +104,28 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
   .menu{right:12px;top:68px}
   .login-btn{font-size:20px;padding:6px 16px}
 }
-.prog{margin-top:16px}
-.bar{height:4px;border-radius:4px;overflow:hidden;background:rgba(30,51,34,.12)}
-.bar i{display:block;height:100%;background:var(--ink)}
-
-/* Страница предмета */
-.hero-sub{width:min(1080px,100%);margin:0 auto;padding:0 22px 8px}
-.hero-sub p{margin:0;color:#3e4a3d;font-size:16px;line-height:1.5;max-width:640px}
-.pill{
-  display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;min-height:40px;
-  font-size:15px;line-height:1;border:1.5px solid var(--ink);color:var(--ink);
-}
-.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block}
-.pill.grey{color:#4e594c;border-color:#4e594c}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.chip{
-  display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 15px;
-  font-size:14px;line-height:1.3;background:rgba(255,255,255,.4);color:#3e4a3d;
-}
-.chip b{font-weight:600}
-.mod-list{width:min(1080px,100%);margin:30px auto 0;padding:0 22px;display:grid;gap:16px}
-.modcard{
-  background:var(--paper);border-radius:18px;padding:22px 26px;box-shadow:0 14px 28px rgba(48,40,22,.10);
-  cursor:pointer;border:none;text-align:left;width:100%;
-}
-.modcard-head{display:flex;align-items:baseline;gap:14px}
-.modcard-head h2{
-  margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
-  font-size:clamp(24px,3vw,31px);line-height:1.15;letter-spacing:-.01em;
-}
-.modcard-num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:#4e594c;font-size:20px;white-space:nowrap}
-.modcard-count{margin-left:auto;color:#4e594c;font-size:14px;white-space:nowrap}
-.topics{margin-top:4px;display:none}
-.topics.open{display:block}
-.topic{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid rgba(30,51,34,.10)}
-.topic:first-child{margin-top:14px}
-.t-cov{flex:0 0 26px;text-align:center;font-size:14px;padding-top:2px}
+/* Вид: модуль */
+.modview{flex:1;width:min(860px,100%);margin:0 auto;padding:34px 22px 40px;display:none}
+.modview.open{display:block}
+.backrow{display:flex;justify-content:center;margin:0 0 26px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;
+  background:transparent;border:1.5px solid var(--ink);color:var(--ink);font-weight:600;font-size:15px}
+.back:hover{background:rgba(30,51,34,.07)}
+.modview h1{margin:0 0 10px;font-size:clamp(34px,6vw,60px)}
+.mv-meta{margin:0 auto;max-width:560px;text-align:center;color:#4e594c;font-size:15px;line-height:1.5}
+.panel{background:var(--paper);border-radius:18px;box-shadow:0 18px 36px rgba(48,40,22,.14);padding:6px 26px 10px;margin-top:26px}
+.topic{padding:15px 0;border-top:1px solid rgba(30,51,34,.10);display:flex;gap:14px;align-items:flex-start}
+.topic:first-child{border-top:none}
+.t-cov{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:15px;border:1.5px solid var(--ink);color:var(--ink);margin-top:1px}
+.t-cov.p{border-color:#8a5a12;color:#8a5a12}
+.t-cov.u{border-color:#4e594c;color:#4e594c}
 .t-body{flex:1;min-width:0}
-.t-name{font-weight:600;font-size:15.5px;line-height:1.4}
-.t-meta{color:#4e594c;font-size:13px;margin-top:3px;overflow-wrap:anywhere}
-.t-meta.warn{color:#8a5a12}
-.summary{width:min(1080px,100%);margin:26px auto 8px;padding:0 22px;color:#4e594c;font-size:13.5px}
-.modcard:hover{transform:translateY(-2px)}
-.modcard{transition:transform .16s ease}
-@media(max-width:760px){.modcard{padding:18px 16px}.modcard-head h2{font-size:24px}}
+.t-name{font-weight:600;font-size:16px;line-height:1.45}
+.t-meta{color:#4e594c;font-size:13px;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+.t-meta.warn{color:#8a5a12;font-weight:600}
+.summary{width:min(860px,100%);margin:22px auto 6px;padding:0 22px;color:#4e594c;font-size:13.5px;text-align:center}
+@media(max-width:560px){.panel{padding:4px 16px 8px}.t-cov{flex-basis:30px;height:30px}}
 </style>
 </head>
 <body>
@@ -126,27 +139,38 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
   <nav class="menu" id="siteMenu" hidden>
     <a href="microbiology.html">Медицинская микробиология</a>
     <a href="obgyn.html">Акушерство и гинекология</a>
-    <button type="button" id="sfInstall">Установить на домашний экран</button>
     <a href="https://github.com/ArtemPetrusevich/microbiology-trainer" target="_blank" rel="noopener">Исходный код на GitHub</a>
   </nav>
 </header>
 
-<main class="hero">
+<main class="hero" id="gridView">
   <h1>Акушерство и гинекология</h1>
-</main>
-<div class="hero-sub">
-  <span class="pill"><i></i> 4 курс МПФ · кафедра им. С.Н. Давыдова</span>
-  <p style="margin-top:18px">Экзаменационный перечень 2025–2026, разложенный по 14 модулям. У каждой темы — номера из перечня и источник: действующая клиническая рекомендация или учебник. Банк вопросов и ситуационных задач наполняется поверх этой карты.</p>
-  <div class="chips">
-    <span class="chip">✅ <b>75</b> — есть действующая КР, учить по ней</span>
-    <span class="chip">◑ <b>22</b> — КР закрывает частично, добирать по учебнику</span>
-    <span class="chip">📖 <b>37</b> — только учебники: Айламазян, Williams, приказы</span>
+  <p class="hero-sub">Экзаменационный перечень 2025–2026, разложенный по 14 модулям · у каждой темы источник: клиническая рекомендация или учебник<br>✅ есть КР &nbsp;·&nbsp; ◑ частично &nbsp;·&nbsp; 📖 только учебники</p>
+  <div class="courses">
+<a class="course light" href="#m1"><h2>Организация помощи и санэпидрежим</h2><p class="meta">4 тем · ✅ 0 · ◑ 1 · 📖 3</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m2"><h2>Репродуктивная система и возрастные периоды</h2><p class="meta">4 тем · ✅ 0 · ◑ 1 · 📖 3</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m3"><h2>Нарушения менструального цикла и нейроэндокринные синдромы</h2><p class="meta">11 тем · ✅ 5 · ◑ 2 · 📖 4</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m4"><h2>Инфекции в гинекологии</h2><p class="meta">21 тем · ✅ 14 · ◑ 4 · 📖 3</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m5"><h2>Доброкачественная и злокачественная патология; «острый живот»</h2><p class="meta">14 тем · ✅ 11 · ◑ 0 · 📖 3</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m6"><h2>Аборты, невынашивание, бесплодие, ВРТ</h2><p class="meta">7 тем · ✅ 5 · ◑ 2 · 📖 0</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m7"><h2>Контрацепция и планирование семьи</h2><p class="meta">7 тем · ✅ 6 · ◑ 1 · 📖 0</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m8"><h2>Пролапс, травмы, пороки развития</h2><p class="meta">3 тем · ✅ 1 · ◑ 0 · 📖 2</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m9"><h2>Физиологическая беременность</h2><p class="meta">7 тем · ✅ 2 · ◑ 3 · 📖 2</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m10"><h2>Экстрагенитальная патология и беременность</h2><p class="meta">9 тем · ✅ 6 · ◑ 0 · 📖 3</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m11"><h2>Осложнения беременности</h2><p class="meta">14 тем · ✅ 8 · ◑ 0 · 📖 6</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m12"><h2>Роды и родоразрешение</h2><p class="meta">22 тем · ✅ 10 · ◑ 6 · 📖 6</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m13"><h2>Послеродовой период</h2><p class="meta">5 тем · ✅ 5 · ◑ 0 · 📖 0</p><span class="status"><i></i> Открыть карту</span></a>
+<a class="course light" href="#m14"><h2>Новорождённый</h2><p class="meta">6 тем · ✅ 2 · ◑ 2 · 📖 2</p><span class="status"><i></i> Открыть карту</span></a>
   </div>
-</div>
+</main>
 
-<div class="mod-list" id="mods"></div>
-
-<p class="summary">Сводка: 134 темы · ✅ 75 · ◑ 22 · 📖 37. Карта составлена по 48 файлам КР на диске и учебникам (Айламазян, Williams Obstetrics 26e, Рищук).</p>
+<main class="modview" id="modView">
+  <div class="backrow"><button class="back" id="backBtn" type="button">← Все модули</button></div>
+  <h1 id="mvTitle"></h1>
+  <p class="mv-meta" id="mvMeta"></p>
+  <div class="panel" id="mvTopics"></div>
+  <p class="summary" id="mvSummary"></p>
+</main>
 
 <footer class="site-footer">
   <div class="site-footer-in">
@@ -165,46 +189,57 @@ a.logo,button.login-btn,button.menu-btn{color:var(--ink)}
 <script>
 const MODULES = [{"id":"m1","title":"Организация помощи и санэпидрежим","topics":[{"n":"1, 4, 5, 12, 186","t":"Санэпидрежим роддома; приёмное, родовое, послеродовое отделения; показатели работы; профилактика ГСИ","c":"u","s":"Айламазян (введение) · Williams Sec. 6–7 · приказы МЗ РФ"},{"n":"8, 9","t":"Обсервационное отделение; отказ в госпитализации в физиологический роддом","c":"u","s":"Айламазян · приказы (упоминания изоляции — КР нормальных родов, послеродовых инфекций)"},{"n":"15, 184","t":"Женская консультация: структура, задачи, диспансеризация беременных, приказы, отпуска","c":"p","s":"source/клинрекомендации/kr_normalnaya_beremennost_2023.pdf (диспансерное наблюдение) + Айламазян"},{"n":"133, 247","t":"История отечественного акушерства","c":"u","s":"Айламазян (вводные главы) · лекции"}]},{"id":"m2","title":"Репродуктивная система и возрастные периоды","topics":[{"n":"24, 163","t":"Анатомо-физиологические особенности половых органов; возрастные периоды","c":"u","s":"Айламазян Р1 гл. 1–2 · Williams Sec. 1"},{"n":"2, 176","t":"Менструальный цикл и регуляция; гормональная и функциональная диагностика","c":"p","s":"КР АМК 2024 (вводный раздел) + лекция Рищука + Айламазян Р1"},{"n":"10, 13, 185, 186, 200","t":"Методы обследования: клинические, лучевые, лабораторные, кольпоскопия","c":"u","s":"Айламазян Р2 гл. 3–4; по нозологиям — профильные КР"},{"n":"102, 170","t":"Лапароскопия и гистероскопия: диагностика и лечение","c":"u","s":"Айламазян Р4 (хирургия)"}]},{"id":"m3","title":"Нарушения менструального цикла и нейроэндокринные синдромы","topics":[{"n":"3, 183, 176","t":"Классификация НМЦ; ДМК: терапия по возрастам; ювенильные кровотечения","c":"k","s":"source/клинрекомендации/kr_anomalnye_matochnye_krovotecheniya_2024.pdf (FIGO PALM-COEIN) + лекция Рищука"},{"n":"11, 20","t":"Первичная и вторичная аменорея","c":"p","s":"Айламазян Р3; частично КР СПКЯ (гиперандрогенные причины)"},{"n":"17","t":"Альгодисменорея","c":"u","s":"Айламазян Р3"},{"n":"6","t":"Предменструальный синдром","c":"u","s":"Айламазян Р3 (отдельной КР нет)"},{"n":"7, 21","t":"Постовариэктомический и постгистерэктомический синдромы","c":"p","s":"source/клинрекомендации/kr_menopauza_2021.pdf (мед. менопауза, ЗГТ) + Айламазян"},{"n":"16","t":"Климактерический синдром; препараты и режимы ЗГТ","c":"k","s":"source/клинрекомендации/kr_menopauza_2021.pdf"},{"n":"25","t":"Гиперпролактинемия","c":"k","s":"source/клинрекомендации/kr_giperprolaktinemiya.pdf (КР85)"},{"n":"29","t":"СПКЯ (Штейн–Левенталь)","c":"k","s":"source/клинрекомендации/kr_spkya_2025.pdf"},{"n":"32","t":"Адреногенитальный синдром","c":"u","s":"Айламазян Р3 (частично — КР СПКЯ)"},{"n":"33","t":"Синдром Шихана","c":"u","s":"Айламазян; этиология — КР послеродового кровотечения"},{"n":"—","t":"Гипотиреоз (запас под профиль МПФ)","c":"k","s":"source/клинрекомендации/kr_gipotireoz_2024.pdf"}]},{"id":"m4","title":"Инфекции в гинекологии","topics":[{"n":"28","t":"Бартолинит","c":"p","s":"source/клинрекомендации/kr_cerviciti_vaginiti_2024.pdf (частично) + Айламазян"},{"n":"38, 194","t":"Неспецифические воспалительные заболевания нижних отделов","c":"k","s":"source/клинрекомендации/kr_cerviciti_vaginiti_2024.pdf"},{"n":"42","t":"Вульвит, кольпит","c":"k","s":"source/клинрекомендации/kr_cerviciti_vaginiti_2024.pdf"},{"n":"44","t":"Эндоцервицит","c":"k","s":"source/клинрекомендации/kr_cerviciti_vaginiti_2024.pdf"},{"n":"39, 198","t":"Бактериальный вагиноз, критерии Amsel, восстановление микробиоценоза","c":"k","s":"source/клинрекомендации/kr_bakterialnyy_vaginoz_2022.pdf"},{"n":"77","t":"Кандидозный вульвовагинит","c":"k","s":"source/клинрекомендации/kr_urogenitalnyy_kandidoz.docx"},{"n":"66, 76, 218","t":"Нормальный микробиоценоз влагалища; факторы нарушения; восстановление","c":"p","s":"КР баквагиноза + КР вагинита/цервицита + Айламазян"},{"n":"45, 51, 212","t":"ВЗОМТ: неспецифические заболевания верхних отделов; сальпингоофорит","c":"k","s":"source/клинрекомендации/kr_vzomt_2021.pdf (КР643)"},{"n":"50, 219, 14","t":"Эндометрит, метроэндометрит","c":"p","s":"КР послеродовых инфекций (эндометрит) + КР ВЗОМТ + Айламазян"},{"n":"54, 58","t":"Пельвиоперитонит, параметрит","c":"u","s":"Айламазян Р3 (частично — осложнения в КР ВЗОМТ)"},{"n":"55, 131, 246","t":"ВЗОМТ с клиникой «острого живота»; показания к хирургическому лечению","c":"k","s":"source/клинрекомендации/kr_vzomt_2021.pdf + Айламазян"},{"n":"60, 135, 214","t":"Сепсис и инфекционно-токсический шок в гинекологии","c":"u","s":"Айламазян Р3 (общая КР сепсиса — возможный добор)"},{"n":"70, 204","t":"Генитальный туберкулёз","c":"u","s":"Айламазян Р3"},{"n":"62, 216","t":"ИППП: классификация, эпидемиология, влияние на репродуктивное здоровье","c":"p","s":"суммарно по отдельным КР + cnikvi"},{"n":"64","t":"Трихомониаз","c":"k","s":"source/клинрекомендации/kr_trihomoniaz_2024.pdf (КР241)"},{"n":"67, 192","t":"Гонорея","c":"k","s":"⚠ source/клинрекомендации/kr_gonokokkovaya_infekciya_2021.pdf (редакция 2021; cnikvi А54-2026 — docx)"},{"n":"73, 226, 172","t":"Урогенитальный хламидиоз","c":"k","s":"source/клинрекомендации/kr_hlamidiynaya_infekciya_2024.pdf (+ проект 2026 справочно)"},{"n":"72, 222","t":"Микоплазменная инфекция (M. genitalium)","c":"k","s":"source/клинрекомендации/kr_mycoplasma_genitalium_2024.pdf (A63.8)"},{"n":"80, 228","t":"Генитальный герпес","c":"k","s":"source/клинрекомендации/kr_genitalnyy_gerpes_2023.pdf"},{"n":"82, 206","t":"Папилломавирус: серотипы, диагностика, вакцинация","c":"k","s":"source/клинрекомендации/kr_anogenitalnye_borodavki_vpch_2023.docx"},{"n":"196","t":"Сифилис","c":"k","s":"source/клинрекомендации/kr_sifilis_2024.pdf"}]},{"id":"m5","title":"Доброкачественная и злокачественная патология; «острый живот»","topics":[{"n":"48, 83, 208, 230","t":"Миома матки: консервативная терапия, показания и виды операций","c":"k","s":"source/клинрекомендации/kr_mioma_matki_2024.pdf"},{"n":"86","t":"Саркома матки","c":"u","s":"Айламазян Р3"},{"n":"87, 92, 174, 182","t":"Эндометриоз, аденомиоз","c":"k","s":"source/клинрекомендации/kr_endometrioz_2024.pdf"},{"n":"93","t":"Эндометриоидные кисты яичников","c":"k","s":"КР эндометриоза + КР яичников"},{"n":"99","t":"Гиперпластические процессы эндометрия","c":"k","s":"source/клинрекомендации/kr_giperplaziya_endometriya_2024.pdf"},{"n":"107","t":"Рак эндометрия","c":"k","s":"source/клинрекомендации/kr_rak_tela_matki_2025.pdf"},{"n":"95, 202","t":"Фоновые и предраковые заболевания шейки матки; ВПЧ-вакцинация","c":"k","s":"source/клинрекомендации/kr_cin_ektropion_shm_2024.pdf + kr_anogenitalnye_borodavki_vpch_2023.docx"},{"n":"98, 180, 234, 236","t":"Рак шейки матки","c":"k","s":"⚠ source/клинрекомендации/kr_rak_sheyki_matki.pdf (редакция 2020)"},{"n":"114, 115","t":"Опухоли и рак яичников; онкомаркеры","c":"k","s":"source/клинрекомендации/kr_rak_yaichnikov_2024.pdf + kr_dobrokachestvennye_novoobrazovaniya_yaichnikov_2025.pdf"},{"n":"110, 240","t":"Апоплексия яичника","c":"k","s":"source/клинрекомендации/kr_dobrokachestvennye_novoobrazovaniya_yaichnikov_2025.pdf"},{"n":"111","t":"Функциональные кисты яичников","c":"k","s":"source/клинрекомендации/kr_dobrokachestvennye_novoobrazovaniya_yaichnikov_2025.pdf"},{"n":"106, 238","t":"Трофобластическая болезнь","c":"u","s":"Айламазян Р3 · Williams (ограниченно)"},{"n":"138, 248","t":"«Острый живот» в гинекологии","c":"k","s":"КР внематочной беременности + КР яичников + КР ВЗОМТ"},{"n":"143","t":"Нарушения кровообращения внутренних половых органов (перекрут)","c":"u","s":"Айламазян Р3"}]},{"id":"m6","title":"Аборты, невынашивание, бесплодие, ВРТ","topics":[{"n":"74, 118, 122, 140, 224","t":"Самопроизвольный аборт","c":"k","s":"source/клинрекомендации/kr_vykidysh_samoproizvolnyi_abort.pdf"},{"n":"119, 123, 168","t":"Хирургический и медикаментозный аборт; осложнения","c":"k","s":"source/клинрекомендации/kr_iskusstvennyy_abort_2024.pdf"},{"n":"130, 244","t":"Инфицированный аборт","c":"p","s":"КР самопроизвольного аборта + КР ВЗОМТ + Айламазян"},{"n":"159, 175","t":"Невынашивание беременности","c":"k","s":"source/клинрекомендации/kr_privychnyy_vykidysh_2022.pdf + КР самопроизвольного аборта"},{"n":"157","t":"Истмико-цервикальная недостаточность","c":"k","s":"source/клинрекомендации/kr_itsn_2024.pdf"},{"n":"134, 160, 178","t":"Бесплодный брак: женское и мужское бесплодие","c":"p","s":"source/клинрекомендации/kr_zhenskoe_besplodie_2024.pdf (мужское упомянуто; КР мужского — возможный добор)"},{"n":"145","t":"ВРТ: показания, классификация, выбор метода","c":"k","s":"КР женского бесплодия (раздел о ВРТ)"}]},{"id":"m7","title":"Контрацепция и планирование семьи","topics":[{"n":"36, 150, 152, 190","t":"Гормональная контрацепция: КОК, гестагены, противопоказания, категории ВОЗ, подбор","c":"k","s":"source/клинрекомендации/kr_kontratseptsiya_2026.pdf (КР 2026-2027-2028)"},{"n":"104","t":"Внутриматочная контрацепция","c":"k","s":"source/клинрекомендации/kr_kontratseptsiya_2026.pdf"},{"n":"90, 232","t":"Посткоитальная (экстренная) контрацепция","c":"k","s":"source/клинрекомендации/kr_kontratseptsiya_2026.pdf"},{"n":"148","t":"Негормональная контрацепция; индекс Перля","c":"k","s":"source/клинрекомендации/kr_kontratseptsiya_2026.pdf"},{"n":"188","t":"Различные методы контрацепции, критерии ВОЗ","c":"k","s":"source/клинрекомендации/kr_kontratseptsiya_2026.pdf"},{"n":"158","t":"Контрацепция после родов; ЛАМ; барьерные методы","c":"k","s":"source/клинрекомендации/kr_kontratseptsiya_2026.pdf"},{"n":"155, 166, 154","t":"Планирование семьи; контрацепция у подростков; гинекология детей","c":"p","s":"КР контрацепции (подростки) + Айламазян"}]},{"id":"m8","title":"Пролапс, травмы, пороки развития","topics":[{"n":"128","t":"Опущения и выпадения половых органов; хирургическая коррекция","c":"k","s":"source/клинрекомендации/kr_prolaps_tazovyh_organov_2024.pdf"},{"n":"142","t":"Травмы женских половых органов","c":"u","s":"Айламазян Р4; родовые — см. модуль родов"},{"n":"126, 242","t":"Пороки развития половых органов","c":"u","s":"Айламазян (отдельной КР нет)"}]},{"id":"m10","title":"Физиологическая беременность","topics":[{"n":"18","t":"Диагностика ранних сроков, определение срока","c":"k","s":"source/клинрекомендации/kr_normalnaya_beremennost_2023.pdf"},{"n":"19","t":"Физиологические изменения при беременности","c":"k","s":"source/клинрекомендации/kr_normalnaya_beremennost_2023.pdf + Williams Sec. 3"},{"n":"136, 233","t":"Плацента: строение, функции, зрелость, УЗИ-критерии","c":"p","s":"КР нормальной беременности + Айламазян · Williams Sec. 2"},{"n":"137","t":"Околоплодные воды; ПРВО и тактика","c":"p","s":"Айламазян + Williams; актуальная тактика — КР преждевременных родов"},{"n":"127, 245, 129, 162","t":"Влияние медикаментов и внешних факторов; критические периоды","c":"u","s":"Айламазян · Williams Sec. 3 (категории лекарств)"},{"n":"151","t":"Пренатальная диагностика: показания, инвазивные методы","c":"u","s":"Айламазян · Williams Sec. 5 (действующей КР нет)"},{"n":"41, 203","t":"Биофизический профиль плода; методы оценки плода","c":"p","s":"КР нормальной беременности + КР ЗРП + Williams Sec. 5"}]},{"id":"m11","title":"Экстрагенитальная патология и беременность","topics":[{"n":"22","t":"Заболевания почек и беременность","c":"u","s":"Айламазян · Williams Sec. 9 (КР нет)"},{"n":"23","t":"Заболевания ССС и беременность","c":"u","s":"Айламазян · Williams Sec. 9"},{"n":"26","t":"Заболевания печени и беременность","c":"u","s":"Айламазян · Williams Sec. 9 (частично КР преэклампсии)"},{"n":"27","t":"СД I/II типа, ГСД, ГТТ, тактика","c":"k","s":"source/клинрекомендации/kr_gsd_2024.pdf"},{"n":"153, 195","t":"Анемия беременных","c":"k","s":"source/клинрекомендации/kr_zhelezodefitsitnaya_anemiya_2024.pdf"},{"n":"79","t":"Резус-отрицательная беременность, профилактика","c":"k","s":"source/клинрекомендации/kr_rezus_izoimmunizatsiya_2020.pdf"},{"n":"149","t":"Наследственная тромбофилия: группы риска, профилактика","c":"k","s":"source/клинрекомендации/kr_vteo_beremennost_2022.pdf"},{"n":"49, 205","t":"Гемолитическая болезнь плода и новорождённых","c":"k","s":"source/клинрекомендации/kr_rezus_izoimmunizatsiya_2020.pdf (+ неонатальная часть — учебники)"},{"n":"—","t":"Гипотиреоз при беременности (профиль МПФ)","c":"k","s":"source/клинрекомендации/kr_gipotireoz_2024.pdf"}]},{"id":"m12","title":"Осложнения беременности","topics":[{"n":"53","t":"Ранний токсикоз, редкие формы","c":"u","s":"Айламазян; гиперемезис — Williams Sec. 9 (КР нет)"},{"n":"56, 57, 213, 215","t":"Поздний гестоз и преэклампсия: классификация, диагностика, лечение, профилактика","c":"k","s":"source/клинрекомендации/kr_preemklampsiya_2024.pdf"},{"n":"61, 227","t":"Эклампсия: неотложная помощь","c":"k","s":"source/клинрекомендации/kr_preemklampsiya_2024.pdf"},{"n":"—","t":"HELLP-подобный синдром (задача)","c":"k","s":"КР преэклампсии (раздел ТМА/HELLP)"},{"n":"88, 181","t":"Предлежание плаценты","c":"u","s":"Айламазян · Williams Sec. 8 (свежей КР нет)"},{"n":"89","t":"Преждевременная отслойка нормально расположенной плаценты","c":"u","s":"Айламазян · Williams Sec. 8"},{"n":"75, 223","t":"Многоплодная беременность","c":"k","s":"source/клинрекомендации/kr_mnogoplodnaya_beremennost_2024.pdf"},{"n":"94, 235","t":"Многоводие и маловодие","c":"u","s":"Айламазян · Williams (частично КР нормальной беременности)"},{"n":"96","t":"Переношенная беременность; подготовка к родам; родовозбуждение","c":"k","s":"source/клинрекомендации/kr_rodovozbuzhdenie_2024.pdf"},{"n":"137","t":"ПРВО: тактика","c":"k","s":"КР преждевременных родов (ПРПО до 37 нед)"},{"n":"71, 171","t":"Преждевременные роды; профилактика РДС","c":"k","s":"source/клинрекомендации/kr_prezhdevremennye_rody_2024.pdf (+ КР РДС недоношенных — не скачано)"},{"n":"108, 207","t":"Гипоксия плода (хроническая, острая)","c":"u","s":"Айламазян · Williams Sec. 6 (КР нет)"},{"n":"91, 173, 187","t":"«Острый живот» в акушерстве: аппендицит, кишечная непроходимость","c":"u","s":"Айламазян · Williams Sec. 9"},{"n":"139","t":"Внематочная беременность","c":"k","s":"source/клинрекомендации/kr_vnematochnaya_beremennost_2024.pdf"}]},{"id":"m13","title":"Роды и родоразрешение","topics":[{"n":"105","t":"Причины наступления родов, прелиминарный период","c":"k","s":"source/клинрекомендации/kr_normalnye_rody_2024.pdf"},{"n":"120, 124, 243","t":"Биологическая готовность к родам, методы подготовки","c":"k","s":"source/клинрекомендации/kr_rodovozbuzhdenie_2024.pdf"},{"n":"112, 113, 116, 239, 241","t":"Периоды родов: критерии, продолжительность, ведение","c":"k","s":"source/клинрекомендации/kr_normalnye_rody_2024.pdf"},{"n":"31, 85","t":"Третий период: отделение плаценты, признаки, выделение последа","c":"k","s":"КР нормальных родов + КР послеродового кровотечения"},{"n":"52, 59","t":"Биомеханизм родов при затылочном предлежании (передний и задний вид)","c":"k","s":"КР нормальных родов (задний вид — частично + Айламазян)"},{"n":"109, 161, 169, 199","t":"Анатомия таза: размеры, плоскости, истинная конъюгата, ромб Михаэлиса, индекс Соловьёва","c":"u","s":"Айламазян · Williams Sec. 1"},{"n":"103, 146, 164, 177","t":"Анатомически и клинически узкий таз: классификации, биомеханизм, тактика","c":"u","s":"Айламазян (КР нет; общая тактика — КР нормальных родов)"},{"n":"68, 69, 220","t":"Тазовое предлежание; пособия Цовьянова I и II","c":"k","s":"source/клинрекомендации/kr_tazovoe_predlezhanie_2024.pdf (Цовьяновы — Айламазян)"},{"n":"97, 179","t":"Неправильные положения плода (поперечное, косое)","c":"u","s":"Айламазян · Williams Sec. 6"},{"n":"183","t":"Разгибательные предлежания; биомеханизм при переднеголовном","c":"u","s":"Айламазян (КР нет)"},{"n":"141, 144","t":"Аномалии родовой деятельности; слабость, быстрые и стремительные роды","c":"p","s":"Айламазян; частично КР нормальных родов и родовозбуждения"},{"n":"65, 221","t":"Обезболивание родов","c":"u","s":"Айламазян · Williams Sec. 6 (регионарная анестезия)"},{"n":"63, 217","t":"Кесарево сечение: показания, техника, обезболивание, осложнения","c":"k","s":"source/клинрекомендации/kr_rody_kesarevo_sechenie_2024.pdf (пересмотр 2026)"},{"n":"81, 229","t":"Акушерские щипцы","c":"u","s":"Айламазян · Williams Sec. 6"},{"n":"84, 231","t":"Вакуум-экстракция плода","c":"p","s":"Айламазян · Williams; частично КР нормальных родов"},{"n":"78, 225","t":"Перинеотомия, эпизиотомия","c":"k","s":"source/клинрекомендации/kr_normalnye_rody_2024.pdf"},{"n":"117, 121, 167","t":"Травмы мягких родовых путей; разрывы шейки и промежности","c":"p","s":"КР нормальных родов + Айламазян"},{"n":"125, 165","t":"Ручное обследование полости матки","c":"k","s":"source/клинрекомендации/kr_poslerodovoe_krovotechenie_2025.pdf"},{"n":"100, 237","t":"Кровотечения в раннем послеродовом периоде","c":"k","s":"source/клинрекомендации/kr_poslerodovoe_krovotechenie_2025.pdf"},{"n":"101","t":"Разрывы матки","c":"p","s":"КР послеродового кровотечения (рубец) + Айламазян"},{"n":"132","t":"Геморрагический шок","c":"p","s":"КР послеродового кровотечения (объём, компоненты) + Айламазян"},{"n":"147","t":"ДВС-синдром","c":"p","s":"КР послеродового кровотечения (коагулопатия) + Айламазян"}]},{"id":"m14","title":"Послеродовой период","topics":[{"n":"34","t":"Клиника нормального послеродового периода; активное ведение","c":"k","s":"КР послеродовых инфекций + КР нормальных родов"},{"n":"193","t":"Инволюция матки, субинволюция, лохии","c":"k","s":"КР послеродовых инфекций + Айламазян"},{"n":"14, 50, 219","t":"Послеродовой метроэндометрит","c":"k","s":"source/клинрекомендации/kr_poslerodovye_infekcii_2024.pdf"},{"n":"35, 191","t":"Инфекционные осложнения в послеродовом периоде","c":"k","s":"source/клинрекомендации/kr_poslerodovye_infekcii_2024.pdf"},{"n":"156","t":"Лактационный мастит","c":"k","s":"source/клинрекомендации/kr_mastit_2024.pdf"}]},{"id":"m15","title":"Новорождённый","topics":[{"n":"37, 189","t":"Неонатальный период; санэпидрежим","c":"u","s":"Айламазян · детская литература"},{"n":"46, 209","t":"Первичный туалет новорождённого; шкала Апгар; профилактика ГСИ","c":"k","s":"метод. письмо «Реанимация и стабилизация новорождённых» 2018 + Айламазян"},{"n":"43","t":"Асфиксия новорождённого: причины, диагностика, лечение","c":"k","s":"source/клинрекомендации/reanimaciya_novorozhdennyh_metod_pismo_2018.pdf"},{"n":"47","t":"Омфалит, пупочный сепсис","c":"u","s":"Айламазян · детская литература (КР нет)"},{"n":"211","t":"Гонобленорея","c":"p","s":"КР гонореи (офтальмия новорождённых) + Айламазян"},{"n":"49, 205","t":"Гемолитическая болезнь новорождённых: лечение","c":"p","s":"КР резус-изоиммунизации (антенатально) + Айламазян"}]}];
 const COV = {k:'✅',p:'◑',u:'📖'};
-(function(){
-  var box = document.getElementById('mods');
-  var html = '';
-  MODULES.forEach(function(m, mi){
-    html += '<button class="modcard" data-mi="' + mi + '" type="button">'
-      + '<div class="modcard-head"><span class="modcard-num">' + (mi + 1) + '</span>'
-      + '<h2>' + m.title + '</h2>'
-      + '<span class="modcard-count">' + m.topics.length + ' тем</span></div>'
-      + '<div class="topics" data-wi="' + mi + '">';
-    m.topics.forEach(function(t){
-      var warn = t.s.indexOf('⚠') === 0 ? ' warn' : '';
-      html += '<div class="topic"><div class="t-cov">' + (COV[t.c] || '') + '</div>'
-        + '<div class="t-body"><div class="t-name">' + t.t + '</div>'
-        + '<div class="t-meta' + warn + '">перечень: ' + t.n + ' · ' + t.s + '</div></div></div>';
-    });
-    html += '</div></button>';
+const grid = document.getElementById('gridView');
+const view = document.getElementById('modView');
+
+function renderModule(i){
+  const m = MODULES[i];
+  if (!m) return showGrid();
+  const c = {k:0,p:0,u:0};
+  m.topics.forEach(function(t){ c[t.c]++; });
+  document.getElementById('mvTitle').textContent = 'Модуль ' + (i+1) + '. ' + m.title;
+  document.getElementById('mvMeta').textContent = m.topics.length + ' тем · ✅ ' + c.k + ' по КР · ◑ ' + c.p + ' частично · 📖 ' + c.u + ' по учебникам';
+  let h = '';
+  m.topics.forEach(function(t){
+    const warn = t.s.indexOf('⚠') === 0;
+    h += '<div class="topic"><div class="t-cov ' + (t.c==='k'?'':t.c) + '">' + (COV[t.c]||'') + '</div>'
+      + '<div class="t-body"><div class="t-name">' + t.t + '</div>'
+      + '<div class="t-meta' + (warn ? ' warn' : '') + '">перечень: ' + t.n + ' · ' + t.s + '</div></div></div>';
   });
-  box.innerHTML = html;
-  box.addEventListener('click', function(e){
-    var card = e.target.closest('.modcard');
-    if (!card) return;
-    var topics = card.querySelector('.topics');
-    var open = topics.classList.toggle('open');
-    var n = topics.querySelectorAll('.topic').length;
-    card.querySelector('.modcard-count').textContent = n + ' тем' + (open ? ' · свёрнуть' : '');
-  });
-})();
-// бургер-меню
-(function(){
-  var btn = document.getElementById('menuBtn'), menu = document.getElementById('siteMenu');
-  btn.addEventListener('click', function(){
-    var open = menu.hidden;
-    menu.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
-  });
-  document.addEventListener('click', function(e){
-    if (menu.hidden || e.target.closest('#siteMenu') || e.target.closest('#menuBtn')) return;
-    menu.hidden = true; btn.setAttribute('aria-expanded','false');
-  });
-})();
+  document.getElementById('mvTopics').innerHTML = h;
+  document.getElementById('mvSummary').textContent = 'Карта составлена по 48 файлам клинических рекомендаций и учебникам (Айламазян, Williams Obstetrics 26e, Рищук). Файлы КР — на Яндекс Диске в source/клинрекомендации/.';
+  grid.style.display = 'none';
+  view.classList.add('open');
+  window.scrollTo(0,0);
+}
+
+function showGrid(){
+  view.classList.remove('open');
+  grid.style.display = '';
+  document.getElementById('mvTopics').innerHTML = '';
+  window.scrollTo(0,0);
+}
+
+function route(){
+  const mm = (location.hash || '').match(/^#m(\d+)$/);
+  if (mm && MODULES[+mm[1]-1]) renderModule(+mm[1]-1);
+  else showGrid();
+}
+
+window.addEventListener('hashchange', route);
+document.getElementById('backBtn').addEventListener('click', function(){ location.hash = ''; });
+document.getElementById('menuBtn').addEventListener('click', function(){
+  const menu = document.getElementById('siteMenu');
+  const open = menu.hidden;
+  menu.hidden = !open;
+  this.setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', function(e){
+  const menu = document.getElementById('siteMenu');
+  if (menu.hidden || e.target.closest('#siteMenu') || e.target.closest('#menuBtn')) return;
+  menu.hidden = true; document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+});
+route();
 </script>
 </body>
 </html>
