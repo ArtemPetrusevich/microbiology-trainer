@@ -4347,7 +4347,7 @@ home = function(){
     return `<button class="mod" onclick="openModGroup(${i})">
       <div class="modnum">модуль ${g.num}</div>
       <div class="modttl">${g.title}</div>
-      ${avg !== null ? `<div class="prog"><div class="bar"><i style="width:${avg}%"></i></div><div class="prog-line">Освоено ${done.length} из ${g.subs.length} · в среднем ${avg}%</div></div>` : ''}
+      <div class="prog"><div class="bar"><i style="width:${avg ?? 0}%"></i></div><div class="prog-line">Пройдено: ${avg ?? 0}%</div></div>
       ${avg !== null ? `<span class="score-pill">Продолжить · ${avg}%</span>` : `<span class="tag">Открыть карту</span>`}
     </button>`;
   };
