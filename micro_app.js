@@ -1542,7 +1542,9 @@ function v24Dashboard(){
   <p class="dash-note">Прогресс и незавершённые занятия сохраняются на этом устройстве.</p></section>`;
 }
 function render(){
-  v24Restore(); v24Save();
+  v24Restore();
+  if(!['home','theory','quiz','done','micro','microquiz','microdone','complex','complexdone','tasks','taskview'].includes(S.view)) S.view='home';
+  v24Save();
   if(S.view==='home') return home();
   if(S.view==='theory') return theory();
   if(S.view==='quiz') return quiz();
@@ -1552,6 +1554,7 @@ function render(){
   if(S.view==='microdone') return microDone();
   if(S.view==='complex') return complexQuiz();
   if(S.view==='complexdone') return complexDone();
+  if(S.view==='tasks'||S.view==='taskview') return (typeof window.__renderTasks==='function') ? window.__renderTasks(S.view) : (S.view='home', home());
 }
 
 function home(){
