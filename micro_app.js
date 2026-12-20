@@ -4271,13 +4271,13 @@ window.importProgress = () => {
 v24Dashboard = function(){
   const pct = V24_STATS.answers ? Math.round(V24_STATS.correct / V24_STATS.answers * 100) : 0;
   const tst = (typeof taskStat === 'function') ? taskStat() : {total:0, done:0};
-  return `<section class="card" style="margin:14px 0"><div class="row sp"><b>Мой прогресс</b><span class="tag">v2.8</span></div>
-  <div class="stats-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px">
+  return `<section class="card"><div class="row sp"><span class="dash-title">Мой прогресс</span><span class="tag">v2.8</span></div>
+  <div class="stats-grid">
   <div><div class="big">${V24_STATS.completed}</div><small class="sub">завершено</small></div>
   <div><div class="big">${V24_STATS.answers}</div><small class="sub">ответов</small></div>
   <div><div class="big">${pct}%</div><small class="sub">точность</small></div>
   <div><div class="big">${tst.done}/${tst.total}</div><small class="sub">задач</small></div></div>
-  <p class="sub" style="margin-bottom:0">Прогресс и незавершённые занятия сохраняются на этом устройстве.</p>
+  <p class="sub dash-note">Прогресс и незавершённые занятия сохраняются на этом устройстве.</p>
   </section>`;
 };
 
@@ -4602,7 +4602,10 @@ render = function(){
 // --- Страховка: любое падение рендера откатывает на главную, а не на пустой экран ---
 const __safeRender = render;
 render = function(){
-  try { return __safeRender(); }
+  try {
+    var __vitEl = document.getElementById('app');
+    if (__vitEl) __vitEl.classList.toggle('vit', S.view === 'home');
+    return __safeRender(); }
   catch(e){
     try { console.error('render failed, fallback to home:', e); } catch(_){}
     S.view = 'home'; S.mod = null;
