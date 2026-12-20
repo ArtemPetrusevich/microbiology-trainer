@@ -249,6 +249,15 @@ html,body{overflow-x:clip}
   #app.vit .card{padding:16px 18px 18px}
   #app.vit .dash-title{font-size:clamp(22px,5.4vw,26px)}
 }
+/* --- подвал --- */
+.site-footer{margin-top:auto;padding:8px 36px 28px}
+.site-footer-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+.sf-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px}
+.sf-sub2{font-size:13px;color:#4e594c;margin-top:2px}
+.sf-links{display:flex;gap:16px;flex-wrap:wrap}
+.sf-links a,.sf-links button{ background:none;border:0;padding:0;font:inherit;color:#2f3a2c;cursor:pointer;text-decoration:none;border-bottom:1px solid #9aa58c;}
+.fb-link{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){.site-footer{padding:8px 16px 24px}}
 </style>
 </head>
 <body>
@@ -390,6 +399,21 @@ html,body{overflow-x:clip}
 })();
 </script>
 <!-- /AuStudy: промо установки PWA -->
+
+<footer class="site-footer">
+  <div class="site-footer-in">
+    <div>
+      <div class="sf-name">AuStudy</div>
+      <div class="sf-sub2">Прогресс хранится локально в этом браузере</div>
+    </div>
+    <nav class="sf-links">
+      <a href="index.html">Предметы</a>
+      <a href="obgyn.html">Акушерство</a>
+      <a href="https://github.com/ArtemPetrusevich/microbiology-trainer" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:__FEEDBACK_EMAIL__?subject=%D0%9F%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0%20%D0%B2%20AuStudy%20%E2%80%94%20%D0%9C%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D0%B1%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F">Сообщить о проблеме</a>
+    </nav>
+  </div>
+</footer>
 
 <script>
 (function(){
