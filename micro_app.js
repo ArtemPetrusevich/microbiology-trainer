@@ -1539,7 +1539,7 @@ function v24Dashboard(){
    <div><b class="dash-num">${V24_STATS.answers}</b><span class="dash-lbl">ответов</span></div>
    <div><b class="dash-num">${pct}%</b><span class="dash-lbl">точность</span></div>
   </div>
-  <p class="dash-note">Прогресс и незавершённые занятия сохраняются на этом устройстве.</p></section>`;
+  </section>`;
 }
 function render(){
   v24Restore(); v24Save();
@@ -1560,7 +1560,6 @@ function home(){
   const rest = MODULES.filter(m => !m1mods.includes(m) && !m2mods.includes(m));
   app.innerHTML = `
   <h1>Медицинская микробиология</h1>
-  <p class="hero-sub">Экзаменационный перечень 2025–2026 · 323 вопроса · 149 задач · 24 микропрепарата</p>
   ${v24Dashboard()}
   <button class="micro-entry" onclick="openMicroMode()"><span class="micro-icon">🔬</span><span><strong>Распознавание микропрепаратов</strong><small>Практика по микрофотографиям: морфология, окраска и метод микроскопии. С подсказками или в экзаменационном режиме.</small></span><span style="margin-left:auto;font-size:20px">→</span></button>
   <p class="sub">Модули 1 и 2 разбиты на самостоятельные подмодули. Теория, схемы, тесты с объяснениями и повторение ошибок.</p>
@@ -4335,14 +4334,8 @@ function moduleGroups(){
 }
 const modBtn = m => {
   const r = S.results[m.id];
-  const meta = m.navigator ? `${m.qs} · ${m.theory.length} справок`
-    : `${m.qs} · ${m.theory.length} карточек + ${m.quiz.length} вопросов`;
-  const label = m.id === 'exam' ? 'самоконтроль' : 'подмодуль ' + m.id;
   return `<button class="mod" onclick="openModById('${m.id}')">
-    <div class="modnum">${label}</div>
     <div class="modttl">${m.title}</div>
-    <div class="modmeta">${meta}</div>
-    ${r !== undefined ? `<div class="prog"><div class="bar"><i style="width:${r}%"></i></div><div class="prog-line">Пройдено: ${r}%</div></div>` : ''}
     ${r !== undefined ? `<span class="score-pill">Продолжить · ${r}%</span>` : `<span class="tag">Начать</span>`}
   </button>`;
 };
@@ -4368,7 +4361,6 @@ home = function(){
   </button>`;
   app.innerHTML = `
   <h1>Медицинская микробиология</h1>
-  <p class="hero-sub">Экзаменационный перечень 2025–2026 · 323 вопроса · 149 задач · 24 микропрепарата</p>
   ${v24Dashboard()}
   <div class="group"><h2>Модули</h2></div>
   <div class="courses">${groups.map(groupCard).join('')}</div>
@@ -4378,7 +4370,7 @@ home = function(){
     ${practice('Ситуационные задачи','149 задач для самопроверки: переворачиваемые карточки с эталонными ответами, отметки «прорешано» и «сложная».','openTasks()')}
     ${practice('Итоговый прогон','Экзаменационный билет: вопрос по общей микробиологии, тема вопроса №2 и 3 ситуационные задачи. Как на реальном экзамене.','openExamRun()')}
   </div>
-  <p class="legend">Итоговые проценты, незавершённые занятия и отметки задач сохраняются локально на этом устройстве. Микрофотографии встроены в файл и доступны без интернета.</p>`;
+`;
 };
 window.openModGroup = i => { S.view = 'modmap'; S.mgIdx = i; scrollTo(0,0); render(); };
 function modmap(){
@@ -4391,8 +4383,7 @@ function modmap(){
   </div>
   <h1 class="page-title">Модуль ${g.num}. ${g.title}</h1>
   <p class="mv-meta">${g.eq}</p>
-  <div class="courses">${g.subs.map(modBtn).join('')}</div>
-  <p class="legend">Выбери подмодуль: теория, схемы и тесты с объяснениями.</p>`;
+  <div class="courses">${g.subs.map(modBtn).join('')}</div>`;
   scrollTo(0,0);
 }
 
