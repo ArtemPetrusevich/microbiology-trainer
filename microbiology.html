@@ -162,6 +162,26 @@ button:focus-visible{outline:3px solid #c98a22;outline-offset:3px}
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script>
+(function(){
+  var last=null;
+  function onErr(e){
+    if(e&&(e.message||e.reason)){
+      last={m:String(e.message||e.reason||''),f:String(e.filename||''),l:e.lineno||0,c:e.colno||0};
+    }
+  }
+  window.addEventListener('error',onErr);
+  window.addEventListener('unhandledrejection',function(e){last={m:'promise: '+String((e&&e.reason)||''),f:'',l:0,c:0};});
+  setTimeout(function(){
+    var a=document.getElementById('app');
+    if(a&&!String(a.innerHTML).replace(/\s+/g,'')){
+      var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+      var info=last?('Ошибка: <code>'+esc(last.m)+'</code>'+(last.f?'<br><small style="color:var(--muted)">'+esc(last.f.split('/').pop())+':'+last.l+':'+last.c+'</small>':'')):'Скрипт не отработал (ошибки не зафиксированы). Возможно, страница загрузилась не целиком.';
+      a.innerHTML='<div class="card" style="margin-top:24px"><b>Тренажёр не запустился.</b><p class="sub">'+info+'</p><p class="sub" style="font-size:11.5px;color:var(--muted)">'+esc(navigator.userAgent)+'</p></div>';
+    }
+  },3500);
+})();
+</script>
 <!-- Версия 2.0: исправлены расчёт прогресса и формулировки; разделы 2–8 явно отмечены как находящиеся в разработке. -->
 
 <script>
