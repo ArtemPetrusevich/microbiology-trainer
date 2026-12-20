@@ -2,7 +2,7 @@
 // HTML-страницы всегда берём из сети: кэш остаётся только офлайн-страховкой,
 // чтобы браузер никогда не показывал устаревшую или обрезанную копию страницы.
 // Прочие ресурсы (иконки, манифест) — cache-first.
-const CACHE = 'austudy-v49';
+const CACHE = 'austudy-v50';
 const ASSETS = [
   './index.html',
   './microbiology.html',
@@ -12,7 +12,25 @@ const ASSETS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './assets/obgyn/fig_1_1.jpg',
+  './assets/obgyn/fig_1_2.jpg',
+  './assets/obgyn/fig_1_3.jpg',
+  './assets/obgyn/fig_1_5.jpg',
+  './assets/obgyn/fig_1_7.jpg',
+  './assets/obgyn/fig_1_10.jpg',
+  './assets/obgyn/fig_2_1.jpg',
+  './assets/obgyn/fig_2_3.jpg',
+  './assets/obgyn/fig_2_4.jpg',
+  './assets/obgyn/fig_2_7.jpg',
+  './assets/obgyn/fig_2_8.jpg',
+  './assets/obgyn/fig_3_3.jpg',
+  './assets/obgyn/fig_3_4.jpg',
+  './assets/obgyn/fig_4_6.jpg',
+  './assets/obgyn/fig_4_8.jpg',
+  './assets/obgyn/fig_4_15.jpg',
+  './assets/obgyn/fig_4_17.jpg',
+  './assets/obgyn/fig_30_1.jpg',
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
