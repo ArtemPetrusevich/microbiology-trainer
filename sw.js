@@ -2,7 +2,7 @@
 // HTML-страницы всегда берём из сети: кэш остаётся только офлайн-страховкой,
 // чтобы браузер никогда не показывал устаревшую или обрезанную копию страницы.
 // Прочие ресурсы (иконки, манифест) — cache-first.
-const CACHE = 'austudy-v60';;
+const CACHE = 'austudy-v61';;
 const ASSETS = [
   './index.html',
   './microbiology.html',
@@ -33,6 +33,10 @@ const ASSETS = [
   './assets/obgyn/fig_30_1.jpg',
   './assets/micro/wall_gram.jpg',
   './assets/micro/pg_layer.jpg',
+  './assets/micro/wall_gp.jpg',
+  './assets/micro/wall_gn.jpg',
+  './assets/micro/acid_wall.jpg',
+  './assets/micro/abx_target.jpg',
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
