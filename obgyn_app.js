@@ -54,7 +54,7 @@ const OB_CONTENT = {"m1": {"themes": [{"title": "Санэпидрежим род
     var mv = E('modView'); if (mv) mv.classList.remove('open');
     tv.classList.add('open');
     window.__obgynM = mn;
-    E('tvTitle').textContent = mn + '.' + (ti + 1) + '. ' + t.title;
+    E('tvTitle').textContent = mn + '.' + (ti + 1) + '. ' + (t.title || t.n || '');
     var b = '';
     t.blocks.forEach(function(bl){ b += blockHTML(bl); });
     var bb = best(mn, ti);
