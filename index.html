@@ -161,6 +161,7 @@ a.logo,button.menu-btn{color:var(--ink)}
   <nav class="menu" id="siteMenu" hidden>
     <a href="microbiology.html">Медицинская микробиология</a>
     <a href="obgyn.html">Акушерство и гинекология</a>
+    <a href="immunology.html">Иммунология</a>
     <button type="button" id="sfInstall">Установить на домашний экран</button>
     <a href="https://github.com/ArtemPetrusevich/microbiology-trainer" target="_blank" rel="noopener">Исходный код на GitHub</a>
   </nav>
@@ -179,6 +180,11 @@ a.logo,button.menu-btn{color:var(--ink)}
       <div class="prog" id="obgyn-prog"></div>
       <span class="status" id="obgyn-tag"><i></i> открыт</span>
     </a>
+    <a class="course light" href="immunology.html">
+      <h2>Иммунология</h2>
+      <div class="prog" id="immuno-prog"></div>
+      <span class="status" id="immuno-tag"><i></i> в сборке</span>
+    </a>
   </div>
 </main>
 
@@ -191,6 +197,7 @@ a.logo,button.menu-btn{color:var(--ink)}
     <nav class="sf-links">
       <a href="microbiology.html">Микробиология</a>
       <a href="obgyn.html">Акушерство</a>
+      <a href="immunology.html">Иммунология</a>
       <a href="mailto:petrusevichartem@yandex.ru?subject=%D0%9F%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0%20%D0%B2%20AuStudy%20%E2%80%94%20%D0%A5%D0%B0%D0%B1%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D0%BE%D0%B2">Сообщить о проблеме и неточности</a>
     </nav>
   </div>
@@ -223,6 +230,15 @@ a.logo,button.menu-btn{color:var(--ink)}
     if (!box) return;
     var d = null;
     try { d = JSON.parse(localStorage.getItem('obgyn_hub_prog_v1') || 'null'); } catch (e) {}
+    if (!d || typeof d.pct !== 'number') return;
+    box.innerHTML = '<div class="bar"><i style="width:' + d.pct + '%"></i></div>'
+      + '<div class="prog-line">пройдено ' + d.pct + '%</div>';
+  })();
+  (function(){
+    var box = document.getElementById('immuno-prog');
+    if (!box) return;
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem('immuno_hub_prog_v1') || 'null'); } catch (e) {}
     if (!d || typeof d.pct !== 'number') return;
     box.innerHTML = '<div class="bar"><i style="width:' + d.pct + '%"></i></div>'
       + '<div class="prog-line">пройдено ' + d.pct + '%</div>';
