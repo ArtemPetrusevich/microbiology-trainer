@@ -1473,6 +1473,11 @@ function v24Snapshot(){
 }
 function v24Save(){
   try{localStorage.setItem(V24_KEY,JSON.stringify(v24Snapshot()));}catch(e){}
+  try{
+    const qs = MODULES.filter(m => /^\d+\.\d+$/.test(String(m.id)));
+    const mp = qs.length ? Math.round(qs.reduce((s,m) => s + ((S.results||{})[m.id] ?? 0), 0) / qs.length) : 0;
+    localStorage.setItem('micro_hub_prog_v1', JSON.stringify({ pct: mp, modules: qs.length, t: Date.now() }));
+  }catch(e){}
 }
 function v24Record(type,score,total){
   try{if(typeof ym==='function')ym(116766413,'reachGoal','quiz_done',{discipline:'micro',mode:String(type||''),pct:(total?Math.round(100*(score||0)/total):null)});}catch(e){}
@@ -4360,13 +4365,13 @@ const modBtn = m => {
 home = function(){
   const groups = moduleGroups();
   const groupCard = (g, i) => {
-    const done = g.subs.filter(m => S.results[m.id] !== undefined);
-    const avg = done.length ? Math.round(done.reduce((s,m) => s + S.results[m.id], 0) / done.length) : null;
+    const avg = g.subs.length ? Math.round(g.subs.reduce((s,m) => s + (S.results[m.id] ?? 0), 0) / g.subs.length) : null;
+    const started = g.subs.some(m => S.results[m.id] !== undefined);
     return `<button class="mod" onclick="openModGroup(${i})">
       <div class="modnum">модуль ${g.num}</div>
       <div class="modttl">${g.title}</div>
-      <div class="prog"><div class="bar"><i style="width:${avg ?? 0}%"></i></div><div class="prog-line">Пройдено: ${avg ?? 0}%</div></div>
-      ${avg !== null ? `<span class="score-pill">Продолжить · ${avg}%</span>` : `<span class="tag">Открыть карту</span>`}
+      ${g.subs.length ? `<div class="prog"><div class="bar"><i style="width:${avg ?? 0}%"></i></div><div class="prog-line">Пройдено: ${avg ?? 0}%</div></div>` : ''}
+      ${started ? `<span class="score-pill">Продолжить · ${avg ?? 0}%</span>` : `<span class="tag">Открыть карту</span>`}
     </button>`;
   };
   const practice = (title, note, fn) => `<button class="mod" onclick="${fn}">

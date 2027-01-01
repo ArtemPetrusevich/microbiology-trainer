@@ -237,7 +237,15 @@ a.logo,button.menu-btn{color:var(--ink)}
     box.innerHTML = '<div class="bar"><i style="width:' + pct + '%"></i></div>'
       + '<div class="prog-line">пройдено ' + pct + '%</div>';
   }
-  renderSubject('micro-prog','micro_hub_meta_v1','micro_results_v3','micro_tasks_v1');
+  (function(){
+    var box = document.getElementById('micro-prog');
+    if (!box) return;
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem('micro_hub_prog_v1') || 'null'); } catch (e) {}
+    if (!d || typeof d.pct !== 'number') return;
+    box.innerHTML = '<div class="bar"><i style="width:' + d.pct + '%"></i></div>'
+      + '<div class="prog-line">пройдено ' + d.pct + '%</div>';
+  })();
   (function(){
     var box = document.getElementById('obgyn-prog');
     if (!box) return;
