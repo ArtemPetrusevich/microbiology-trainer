@@ -24,8 +24,7 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function E(id){ return document.getElementById(id); }
   function blockHTML(b){
-    var h = '<section class="th">';
-    if (b.h) h += '<h3>' + esc(b.h) + '</h3>';
+    var h = '';
     if (b.table){
       if (b.table.head && b.table.head.length && b.table.rows && b.table.rows.length){
         var nc = b.table.head.length, two = nc === 2;
@@ -51,7 +50,6 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
     if (b.img) h += '<figure class="thfig"><img src="' + esc(b.img) + '" alt="' + esc(b.cap || '') + '" loading="lazy">'
         + (b.cap ? '<figcaption>' + esc(b.cap) + '</figcaption>' : '') + '</figure>';
     if (b.d) h += '<div class="thd">' + b.d + '</div>';
-    h += '</section>';
     return h;
   }
   var TSlide = 0, TList = null, TM = 0, TTi = 0;
@@ -59,14 +57,13 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
   function drawTheory(){
     var t = IMM_CONTENT['m' + TM].themes[TTi];
     var n = TList.length, i = TSlide, last = i === n - 1;
-    var b = '<div class="theorow"><span class="tstat">Модуль ' + TM + ' · теория ' + (i + 1) + '/' + n + '</span></div>';
-    b += '<div class="card">' + blockHTML(TList[i]) + '</div>';
-    if (last){
-      var bb = best(TM, TTi);
-      b += '<div class="qact"><span class="qmeta">' + (bb === null ? 'Тест ещё не пройден' : ('Лучший результат: ' + bb + '%')) + '</span></div>';
-    }
-    b += '<div class="tnavrow"><button class="act ghost" id="tPrev" type="button"' + (i ? '' : ' disabled') + '>Назад</button>'
-      + '<button class="act" id="tNext" type="button">' + (last ? 'К тесту \u2192' : 'Дальше') + '</button></div>';
+    var b = '<div class="row sp" style="margin-bottom:14px">'
+      + '<span class="tag">Модуль ' + TM + ' · теория ' + (i + 1) + '/' + n + '</span>'
+      + '<button class="btn ghost" id="tHome" type="button">← модули</button></div>';
+    b += '<div class="card theory"><h2>' + esc(TList[i].h) + '</h2>' + blockHTML(TList[i]) + '</div>';
+    b += '<div class="row sp" style="margin-top:16px">'
+      + '<button class="btn ghost" id="tPrev" type="button"' + (i ? '' : ' disabled') + '>Назад</button>'
+      + '<button class="btn" id="tNext" type="button">' + (last ? 'К тесту \u2192' : 'Дальше') + '</button></div>';
     b += '<div class="dots">' + TList.map(function(_, j){ return '<span class="dot' + (j === i ? ' on' : '') + '"></span>'; }).join('') + '</div>';
     E('tvBody').innerHTML = b;
     E('tPrev').addEventListener('click', function(){
@@ -76,9 +73,13 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
       if (TSlide < TList.length - 1){ TSlide++; drawTheory(); window.scrollTo(0, 0); }
       else startQuiz(TM, TTi);
     });
+    E('tHome').addEventListener('click', function(){
+      location.hash = '#m' + (window.__immunoM || 1);
+    });
   }
 
-  var Q = null, Qi = 0, Qdone = 0, Qtot = 0, CurM = 0, CurT = 0;
+  var Q = null, Qi = 0, Qdone = 0, Qtot = 0, CurM = 0, CurT = 0, WL = [];
+  var LET = ['а', 'б', 'в', 'г', 'д'];
 
   function hideTopic(){ var tv = E('topicView'); if (tv) tv.classList.remove('open'); }
 
@@ -93,7 +94,6 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
     var mv = E('modView'); if (mv) mv.classList.remove('open');
     tv.classList.add('open');
     window.__immunoM = mn;
-    E('tvTitle').textContent = mn + '.' + (ti + 1) + '. ' + (t.title || t.n || '');
     TList = t.blocks; TM = mn; TTi = ti; TSlide = 0;
     drawTheory();
     window.scrollTo(0,0);
@@ -101,37 +101,46 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
 
   function startQuiz(mn, ti){
     var t = IMM_CONTENT['m' + mn].themes[ti];
-    Q = t.quiz; Qi = 0; Qdone = 0; Qtot = Q.length; CurM = mn; CurT = ti;
+    Q = t.quiz; Qi = 0; Qdone = 0; Qtot = Q.length; CurM = mn; CurT = ti; WL = [];
     drawQ();
   }
 
   function drawQ(){
     var q = Q[Qi];
-    var h = '<div class="qz"><div class="qmeta">Вопрос ' + (Qi + 1) + ' из ' + Qtot + '</div>'
-          + '<div class="qq">' + esc(q.q) + '</div>';
-    q.o.forEach(function(o, i){ h += '<button class="opt" type="button" data-i="' + i + '">' + esc(o) + '</button>'; });
-    h += '<div id="qExp"></div><div class="qnav" id="qNav"></div></div>';
+    var prog = Math.round(Qi / Qtot * 100);
+    var h = '<div class="quiz-head"><span class="tag">Модуль ' + CurM + ' · тест · вопрос ' + (Qi + 1) + ' из ' + Qtot + '</span>'
+          + '<button class="btn ghost quiz-exit" id="qExit" type="button">← Выйти из теста</button></div>'
+          + '<div class="qbar"><i style="width:' + prog + '%"></i></div>'
+          + '<div class="card"><div class="qtext">' + esc(q.q) + '</div><div class="opts">';
+    q.o.forEach(function(o, i){ h += '<button class="opt" type="button" data-i="' + i + '"><span class="let">' + LET[i] + '</span><span>' + esc(o) + '</span></button>'; });
+    h += '</div><div id="qExp"></div><div id="qNav"></div></div>';
     E('tvBody').innerHTML = h;
     var opts = E('tvBody').querySelectorAll('.opt');
     Array.prototype.forEach.call(opts, function(btn){
       btn.addEventListener('click', function(){ pick(+btn.getAttribute('data-i')); });
+    });
+    E('qExit').addEventListener('click', function(){
+      if (confirm('Выйти из теста и вернуться к теории? Результат этой попытки не будет записан.')) render(CurM, CurT);
     });
     window.scrollTo(0,0);
   }
 
   function pick(i){
     var q = Q[Qi];
-    if (i === q.a) Qdone++;
+    if (i === q.a){ Qdone++; }
+    else if (WL.indexOf(Qi) < 0) WL.push(Qi);
     var opts = E('tvBody').querySelectorAll('.opt');
     Array.prototype.forEach.call(opts, function(b){
       b.disabled = true;
       var bi = +b.getAttribute('data-i');
-      if (bi === q.a) b.classList.add('ok');
-      else if (bi === i) b.classList.add('bad');
+      if (bi === q.a) b.classList.add('good');
+      else if (bi === i) b.classList.add('wrong');
     });
-    E('qExp').innerHTML = '<div class="exp">' + q.e + '</div>';
+    E('qExp').innerHTML = '<div class="fb ' + (i === q.a ? 'good' : 'bad') + '"><b>' + (i === q.a ? 'Верно.' : 'Неверно — правильный ответ «' + LET[q.a] + '».') + '</b>' + q.e + '</div>';
     var last = Qi === Qtot - 1;
-    E('qNav').innerHTML = '<button class="act" id="qNext" type="button">' + (last ? 'Показать результат' : 'Дальше') + '</button>';
+    E('qNav').innerHTML = '<div class="row" style="margin-top:14px"><button class="btn" id="qNext" type="button">' + (last ? 'Итоги →' : 'Следующий вопрос →') + '</button></div>';
+    var bar = E('tvBody').querySelector('.qbar i');
+    if (bar) bar.style.width = Math.round((Qi + 1) / Qtot * 100) + '%';
     E('qNext').addEventListener('click', function(){ if (last) finish(); else { Qi++; drawQ(); } });
     window.scrollTo(0,0);
   }
@@ -168,12 +177,19 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
         }
       }
     } catch(e){}
-    var h = '<div class="qz">'
-      + '<div class="qres">' + Qdone + ' из ' + Qtot + ' · ' + pct + '%</div>'
-      + '<div class="qmeta">' + (pct >= 80 ? 'Отличная работа. Если остались сомнения — вернись к карточкам теории.' : 'Разбери ошибки: вернись к карточкам теории и пройди тест ещё раз.') + '</div>'
-      + '<div class="qnav"><button class="act" id="qAgain" type="button">Пройти снова</button>'
-      + '<button class="act ghost" id="qBackT" type="button">К теории</button>'
-      + '<button class="act ghost" id="qList" type="button">Все темы модуля</button></div></div>';
+    var h = '<div class="card" style="text-align:center">'
+      + '<div class="ring"><div class="big" style="color:' + (pct >= 70 ? 'var(--ok)' : 'var(--amber)') + '">' + pct + '%</div></div>'
+      + '<h2>Тест завершён</h2>'
+      + '<p class="sub">' + (pct >= 90 ? 'Отличный результат — тему можно считать закрытой.' : pct >= 70 ? 'Хорошо. Ниже — то, что стоит перечитать.' : 'Есть что подтянуть. Пролистай теорию ещё раз и пройди тест повторно.') + '</p></div>';
+    if (WL.length) {
+      h += '<div class="card"><span class="tag">Разбор вопросов с ошибками</span>'
+        + WL.map(function(qi){ var qq = Q[qi]; return '<div class="mistake"><div class="t">' + esc(String(qq.q).replace(/<[^>]+>/g, '')) + '</div><div class="m">' + qq.o[qq.a] + ' — ' + qq.e + '</div></div>'; }).join('')
+        + '</div>';
+    }
+    h += '<div class="row" style="margin-top:16px;flex-wrap:wrap">'
+      + '<button class="btn" id="qAgain" type="button">Пройти тест заново</button>'
+      + '<button class="btn ghost" id="qBackT" type="button">Перечитать теорию</button>'
+      + '<button class="btn ghost" id="qList" type="button">К модулям</button></div>';
     E('tvBody').innerHTML = h;
     E('qAgain').addEventListener('click', function(){ startQuiz(CurM, CurT); });
     E('qBackT').addEventListener('click', function(){ render(CurM, CurT); });
