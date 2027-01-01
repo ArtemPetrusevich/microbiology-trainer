@@ -349,7 +349,7 @@ function renderModule(i){
 document.getElementById('mvMeta').textContent = '';
   let h = '';
   m.topics.forEach(function(t, ti){
-    const ob = window.OB, has = !!(ob && ob.has(i+1, ti));
+    const ob = window.IMM, has = !!(ob && ob.has(i+1, ti));
     h += '<article class="tcard' + (has ? ' clickable' : '') + '" role="' + (has ? 'button' : 'presentation') + '" tabindex="' + (has ? 0 : -1) + '"'
       + (has ? ' onclick="location.hash=\'#m'+(i+1)+'-t'+ti+'\'"' : '')
       + '><h3 class="tname">' + (i+1) + '.' + (ti+1) + '. ' + t.t + '</h3>';
@@ -375,11 +375,11 @@ function showGrid(){
 
 function route(){
   const mt = (location.hash || '').match(/^#m(\d+)-t(\d+)$/);
-  if (mt && window.OB && OB.has(+mt[1], +mt[2])) { OB.render(+mt[1], +mt[2]); return; }
-  if (window.OB && OB.hideTopic) OB.hideTopic();
+  if (mt && window.IMM && IMM.has(+mt[1], +mt[2])) { IMM.render(+mt[1], +mt[2]); return; }
+  if (window.IMM && IMM.hideTopic) IMM.hideTopic();
   const mm = (location.hash || '').match(/^#m(\d+)$/);
-  if (mm && MODULES[+mm[1]-1]) { if (window.OB && OB.paintHub) OB.paintHub(); renderModule(+mm[1]-1); return; }
-  if (window.OB && OB.paintHub) OB.paintHub();
+  if (mm && MODULES[+mm[1]-1]) { if (window.IMM && IMM.paintHub) IMM.paintHub(); renderModule(+mm[1]-1); return; }
+  if (window.IMM && IMM.paintHub) IMM.paintHub();
   showGrid();
 }
 
@@ -399,5 +399,6 @@ document.addEventListener('click', function(e){
 });
 route();
 </script>
+<script src="immunology_app.js"></script>
 </body>
 </html>

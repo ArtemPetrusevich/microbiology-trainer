@@ -2,7 +2,7 @@
 // HTML-страницы всегда берём из сети: кэш остаётся только офлайн-страховкой,
 // чтобы браузер никогда не показывал устаревшую или обрезанную копию страницы.
 // Прочие ресурсы (иконки, манифест) — cache-first.
-const CACHE = 'austudy-v72';;
+const CACHE = 'austudy-v73';
 const ASSETS = [
   './index.html',
   './microbiology.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './obgyn.html',
   './immunology.html',
   './obgyn_app.js',
+  './immunology_app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
