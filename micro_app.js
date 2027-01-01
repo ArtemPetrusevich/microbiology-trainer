@@ -1475,6 +1475,7 @@ function v24Save(){
   try{localStorage.setItem(V24_KEY,JSON.stringify(v24Snapshot()));}catch(e){}
 }
 function v24Record(type,score,total){
+  try{if(typeof ym==='function')ym(116766413,'reachGoal','quiz_done',{discipline:'micro',mode:String(type||''),pct:(total?Math.round(100*(score||0)/total):null)});}catch(e){}
   V24_STATS.completed++;
   V24_STATS.sessions[type]=(V24_STATS.sessions[type]||0)+1;
   V24_STATS.answers+=Math.max(0,total||0);
@@ -1688,7 +1689,19 @@ window.next = () => {
   S.view = 'done';
   v24Record('quiz:'+S.mod.id,S.first.size,S.mod.quiz.length);
   const pct = Math.round(S.first.size / S.mod.quiz.length * 100);
-  S.results[S.mod.id] = pct; save(); render();
+  S.results[S.mod.id] = pct; save();
+  try{
+    const g = String(S.mod.id).split('.')[0];
+    const grp = MODULES.filter(m => String(m.id).split('.')[0] === g);
+    if(grp.length && grp.every(m => S.results[m.id] !== undefined)){
+      let fl = null; try{ fl = localStorage.getItem('micro_mod_done_'+g); }catch(e){}
+      if(!fl){
+        try{ localStorage.setItem('micro_mod_done_'+g,'1'); }catch(e){}
+        if(typeof ym==='function') ym(116766413,'reachGoal','module_complete',{discipline:'micro',module:'M'+g});
+      }
+    }
+  }catch(e){}
+  render();
 };
 
 function done(){

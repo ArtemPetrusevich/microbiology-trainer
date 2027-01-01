@@ -109,6 +109,20 @@ const OB_CONTENT = {"m1": {"themes": [{"title": "Санэпидрежим род
     rec.n = (rec.n || 0) + 1;
     rec.date = new Date().toISOString().slice(0, 10);
     R[k(CurM, CurT)] = rec; save();
+    try {
+      if (typeof ym === 'function') {
+        var disc = /immunology\.html/.test(location.pathname) ? 'immunology' : 'obgyn';
+        ym(116766413, 'reachGoal', 'quiz_done', { discipline: disc, module: 'm' + CurM, topic: CurT + 1, pct: pct });
+        var mp = modPercent(CurM);
+        if (mp !== null && mp >= 100) {
+          var flag = 'au_mod100_' + disc + '_' + CurM;
+          if (!localStorage.getItem(flag)) {
+            try { localStorage.setItem(flag, '1'); } catch(e){}
+            ym(116766413, 'reachGoal', 'module_complete', { discipline: disc, module: 'm' + CurM });
+          }
+        }
+      }
+    } catch(e){}
     var h = '<div class="qz">'
       + '<div class="qres">' + Qdone + ' из ' + Qtot + ' · ' + pct + '%</div>'
       + '<div class="qmeta">' + (pct >= 80 ? 'Отличная работа. Если остались сомнения — вернись к карточкам теории.' : 'Разбери ошибки: вернись к карточкам теории и пройди тест ещё раз.') + '</div>'
