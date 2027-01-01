@@ -1531,6 +1531,7 @@ function render(){
   if(S.view==='microdone') return microDone();
   if(S.view==='complex') return complexQuiz();
   if(S.view==='complexdone') return complexDone();
+  S.view='home'; return home();
 }
 
 function home(){
@@ -4595,6 +4596,7 @@ render = function(){
 // --- Страховка: любое падение рендера откатывает на главную, а не на пустой экран ---
 const __safeRender = render;
 render = function(){
+  try { if(!V24_RESTORED && typeof v24Restore === 'function') v24Restore(); } catch(e){}
   try {
     var __vitEl = document.getElementById('app');
     if (__vitEl) __vitEl.classList.toggle('vit', S.view === 'home');

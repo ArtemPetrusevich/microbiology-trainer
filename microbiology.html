@@ -300,6 +300,9 @@ html,body{overflow-x:clip}
     var h='<div class="card" style="margin-top:24px"><b>'+(err?'Ошибка запуска тренажёра':'Тренажёр так и не запустился')+'</b>';
     if(err){h+='<p class="sub">Ошибка: <code>'+esc(err.m)+'</code>'+(err.f?'<br><small style="color:var(--muted)">'+esc(err.f)+':'+err.l+':'+err.c+'</small>':'')+'</p>';}
     h+='<p class="sub" style="font-size:12px">Время: '+el+' с · скриптов на странице: '+document.scripts.length+' · скрипт стартовал: '+(window.__appBooted?'да':'НЕТ')+' · завершился: '+(window.__appDone?'да':'НЕТ')+'</p>';
+    var __pv='—'; try{var __r=JSON.parse(localStorage.getItem('micro_trainer_v24_state')||'null'); if(__r&&__r.S&&__r.S.view!=null)__pv=String(__r.S.view);}catch(e){}
+    var __sv='—'; try{ if(typeof S!=='undefined'&&S&&S.view!=null)__sv=String(S.view); }catch(e){}
+    h+='<p class="sub" style="font-size:12px">Сохранённый вид: '+esc(__pv)+' · вид при запуске: '+esc(__sv)+'</p>';
     h+='<p class="sub" style="font-size:11.5px;color:var(--muted)">'+esc(navigator.userAgent)+'</p></div>';
     a.innerHTML=h;
   }
@@ -312,7 +315,11 @@ html,body{overflow-x:clip}
   window.addEventListener('unhandledrejection',function(e){ if(loading())report({m:'promise: '+String((e&&e.reason)||''),f:'',l:0,c:0}); });
   iv=setInterval(function(){
     if(!loading()){clearInterval(iv);return;}
-    if(Date.now()-t0>20000)report(null);
+    if(Date.now()-t0>20000){
+      try{ if(typeof render==='function') render(); }catch(e){}
+      if(!loading()){clearInterval(iv);return;}
+      report(null);
+    }
   },800);
   setTimeout(function(){clearInterval(iv);},90000);
 })();
