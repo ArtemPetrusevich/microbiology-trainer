@@ -27,10 +27,26 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
     var h = '<section class="th">';
     if (b.h) h += '<h3>' + esc(b.h) + '</h3>';
     if (b.table){
-      h += '<div class="ttwrap"><table class="tt">';
-      if (b.table.head) h += '<tr>' + b.table.head.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '</tr>';
-      h += b.table.rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('');
-      h += '</table></div>';
+      if (b.table.head && b.table.head.length && b.table.rows && b.table.rows.length){
+        var nc = b.table.head.length, two = nc === 2;
+        h += '<div class="theory-cards' + (nc > 2 ? ' compare' : '') + '">';
+        b.table.rows.forEach(function(r){
+          var cells = (r || []).filter(function(x){ return String(x).trim().length; });
+          if (!cells.length) return;
+          h += '<section class="theory-card"><div class="theory-card-title">' + cells[0] + '</div>';
+          cells.slice(1).forEach(function(v, j){
+            var label = b.table.head[j + 1] || (two ? 'Описание' : 'Характеристика');
+            h += '<div class="theory-card-detail"><b>' + esc(label) + '</b> ' + v + '</div>';
+          });
+          h += '</section>';
+        });
+        h += '</div>';
+      } else {
+        h += '<div class="ttwrap"><table class="tt">';
+        if (b.table.head) h += '<tr>' + b.table.head.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '</tr>';
+        h += b.table.rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('');
+        h += '</table></div>';
+      }
     }
     if (b.img) h += '<figure class="thfig"><img src="' + esc(b.img) + '" alt="' + esc(b.cap || '') + '" loading="lazy">'
         + (b.cap ? '<figcaption>' + esc(b.cap) + '</figcaption>' : '') + '</figure>';
@@ -38,6 +54,30 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
     h += '</section>';
     return h;
   }
+  var TSlide = 0, TList = null, TM = 0, TTi = 0;
+
+  function drawTheory(){
+    var t = IMM_CONTENT['m' + TM].themes[TTi];
+    var n = TList.length, i = TSlide, last = i === n - 1;
+    var b = '<div class="theorow"><span class="tstat">Модуль ' + TM + ' · теория ' + (i + 1) + '/' + n + '</span></div>';
+    b += '<div class="card">' + blockHTML(TList[i]) + '</div>';
+    if (last){
+      var bb = best(TM, TTi);
+      b += '<div class="qact"><span class="qmeta">' + (bb === null ? 'Тест ещё не пройден' : ('Лучший результат: ' + bb + '%')) + '</span></div>';
+    }
+    b += '<div class="tnavrow"><button class="act ghost" id="tPrev" type="button"' + (i ? '' : ' disabled') + '>Назад</button>'
+      + '<button class="act" id="tNext" type="button">' + (last ? 'К тесту \u2192' : 'Дальше') + '</button></div>';
+    b += '<div class="dots">' + TList.map(function(_, j){ return '<span class="dot' + (j === i ? ' on' : '') + '"></span>'; }).join('') + '</div>';
+    E('tvBody').innerHTML = b;
+    E('tPrev').addEventListener('click', function(){
+      if (TSlide > 0){ TSlide--; drawTheory(); window.scrollTo(0, 0); }
+    });
+    E('tNext').addEventListener('click', function(){
+      if (TSlide < TList.length - 1){ TSlide++; drawTheory(); window.scrollTo(0, 0); }
+      else startQuiz(TM, TTi);
+    });
+  }
+
   var Q = null, Qi = 0, Qdone = 0, Qtot = 0, CurM = 0, CurT = 0;
 
   function hideTopic(){ var tv = E('topicView'); if (tv) tv.classList.remove('open'); }
@@ -54,12 +94,8 @@ const IMM_CONTENT = {"m1":{"themes":[{"title":"Иммунный ответ: ба
     tv.classList.add('open');
     window.__immunoM = mn;
     E('tvTitle').textContent = mn + '.' + (ti + 1) + '. ' + (t.title || t.n || '');
-    var b = '';
-    t.blocks.forEach(function(bl){ b += blockHTML(bl); });
-    var bb = best(mn, ti);
-    b += '<div class="qact"><button class="act" id="qStart" type="button">Пройти тест</button><span class="qmeta">' + (bb === null ? 'Тест ещё не пройден' : ('Лучший результат: ' + bb + '%')) + '</span></div>';
-    E('tvBody').innerHTML = b;
-    E('qStart').addEventListener('click', function(){ startQuiz(mn, ti); });
+    TList = t.blocks; TM = mn; TTi = ti; TSlide = 0;
+    drawTheory();
     window.scrollTo(0,0);
   }
 

@@ -227,6 +227,23 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 .tstat{margin-top:14px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;min-height:34px;font-size:13px;font-weight:600;line-height:1}
 .tcard:nth-child(even) .tstat{border-color:rgba(244,240,230,.75)}
 
+/* Теория: слайдовая навигация и карточки таблиц (стиль микробиологии) */
+.theorow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.tnavrow{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 8px}
+.act:disabled{opacity:.4;cursor:default}
+.theory-cards{display:grid;grid-template-columns:1fr;gap:20px;margin:14px 0 18px}
+.theory-card{background:transparent;border-top:1.5px solid #c9c2af;border-radius:0;padding:24px 0 8px;min-width:0;box-shadow:none}
+.theory-card-title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--ink);font-size:23px;line-height:1.25;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.theory-card-detail{font-size:13px;line-height:1.6;color:var(--ink);margin-top:10px;overflow-wrap:anywhere}
+.theory-card-detail b{display:block;color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2px}
+.theory-card-detail:first-of-type{margin-top:14px}
+.theory-card:nth-child(even){background:transparent;color:var(--ink)}
+@media(max-width:640px){.theory-card{padding:18px 0 6px}}
+@media(min-width:640px){.theory-cards.compare{grid-template-columns:1fr 1fr;gap:20px}}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--accent);transform:scale(1.3)}
+
 /* Мобильная подгонка: влезающие заголовки, сетки, без горизонтального перелива */
 html,body{overflow-x:hidden}
 html,body{overflow-x:clip}
