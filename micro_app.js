@@ -1578,6 +1578,7 @@ function home(){
 window.openModById = id => {
   S.mod = MODULES.find(m => String(m.id) === String(id));
   if(!S.mod || S.mod.locked) return;
+  try{if(typeof ym==='function')ym(116766413,'reachGoal','theory_open',{discipline:'micro',module:String(id)});}catch(e){}
   S.view = 'theory'; S.slide = 0; scrollTo(0,0); render();
 };
 
@@ -1641,6 +1642,7 @@ window.exitQuiz = () => {
 };
 
 window.startQuiz = () => {
+  try{if(typeof ym==='function')ym(116766413,'reachGoal','quiz_start',{discipline:'micro',module:String(S.mod.id)});}catch(e){}
   S.view = 'quiz'; S.qi = 0; S.answered = null; S.hint = false; S.wrong = []; S.phase = 'main';
   S.order = S.mod.quiz.map((_,i) => i); S.first = new Set(); render();
 };
@@ -4299,6 +4301,7 @@ theory = function(){
 };
 window.startQuiz = () => {
   if (!S.mod || !S.mod.quiz || !S.mod.quiz.length){ alert('В этом разделе нет теста — только справочный материал.'); return; }
+  try{if(typeof ym==='function')ym(116766413,'reachGoal','quiz_start',{discipline:'micro',module:String(S.mod.id)});}catch(e){}
   S.view = 'quiz'; S.qi = 0; S.answered = null; S.hint = false; S.wrong = []; S.phase = 'main';
   S.order = S.mod.quiz.map((_,i) => i); S.first = new Set(); render();
 };

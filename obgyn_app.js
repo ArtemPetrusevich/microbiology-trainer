@@ -46,6 +46,7 @@ const OB_CONTENT = {"m1": {"themes": [{"title": "Санэпидрежим род
   function hideTopic(){ var tv = E('topicView'); if (tv) tv.classList.remove('open'); }
 
   function render(mn, ti){
+    try { if (typeof ym === 'function') { var d = /immunology\.html/.test(location.pathname) ? 'immunology' : 'obgyn'; ym(116766413, 'reachGoal', 'theory_open', { discipline: d, module: 'm' + mn, topic: ti + 1 }); } } catch(e){}
     var m = OB_CONTENT['m' + mn];
     if (!m) return;
     var t = m.themes[ti];
@@ -67,6 +68,7 @@ const OB_CONTENT = {"m1": {"themes": [{"title": "Санэпидрежим род
   }
 
   function startQuiz(mn, ti){
+    try { if (typeof ym === 'function') { var d = /immunology\.html/.test(location.pathname) ? 'immunology' : 'obgyn'; ym(116766413, 'reachGoal', 'quiz_start', { discipline: d, module: 'm' + mn, topic: ti + 1 }); } } catch(e){}
     var t = OB_CONTENT['m' + mn].themes[ti];
     Q = t.quiz; Qi = 0; Qdone = 0; Qtot = Q.length; CurM = mn; CurT = ti;
     drawQ();
