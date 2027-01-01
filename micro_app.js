@@ -1476,6 +1476,10 @@ function v24Save(){
 }
 function v24Record(type,score,total){
   try{if(typeof ym==='function')ym(116766413,'reachGoal','quiz_done',{discipline:'micro',mode:String(type||''),pct:(total?Math.round(100*(score||0)/total):null)});}catch(e){}
+  try{if(typeof ym!=='function')return;var p=(total?Math.round(100*(score||0)/total):null);
+  if(type==='complex')ym(116766413,'reachGoal','complex_done',{pct:p});
+  if(type==='micro')ym(116766413,'reachGoal','micro_done',{pct:p});
+  if(total&&(score||0)/total>=0.9)ym(116766413,'reachGoal','perfect_run',{mode:String(type||''),pct:p});}catch(e){}
   V24_STATS.completed++;
   V24_STATS.sessions[type]=(V24_STATS.sessions[type]||0)+1;
   V24_STATS.answers+=Math.max(0,total||0);
@@ -1633,7 +1637,9 @@ function theory(){
   <div class="dots">${m.theory.map((_,i) => `<span class="dot ${i===S.slide?'on':''}"></span>`).join('')}</div>`;
   scrollTo(0,0);
 }
-window.slide = d => { if(!S.mod)return; S.slide = Math.max(0, Math.min(S.mod.theory.length-1, S.slide + d)); render(); };
+window.slide = d => { if(!S.mod)return; S.slide = Math.max(0, Math.min(S.mod.theory.length-1, S.slide + d));
+  try{if(S.slide===S.mod.theory.length-1&&typeof ym==='function')ym(116766413,'reachGoal','theory_finish',{module:String(S.mod.id)});}catch(e){}
+  render(); };
 window.goHome = () => { S.view = 'home'; render(); };
 
 window.exitQuiz = () => {
@@ -1677,7 +1683,7 @@ function quiz(){
   </div>`;
   scrollTo(0,0);
 }
-window.showHint = () => { S.hint = true; render(); };
+window.showHint = () => { try{if(typeof ym==='function')ym(116766413,'reachGoal','hint_used',{module:String(S.mod?S.mod.id:'')});}catch(e){} S.hint = true; render(); };
 window.pick = i => {
   const idx = S.order[S.qi], q = S.mod.quiz[idx];
   S.answered = i;
@@ -1689,10 +1695,25 @@ window.next = () => {
   S.answered = null; S.hint = false;
   if(S.qi < S.order.length - 1){ S.qi++; return render(); }
   if(S.wrong.length){ S.phase = 'repeat'; S.order = [...S.wrong]; S.qi = 0; return render(); }
+  try{if(S.phase==='repeat'&&typeof ym==='function')ym(116766413,'reachGoal','repeat_done',{module:String(S.mod.id)});}catch(e){}
   S.view = 'done';
   v24Record('quiz:'+S.mod.id,S.first.size,S.mod.quiz.length);
   const pct = Math.round(S.first.size / S.mod.quiz.length * 100);
-  S.results[S.mod.id] = pct; save();
+  try{const rt=S.results[S.mod.id]!==undefined;
+  if(rt&&typeof ym==='function')ym(116766413,'reachGoal','retook_quiz',{module:String(S.mod.id),pct:pct});
+  if(pct>=90&&typeof ym==='function')ym(116766413,'reachGoal','perfect_run',{mode:'quiz:'+String(S.mod.id),pct:pct});
+  const g=String(S.mod.id).split('.')[0];
+  const grp=MODULES.filter(m=>String(m.id).split('.')[0]===g);
+  const all=MODULES.every(m=>S.results[m.id]!==undefined);
+  if(grp.length&&grp.every(m=>S.results[m.id]!==undefined)){
+    let fl=null;try{fl=localStorage.getItem('micro_mod_done_'+g);}catch(e){}
+    if(!fl){try{localStorage.setItem('micro_mod_done_'+g,'1');}catch(e){}
+      if(typeof ym==='function')ym(116766413,'reachGoal','module_complete',{discipline:'micro',module:'M'+g});}}
+  if(all){let fl=null;try{fl=localStorage.getItem('micro_all_done');}catch(e){}
+    if(!fl){try{localStorage.setItem('micro_all_done','1');}catch(e){}
+      if(typeof ym==='function')ym(116766413,'reachGoal','all_modules_done',{discipline:'micro'});}}
+}catch(e){}
+  save();
   try{
     const g = String(S.mod.id).split('.')[0];
     const grp = MODULES.filter(m => String(m.id).split('.')[0] === g);
@@ -4145,7 +4166,7 @@ window.taskMark = kind => {
   const n = TF.list[TF.idx];
   const arr = TSTATE[kind];
   const i = arr.indexOf(n);
-  if (i >= 0) arr.splice(i, 1); else arr.push(n);
+  if (i >= 0) arr.splice(i, 1); else { arr.push(n); try{if(kind==='done'&&typeof ym!=='undefined'&&ym)ym(116766413,'reachGoal','task_done',{});}catch(e){} }
   tsave(); render();
 };
 
@@ -4584,7 +4605,7 @@ function examrunView(){
   ${taskCards}
   <div class="row" style="margin-top:16px;gap:8px;flex-wrap:wrap">
     <button class="btn" onclick="newTicket()">🎲 Новый билет</button>
-    <button class="btn ghost" onclick="goHome()">Завершить прогон</button>
+    <button class="btn ghost" onclick="try{ym(116766413,'reachGoal','exam_done',{});}catch(e){} goHome()">Завершить прогон</button>
   </div>`;
   scrollTo(0,0);
 }

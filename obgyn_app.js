@@ -116,12 +116,23 @@ const OB_CONTENT = {"m1": {"themes": [{"title": "Санэпидрежим род
       if (typeof ym === 'function') {
         var disc = /immunology\.html/.test(location.pathname) ? 'immunology' : 'obgyn';
         ym(116766413, 'reachGoal', 'quiz_done', { discipline: disc, module: 'm' + CurM, topic: CurT + 1, pct: pct });
+        if (pct >= 90) ym(116766413, 'reachGoal', 'perfect_run', { discipline: disc, module: 'm' + CurM, topic: CurT + 1, pct: pct });
+        if (rec.n > 1) ym(116766413, 'reachGoal', 'retook_quiz', { discipline: disc, module: 'm' + CurM, topic: CurT + 1, pct: pct });
         var mp = modPercent(CurM);
         if (mp !== null && mp >= 100) {
           var flag = 'au_mod100_' + disc + '_' + CurM;
           if (!localStorage.getItem(flag)) {
             try { localStorage.setItem(flag, '1'); } catch(e){}
             ym(116766413, 'reachGoal', 'module_complete', { discipline: disc, module: 'm' + CurM });
+          }
+        }
+        var allDone = true;
+        Object.keys(OB_CONTENT).forEach(function(id){ if(!/^m\d+$/.test(id)) return; var p = modPercent(+id.slice(1)); if (p === null || p < 100) allDone = false; });
+        if (allDone) {
+          var aflag = 'au_all_done_' + disc;
+          if (!localStorage.getItem(aflag)) {
+            try { localStorage.setItem(aflag, '1'); } catch(e){}
+            ym(116766413, 'reachGoal', 'all_modules_done', { discipline: disc });
           }
         }
       }
